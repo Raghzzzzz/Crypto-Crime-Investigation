@@ -1,0 +1,76 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id           String   @id @default(uuid())
+  employeeId   String   @unique
+  badgeNumber  String   @unique
+  name         String
+  email        String   @unique
+  passwordHash String
+  phone        String?
+  department   String   @default("Federal Cyber Command")
+  agency       String   @default("INTERPOL")
+  country      String   @default("USA")
+  role         String   @default("JUNIOR_INVESTIGATOR")
+  status       String   @default("Active")
+  avatar       String?
+  createdBy    String?  @default("System Administrator")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  auditLogs    AuditLog[]
+}
+
+model Case {
+  id               String   @id @default(uuid())
+  caseNumber       String   @unique
+  title            String
+  description      String
+  targetAddress    String
+  riskLevel        String
+  status           String   @default("Under Investigation")
+  assignedAgent    String
+  illicitVolumeUSD Float    @default(0.0)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  evidenceItems    Evidence[]
+}
+
+model Evidence {
+  id              String   @id @default(uuid())
+  exhibitNumber   String   @unique
+  caseId          String
+  case            Case     @relation(fields: [caseId], references: [id])
+  fileName        String
+  fileSize        String
+  sha256Hash      String
+  uploadedBy      String
+  verificationUrl String?
+  createdAt       DateTime @default(now())
+}
+
+model AuditLog {
+  id         String   @id @default(uuid())
+  userId     String?
+  user       User?    @relation(fields: [userId], references: [id])
+  agentName  String
+  agentRole  String
+  action     String
+  ipAddress  String   @default("192.168.10.42")
+  browser    String   @default("Chrome Cyber Extension (Encrypted VPN)")
+  status     String   @default("Success")
+  timestamp  DateTime @default(now())
+}
+
+model Setting {
+  id           String   @id @default(uuid())
+  key          String   @unique
+  value        String
+  updatedAt    DateTime @updatedAt
+}

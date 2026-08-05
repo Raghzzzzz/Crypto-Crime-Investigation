@@ -1,0 +1,175 @@
+import React, { useState, useEffect } from 'react';
+import { io } from 'socket.io-client';
+import Sidebar from './components/layout/Sidebar';
+import Navbar from './components/layout/Navbar';
+import AIAssistantModal from './components/modals/AIAssistantModal';
+import GlobalSearchModal from './components/modals/GlobalSearchModal';
+import FeedbackModal from './components/modals/FeedbackModal';
+import ChangePasswordModal from './components/modals/ChangePasswordModal';
+import ToastContainer from './components/common/ToastContainer';
+import AppRoutes from './routes/AppRoutes';
+import { AuthProvider } from './contexts/AuthContext';
+import { LanguageProvider } from './contexts/LanguageContext';
+import useAuth from './hooks/useAuth';
+import LoginView from './views/LoginView';
+
+function MainAppContent() {
+  const { isAuthenticated } = useAuth();
+  const [activeView, setActiveView] = useState('dashboard');
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+  const [isAIAssistantOpen, setIsAIAssistantOpen] = useState(false);
+  const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
+  const [isChangePasswordOpen, setIsChangePasswordOpen] = useState(false);
+  const [toasts, setToasts] = useState([]);
+
+  // Theme Mode State ('dark' | 'light')
+  const [themeMode, setThemeMode] = useState(() => {
+    return localStorage.getItem('sentinel_theme') || 'dark';
+  });
+
+  useEffect(() => {
+    localStorage.setItem('sentinel_theme', themeMode);
+    document.body.classList.remove('light-theme');
+    if (themeMode === 'light') {
+      document.body.classList.add('light-theme');
+    }
+  }, [themeMode]);
+
+  const toggleTheme = (newMode) => {
+    const target = newMode || (themeMode === 'dark' ? 'light' : 'dark');
+    setThemeMode(target);
+  };
+
+  // Real-Time Socket.io WebSockets Listener
+  useEffect(() => {
+    if (!isAuthenticated) return;
+
+    const socket = io('/', {
+      transports: ['websocket', 'polling']
+    });
+
+    socket.on('connect', () => {
+      console.log('[WebSocket Client] Connected to SENTINELTRACE Real-Time Stream Engine');
+    });
+
+    socket.on('alert:critical', (data) => {
+      triggerToast({
+        id: data.id || Date.now(),
+        type: 'critical',
+        title: data.title || 'CRITICAL: High-Risk Transfer Flagged',
+        message: data.message || 'Suspicious transaction detected in live block stream.',
+        time: 'Just now'
+      });
+    });
+
+    return () => {
+      socket.disconnect();
+    };
+  }, [isAuthenticated]);
+
+  useEffect(() => {
+    const handleToggleSearch = () => setIsSearchModalOpen(prev => !prev);
+    window.addEventListener('toggle-search-modal', handleToggleSearch);
+    return () => window.removeEventListener('toggle-search-modal', handleToggleSearch);
+  }, []);
+
+  const triggerToast = (toastObj) => {
+    setToasts(prev => [toastObj, ...prev]);
+    setTimeout(() => {
+      setToasts(prev => prev.filter(t => t.id !== toastObj.id));
+    }, 5000);
+  };
+
+  const handleDismissToast = (id) => {
+    setToasts(prev => prev.filter(t => t.id !== id));
+  };
+
+  if (!isAuthenticated) {
+    return <LoginView onLoginSuccess={() => setActiveView('dashboard')} />;
+  }
+
+  return (
+    <div className={`min-h-screen font-sans selection:bg-emerald-500 selection:text-black transition-colors duration-300 ${
+      themeMode === 'light' ? 'bg-[#F5F7FA] text-slate-900' : 'bg-[#0B1220] text-slate-100'
+    }`}>
+      {/* Collapsible Sidebar Navigation */}
+      <Sidebar
+        activeView={activeView}
+        setActiveView={setActiveView}
+        isCollapsed={isSidebarCollapsed}
+        setIsCollapsed={setIsSidebarCollapsed}
+      />
+
+      {/* Top Fixed Header Navbar */}
+      <Navbar
+        onOpenSearchModal={() => setIsSearchModalOpen(true)}
+        onOpenAIAssistant={() => setIsAIAssistantOpen(true)}
+        onOpenChangePassword={() => setIsChangePasswordOpen(true)}
+        onTriggerToast={triggerToast}
+        isSidebarCollapsed={isSidebarCollapsed}
+        themeMode={themeMode}
+        onToggleTheme={toggleTheme}
+        onNavigate={(view) => setActiveView(view)}
+      />
+
+      {/* Main View Area */}
+      <main
+        className={`pt-20 px-6 transition-all duration-300 ${
+          isSidebarCollapsed ? 'ml-20' : 'ml-64'
+        }`}
+      >
+        <AppRoutes
+          activeView={activeView}
+          setActiveView={setActiveView}
+          themeMode={themeMode}
+          toggleTheme={toggleTheme}
+          onTriggerToast={triggerToast}
+        />
+      </main>
+
+      {/* Slide-out AI Cyber Assistant Drawer */}
+      <AIAssistantModal
+        isOpen={isAIAssistantOpen}
+        onClose={() => setIsAIAssistantOpen(false)}
+        activeView={activeView}
+      />
+
+      {/* Universal Search Modal (Ctrl + K) */}
+      <GlobalSearchModal
+        isOpen={isSearchModalOpen}
+        onClose={() => setIsSearchModalOpen(false)}
+        onNavigate={(view) => setActiveView(view)}
+      />
+
+      {/* Change Password Security Modal */}
+      <ChangePasswordModal
+        isOpen={isChangePasswordOpen}
+        onClose={() => setIsChangePasswordOpen(false)}
+        onTriggerToast={triggerToast}
+      />
+
+      {/* Global Floating Feedback Center Trigger & Drawer */}
+      <FeedbackModal
+        activeView={activeView}
+        themeMode={themeMode}
+        onTriggerToast={triggerToast}
+      />
+
+      {/* Live Animated Toast Container */}
+      <ToastContainer
+        toasts={toasts}
+        onDismiss={handleDismissToast}
+      />
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <LanguageProvider>
+        <MainAppContent />
+      </LanguageProvider>
+    </AuthProvider>
+  );
+}

@@ -1,0 +1,497 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+/* ========================================================= */
+/* BASE & DARK NAVY THEME (DEFAULT)                           */
+/* ========================================================= */
+
+:root {
+  --bg-navy: #0B1220;
+  --bg-card: #111827;
+  --bg-card-hover: #1F2937;
+  --border-dark: #1F2937;
+  --border-light: #374151;
+  --primary-blue: #2563EB;
+  --cyan-accent: #06B6D4;
+  --safe-green: #22C55E;
+  --warning-orange: #F59E0B;
+  --danger-red: #EF4444;
+  --mixer-purple: #8B5CF6;
+  --font-inter: 'Inter', sans-serif;
+  --font-poppins: 'Poppins', sans-serif;
+  --font-space: 'Space Grotesk', sans-serif;
+  --font-ibm-mono: 'IBM Plex Mono', monospace;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-navy);
+  color: #FFFFFF;
+  font-family: var(--font-inter);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 300ms ease, color 300ms ease;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0B1220;
+}
+::-webkit-scrollbar-thumb {
+  background: #1F2937;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #06B6D4;
+}
+
+/* Glowing Badges for Dark Navy Theme */
+.glow-green {
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.35);
+}
+.glow-orange {
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.35);
+}
+.glow-red {
+  box-shadow: 0 0 14px rgba(239, 68, 68, 0.45);
+}
+.glow-purple {
+  box-shadow: 0 0 12px rgba(139, 92, 246, 0.35);
+}
+.glow-blue {
+  box-shadow: 0 0 12px rgba(37, 99, 235, 0.35);
+}
+
+/* Animations */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.05); }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s infinite ease-in-out;
+}
+
+/* ========================================================= */
+/* ENTERPRISE GREEN INTELLIGENCE LIGHT THEME                 */
+/* Complete Enterprise Design System for Government FIU      */
+/* ========================================================= */
+
+body.light-theme {
+  --bg-main: #F5F7FA;
+  --bg-surface: #FFFFFF;
+  --bg-surface-secondary: #F8FAFC;
+  --bg-sidebar: #FFFFFF;
+  --border-color: #D6DEE8;
+  --border-divider: #E5E7EB;
+  --text-primary: #111827;
+  --text-secondary: #374151;
+  --text-muted: #6B7280;
+  --text-placeholder: #94A3B8;
+  --primary-green: #166534;
+  --accent-green: #16A34A;
+  --light-green: #DCFCE7;
+  --status-success: #16A34A;
+  --status-warning: #D97706;
+  --status-critical: #DC2626;
+  --status-info: #2563EB;
+  --status-neutral: #64748B;
+  --shadow-card: 0 4px 18px rgba(15, 23, 42, 0.05);
+  --shadow-hover: 0 8px 28px rgba(15, 23, 42, 0.08);
+
+  background-color: #F5F7FA !important;
+  color: #111827 !important;
+  font-family: 'Inter', sans-serif;
+}
+
+/* 1. CARDS, PANELS & GLASS CONTAINERS */
+body.light-theme .glass-panel {
+  background-color: #FFFFFF !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid #D6DEE8 !important;
+  border-top: 3px solid #166534 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05) !important;
+  transition: all 250ms ease !important;
+}
+
+body.light-theme .glass-panel-hover:hover,
+body.light-theme .glass-panel:hover {
+  background-color: #FFFFFF !important;
+  border-color: #16A34A !important;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* Eliminate nested dark rectangles inside white cards */
+body.light-theme div[class*="bg-slate-900"],
+body.light-theme div[class*="bg-slate-950"],
+body.light-theme div[class*="bg-[#0B1220]"],
+body.light-theme div[class*="bg-[#111827]"],
+body.light-theme div[class*="bg-[#0F172A]"],
+body.light-theme div[class*="bg-[#070B14]"] {
+  background-color: #F8FAFC !important;
+  border-color: #D6DEE8 !important;
+  color: #111827 !important;
+}
+
+/* 2. NAVBAR & HEADER */
+body.light-theme header {
+  background-color: #FFFFFF !important;
+  border-bottom: 1px solid #D6DEE8 !important;
+  color: #111827 !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+}
+
+body.light-theme header input {
+  background-color: #F1F5F9 !important;
+  border: 1px solid #D6DEE8 !important;
+  color: #111827 !important;
+}
+
+body.light-theme header input:focus {
+  border-color: #16A34A !important;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2) !important;
+}
+
+body.light-theme header button:not(.bg-gradient-to-r):not(.bg-blue-600) {
+  background-color: #F8FAFC !important;
+  border: 1px solid #D6DEE8 !important;
+  color: #374151 !important;
+}
+
+body.light-theme header button:hover:not(.bg-gradient-to-r):not(.bg-blue-600) {
+  background-color: #DCFCE7 !important;
+  color: #166534 !important;
+  border-color: #16A34A !important;
+}
+
+/* 3. SIDEBAR NAVIGATION */
+body.light-theme aside {
+  background-color: #FFFFFF !important;
+  border-right: 1px solid #D6DEE8 !important;
+}
+
+body.light-theme aside nav button {
+  color: #374151 !important;
+  transition: all 200ms ease !important;
+}
+
+body.light-theme aside nav button svg {
+  color: #6B7280 !important;
+}
+
+body.light-theme aside nav button:hover {
+  background-color: #DCFCE7 !important;
+  color: #166534 !important;
+}
+
+body.light-theme aside nav button:hover svg {
+  color: #166534 !important;
+}
+
+/* Selected Active Sidebar Item: Dark Green (#166534) with White text */
+body.light-theme aside nav button.font-semibold,
+body.light-theme aside nav button.bg-blue-600\/15 {
+  background-color: #166534 !important;
+  color: #FFFFFF !important;
+  border-left: 3px solid #22C55E !important;
+  box-shadow: 0 2px 8px rgba(22, 101, 52, 0.2) !important;
+  font-weight: 700 !important;
+}
+
+body.light-theme aside nav button.font-semibold svg,
+body.light-theme aside nav button.bg-blue-600\/15 svg {
+  color: #FFFFFF !important;
+}
+
+/* 4. TYPOGRAPHY & TEXT CONTRAST */
+body.light-theme h1, 
+body.light-theme h2, 
+body.light-theme h3, 
+body.light-theme h4,
+body.light-theme h5,
+body.light-theme h6 {
+  color: #111827 !important;
+  font-family: 'Space Grotesk', sans-serif !important;
+  font-weight: 700 !important;
+}
+
+body.light-theme p,
+body.light-theme span,
+body.light-theme label {
+  color: #374151 !important;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Crisp Monospace Wallet Addresses & Hashes */
+body.light-theme .font-mono,
+body.light-theme code,
+body.light-theme pre {
+  font-family: 'IBM Plex Mono', monospace !important;
+  color: #1E293B !important;
+}
+
+body.light-theme .text-cyan-400,
+body.light-theme .text-cyan-300 {
+  color: #166534 !important;
+}
+
+body.light-theme .text-emerald-400,
+body.light-theme .text-emerald-300 {
+  color: #16A34A !important;
+}
+
+body.light-theme .text-slate-400,
+body.light-theme .text-slate-300 {
+  color: #374151 !important;
+}
+
+body.light-theme .text-slate-500 {
+  color: #6B7280 !important;
+}
+
+body.light-theme .text-slate-200,
+body.light-theme .text-slate-100,
+body.light-theme .text-white:not(button.bg-blue-600 *):not(button.bg-gradient-to-r *):not(aside nav button.font-semibold *):not(.bg-red-600 *) {
+  color: #111827 !important;
+}
+
+/* Replace dark border classes */
+body.light-theme *[class*="border-slate-800"],
+body.light-theme *[class*="border-slate-700"],
+body.light-theme *[class*="border-slate-900"] {
+  border-color: #D6DEE8 !important;
+}
+
+/* 5. TABLES & DATA GRIDS */
+body.light-theme table {
+  color: #111827 !important;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+body.light-theme table thead tr {
+  background-color: #EEF2F5 !important;
+  border-bottom: 1px solid #D6DEE8 !important;
+  color: #374151 !important;
+  font-weight: 700;
+}
+
+body.light-theme table tbody tr {
+  background-color: #FFFFFF !important;
+  border-bottom: 1px solid #E5E7EB !important;
+  transition: background-color 150ms ease !important;
+}
+
+body.light-theme table tbody tr:nth-child(even) {
+  background-color: #F8FAFC !important;
+}
+
+body.light-theme table tbody tr:hover {
+  background-color: #DCFCE7 !important;
+  border-left: 3px solid #16A34A !important;
+}
+
+/* 6. FORMS, INPUTS & CONTROLS */
+body.light-theme input:not([type="checkbox"]), 
+body.light-theme select,
+body.light-theme textarea {
+  background-color: #FFFFFF !important;
+  border: 1px solid #D6DEE8 !important;
+  color: #111827 !important;
+  border-radius: 12px !important;
+  transition: all 200ms ease !important;
+}
+
+body.light-theme input:focus, 
+body.light-theme select:focus,
+body.light-theme textarea:focus {
+  border-color: #16A34A !important;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2) !important;
+}
+
+body.light-theme ::placeholder {
+  color: #94A3B8 !important;
+}
+
+/* 7. BUTTONS */
+/* Primary Action Buttons (Dark Green #166534) */
+body.light-theme button.bg-blue-600,
+body.light-theme button.bg-gradient-to-r {
+  background: #166534 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 2px 8px rgba(22, 101, 52, 0.2) !important;
+  font-weight: 600 !important;
+  transition: all 200ms ease !important;
+}
+
+body.light-theme button.bg-blue-600:hover,
+body.light-theme button.bg-gradient-to-r:hover {
+  background: #14532D !important;
+  box-shadow: 0 4px 14px rgba(20, 83, 45, 0.3) !important;
+}
+
+/* Secondary Buttons */
+body.light-theme button.bg-slate-900:not(.react-flow *),
+body.light-theme button.bg-slate-800:not(.react-flow *) {
+  background-color: #FFFFFF !important;
+  border: 1px solid #16A34A !important;
+  color: #166534 !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+}
+
+body.light-theme button.bg-slate-900:hover:not(.react-flow *),
+body.light-theme button.bg-slate-800:hover:not(.react-flow *) {
+  background-color: #DCFCE7 !important;
+  color: #14532D !important;
+}
+
+/* Danger Buttons */
+body.light-theme button.bg-red-600,
+body.light-theme button.bg-red-950 {
+  background-color: #DC2626 !important;
+  color: #FFFFFF !important;
+  border: 1px solid #B91C1C !important;
+}
+
+/* 8. STATUS BADGES & PILLS */
+body.light-theme .bg-red-950,
+body.light-theme .bg-red-900\/60 {
+  background-color: #FEE2E2 !important;
+  color: #DC2626 !important;
+  border-color: #FCA5A5 !important;
+}
+
+body.light-theme .bg-amber-950,
+body.light-theme .bg-amber-900\/60 {
+  background-color: #FEF3C7 !important;
+  color: #D97706 !important;
+  border-color: #FDE68A !important;
+}
+
+body.light-theme .bg-emerald-950,
+body.light-theme .bg-emerald-900\/60 {
+  background-color: #DCFCE7 !important;
+  color: #16A34A !important;
+  border-color: #86EFAC !important;
+}
+
+body.light-theme .bg-blue-950,
+body.light-theme .bg-blue-900\/60 {
+  background-color: #DBEAFE !important;
+  color: #2563EB !important;
+  border-color: #93C5FD !important;
+}
+
+body.light-theme .bg-purple-950,
+body.light-theme .bg-purple-900\/60 {
+  background-color: #F3E8FF !important;
+  color: #7C3AED !important;
+  border-color: #D8B4FE !important;
+}
+
+body.light-theme .bg-slate-900,
+body.light-theme .bg-slate-950 {
+  background-color: #F1F5F9 !important;
+  color: #475569 !important;
+  border-color: #CBD5E1 !important;
+}
+
+/* 9. MODALS, DRAWERS & DROPDOWNS */
+/* Light Modal Backdrop Overlay */
+body.light-theme .fixed.inset-0.bg-black\/80,
+body.light-theme .fixed.inset-0.bg-slate-950\/80 {
+  background-color: rgba(15, 23, 42, 0.25) !important;
+  backdrop-filter: blur(4px) !important;
+}
+
+/* Modal Dialog Windows */
+body.light-theme div[class*="bg-[#0F172A]"],
+body.light-theme div[class*="bg-[#111827]"],
+body.light-theme div[class*="bg-[#070B14]"] {
+  background-color: #FFFFFF !important;
+  border: 1px solid #D6DEE8 !important;
+  color: #111827 !important;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12) !important;
+  border-radius: 16px !important;
+}
+
+/* 10. RECHARTS REFACTORING */
+body.light-theme .recharts-default-tooltip,
+body.light-theme .recharts-tooltip-wrapper > div {
+  background-color: #FFFFFF !important;
+  border: 1px solid #D6DEE8 !important;
+  color: #111827 !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08) !important;
+  border-radius: 12px !important;
+}
+
+body.light-theme .recharts-cartesian-grid line {
+  stroke: #E5E7EB !important;
+}
+
+body.light-theme .recharts-text,
+body.light-theme .recharts-label {
+  fill: #475569 !important;
+}
+
+/* 11. REACT FLOW GRAPH CANVAS */
+body.light-theme .react-flow {
+  background-color: #F8FAFC !important;
+}
+
+body.light-theme .react-flow__background {
+  background-color: #F8FAFC !important;
+}
+
+body.light-theme .react-flow__node {
+  background-color: #FFFFFF !important;
+  border: 1px solid #D6DEE8 !important;
+  color: #111827 !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06) !important;
+  border-radius: 12px !important;
+}
+
+body.light-theme .react-flow__controls {
+  background-color: #FFFFFF !important;
+  border: 1px solid #D6DEE8 !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06) !important;
+  border-radius: 10px !important;
+}
+
+body.light-theme .react-flow__controls button {
+  background-color: #FFFFFF !important;
+  border-bottom: 1px solid #E5E7EB !important;
+  color: #374151 !important;
+  fill: #374151 !important;
+}
+
+body.light-theme .react-flow__controls button:hover {
+  background-color: #DCFCE7 !important;
+  color: #166534 !important;
+  fill: #166534 !important;
+}
+
+body.light-theme .react-flow__minimap {
+  background-color: #FFFFFF !important;
+  border: 1px solid #D6DEE8 !important;
+  border-radius: 10px !important;
+}
+
+/* Light Theme Scrollbars */
+body.light-theme ::-webkit-scrollbar-track {
+  background: #EEF2F5 !important;
+}
+body.light-theme ::-webkit-scrollbar-thumb {
+  background: #CBD5E1 !important;
+  border-radius: 4px;
+}
+body.light-theme ::-webkit-scrollbar-thumb:hover {
+  background: #16A34A !important;
+}
