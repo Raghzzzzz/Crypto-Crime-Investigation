@@ -55,7 +55,7 @@ export default function Navbar({ onOpenSearchModal, onOpenAIAssistant, onOpenCha
 
   return (
     <header
-      className={`fixed top-0 right-0 h-16 bg-[#0B1220]/90 backdrop-blur-xl border-b border-slate-800/80 z-20 transition-all duration-300 flex items-center justify-between px-6 ${
+      className={`fixed top-0 right-0 h-[72px] bg-[#0B0F17]/94 backdrop-blur-xl border-b border-slate-800/80 z-20 transition-all duration-300 flex items-center justify-between px-6 ${
         isSidebarCollapsed ? 'left-20' : 'left-64'
       }`}
     >
@@ -63,11 +63,11 @@ export default function Navbar({ onOpenSearchModal, onOpenAIAssistant, onOpenCha
       <div className="relative w-full max-w-lg">
         <button
           onClick={onOpenSearchModal}
-          className="w-full pl-10 pr-12 py-2 rounded-xl bg-slate-900/90 border border-slate-800 text-left text-xs text-slate-400 hover:border-slate-700 transition flex items-center justify-between group"
+          className="w-full h-11 pl-11 pr-12 rounded-xl bg-slate-900/90 border border-slate-800 text-left text-xs text-slate-400 hover:border-emerald-500/50 transition flex items-center justify-between group font-['Inter']"
         >
-          <div className="flex items-center gap-2">
-            <Search className="w-4 h-4 text-slate-400 group-hover:text-cyan-400 transition" />
-            <span className="truncate">{t('universalSearch')}</span>
+          <div className="flex items-center gap-2.5">
+            <Search className="w-4 h-4 text-slate-400 group-hover:text-emerald-400 transition" />
+            <span className="truncate text-xs font-normal">{t('universalSearch')}</span>
           </div>
           <span className="hidden sm:inline text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">
             Ctrl + K
@@ -75,8 +75,8 @@ export default function Navbar({ onOpenSearchModal, onOpenAIAssistant, onOpenCha
         </button>
       </div>
 
-      {/* Action Controls */}
-      <div className="flex items-center gap-3">
+      {/* Action Controls with 16px Spacing */}
+      <div className="flex items-center gap-4">
         {/* Theme Mode Toggle (Dark Navy / Enterprise Green Intelligence Light) */}
         <button
           onClick={() => onToggleTheme && onToggleTheme()}
@@ -93,11 +93,11 @@ export default function Navbar({ onOpenSearchModal, onOpenAIAssistant, onOpenCha
         {/* AI Cyber Assistant Trigger */}
         <button
           onClick={onOpenAIAssistant}
-          className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white text-xs font-medium shadow-md shadow-blue-900/40 transition hover:scale-[1.02]"
+          className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-medium shadow-md shadow-emerald-900/40 transition hover:scale-[1.02]"
         >
-          <Bot className="w-4 h-4 text-cyan-200" />
+          <Bot className="w-4 h-4 text-emerald-200" />
           <span className="hidden sm:inline">{t('aiAssistant')}</span>
-          <span className="w-2 h-2 rounded-full bg-cyan-300 animate-pulse"></span>
+          <span className="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
         </button>
 
         {/* Test Live Toast Alert Trigger Button */}

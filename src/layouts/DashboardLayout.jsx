@@ -24,8 +24,8 @@ export default function DashboardLayout({ children, activeView, setActiveView, t
   };
 
   return (
-    <div className={`min-h-screen font-sans selection:bg-cyan-500 selection:text-black transition-colors duration-300 ${
-      themeMode === 'light' ? 'bg-[#E9EEF5] text-slate-900' : 'bg-[#0B1220] text-slate-100'
+    <div className={`min-h-screen font-sans selection:bg-emerald-500 selection:text-black transition-colors duration-300 ${
+      themeMode === 'light' ? 'bg-[#E9EEF5] text-slate-900' : 'bg-[#0B0F17] text-slate-100'
     }`}>
       {/* Collapsible Sidebar */}
       <Sidebar
@@ -47,7 +47,7 @@ export default function DashboardLayout({ children, activeView, setActiveView, t
 
       {/* Main Content Area */}
       <main
-        className={`pt-20 px-6 transition-all duration-300 ${
+        className={`pt-24 px-8 pb-12 transition-all duration-300 ${
           isSidebarCollapsed ? 'ml-20' : 'ml-64'
         }`}
       >

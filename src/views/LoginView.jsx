@@ -49,31 +49,31 @@ export default function LoginView({ onLoginSuccess }) {
   };
 
   return (
-    <div className="min-h-screen w-full bg-[#070C14] text-slate-100 flex items-center justify-center p-4 sm:p-6 relative overflow-hidden font-sans selection:bg-cyan-500 selection:text-black">
+    <div className="min-h-screen w-full bg-[#0B0F17] text-slate-100 flex items-center justify-center p-4 sm:p-6 relative overflow-hidden font-sans selection:bg-emerald-500 selection:text-black">
       {/* Background Animated Cyber Mesh Grids */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(6,182,212,0.15),rgba(255,255,255,0))] pointer-events-none" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(16,185,129,0.15),rgba(255,255,255,0))] pointer-events-none" />
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#1e293b15_1px,transparent_1px),linear-gradient(to_bottom,#1e293b15_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none" />
 
       {/* Main Glassmorphic Container */}
       <div className="w-full max-w-5xl rounded-3xl bg-slate-900/70 border border-slate-800/80 backdrop-blur-2xl shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 relative z-10">
         
         {/* Left Side: Branding & Cyber Aesthetics */}
-        <div className="lg:col-span-6 p-8 sm:p-12 bg-gradient-to-br from-[#0B132B] via-[#091022] to-blue-950/60 border-b lg:border-b-0 lg:border-r border-slate-800/80 flex flex-col justify-between relative overflow-hidden">
-          <div className="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-cyan-500/10 blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-24 -right-24 w-72 h-72 rounded-full bg-blue-600/10 blur-3xl pointer-events-none" />
+        <div className="lg:col-span-6 p-8 sm:p-12 bg-gradient-to-br from-[#121927] via-[#0E1420] to-emerald-950/40 border-b lg:border-b-0 lg:border-r border-slate-800/80 flex flex-col justify-between relative overflow-hidden">
+          <div className="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-24 -right-24 w-72 h-72 rounded-full bg-teal-600/10 blur-3xl pointer-events-none" />
 
           {/* Top Logo & Title */}
           <div>
             <div className="flex items-center gap-3 mb-6">
-              <div className="relative flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-500 shadow-xl shadow-cyan-500/20">
+              <div className="relative flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-500 shadow-xl shadow-emerald-500/20">
                 <Shield className="w-6 h-6 text-white absolute" />
-                <Blocks className="w-4 h-4 text-cyan-200 translate-x-1 translate-y-1 opacity-90" />
+                <Blocks className="w-4 h-4 text-emerald-200 translate-x-1 translate-y-1 opacity-90" />
               </div>
               <div>
                 <h1 className="text-xl font-bold tracking-tight text-white font-['Space_Grotesk'] leading-tight">
-                  SENTINEL<span className="text-cyan-400">TRACE</span>
+                  SENTINEL<span className="text-emerald-400">TRACE</span>
                 </h1>
-                <span className="text-[10px] text-cyan-400 font-mono tracking-widest uppercase">
+                <span className="text-[10px] text-emerald-400 font-mono tracking-widest uppercase">
                   Enterprise AI Forensics
                 </span>
               </div>
@@ -162,7 +162,7 @@ export default function LoginView({ onLoginSuccess }) {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="investigator@interpol.int"
-                    className="w-full pl-10 pr-4 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 font-mono transition"
+                    className="w-full pl-10 pr-4 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 font-mono transition"
                   />
                 </div>
               </div>
@@ -180,7 +180,7 @@ export default function LoginView({ onLoginSuccess }) {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••••••"
-                    className="w-full pl-10 pr-10 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 font-mono transition"
+                    className="w-full pl-10 pr-10 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 font-mono transition"
                   />
                   <button
                     type="button"
@@ -199,7 +199,7 @@ export default function LoginView({ onLoginSuccess }) {
                     type="checkbox"
                     checked={rememberMe}
                     onChange={(e) => setRememberMe(e.target.checked)}
-                    className="rounded bg-slate-950 border-slate-800 text-cyan-500 focus:ring-0"
+                    className="rounded bg-slate-950 border-slate-800 text-emerald-500 focus:ring-0"
                   />
                   <span>Remember Device</span>
                 </label>
@@ -207,7 +207,7 @@ export default function LoginView({ onLoginSuccess }) {
                 <button
                   type="button"
                   onClick={handleForgotPassword}
-                  className="text-cyan-400 hover:underline text-xs font-medium"
+                  className="text-emerald-400 hover:underline text-xs font-medium"
                 >
                   Forgot Password?
                 </button>
@@ -217,7 +217,7 @@ export default function LoginView({ onLoginSuccess }) {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 via-cyan-600 to-cyan-500 hover:opacity-95 text-white font-bold text-xs transition shadow-lg shadow-blue-900/40 flex items-center justify-center gap-2 font-['Space_Grotesk'] tracking-wide"
+                className="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-500 hover:opacity-95 text-white font-bold text-xs transition shadow-lg shadow-emerald-900/40 flex items-center justify-center gap-2 font-['Space_Grotesk'] tracking-wide"
               >
                 {loading ? (
                   <span className="flex items-center gap-2 font-mono">

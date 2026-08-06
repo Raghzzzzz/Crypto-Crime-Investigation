@@ -78,14 +78,14 @@ export default function Sidebar({ activeView, setActiveView, isCollapsed, setIsC
         {/* Brand Header */}
         <div className="h-16 px-4 flex items-center justify-between border-b border-slate-800/80">
           <div className="flex items-center gap-3 overflow-hidden">
-            <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 shadow-lg shadow-blue-500/20 shrink-0">
+            <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-500 shadow-lg shadow-emerald-500/20 shrink-0">
               <Shield className="w-5 h-5 text-white absolute" />
-              <Blocks className="w-3.5 h-3.5 text-cyan-200 translate-x-1 translate-y-1 opacity-90" />
+              <Blocks className="w-3.5 h-3.5 text-emerald-200 translate-x-1 translate-y-1 opacity-90" />
             </div>
             {!isCollapsed && (
               <div className="flex flex-col">
                 <span className="font-semibold text-sm tracking-tight text-white font-['Space_Grotesk'] leading-tight">
-                  SENTINEL<span className="text-cyan-400">TRACE</span>
+                  SENTINEL<span className="text-emerald-400">TRACE</span>
                 </span>
                 <span className="text-[10px] text-slate-400 tracking-wider uppercase font-mono">
                   {t('cryptoCrimeAI')}
@@ -118,7 +118,7 @@ export default function Sidebar({ activeView, setActiveView, isCollapsed, setIsC
         )}
 
         {/* Navigation Menu */}
-        <nav className="p-2 space-y-1 overflow-y-auto max-h-[calc(100vh-180px)]">
+        <nav className="p-3 space-y-1.5 overflow-y-auto max-h-[calc(100vh-190px)]">
           {filteredMenuItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeView === item.id;
@@ -127,9 +127,9 @@ export default function Sidebar({ activeView, setActiveView, isCollapsed, setIsC
               <button
                 key={item.id}
                 onClick={() => setActiveView(item.id)}
-                className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-all group ${
+                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium transition-all group ${
                   isActive
-                    ? 'bg-blue-600/15 text-blue-400 border border-blue-500/30 shadow-md shadow-blue-900/20 font-semibold'
+                    ? 'bg-emerald-500/15 text-white border-l-4 border-emerald-500 border-t border-r border-b border-emerald-500/30 shadow-lg shadow-emerald-900/20 font-bold'
                     : 'text-slate-400 hover:text-slate-100 hover:bg-slate-800/50'
                 }`}
                 title={label}
@@ -137,7 +137,7 @@ export default function Sidebar({ activeView, setActiveView, isCollapsed, setIsC
                 <div className="flex items-center gap-3 min-w-0">
                   <Icon
                     className={`w-4 h-4 shrink-0 transition-colors ${
-                      isActive ? 'text-cyan-400' : 'text-slate-400 group-hover:text-slate-200'
+                      isActive ? 'text-white' : 'text-slate-400 group-hover:text-slate-200'
                     }`}
                   />
                   {!isCollapsed && <span className="truncate">{label}</span>}
@@ -147,7 +147,7 @@ export default function Sidebar({ activeView, setActiveView, isCollapsed, setIsC
                   <span
                     className={`text-[9px] px-1.5 py-0.5 rounded-full font-mono ${
                       isActive
-                        ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30'
+                        ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
                         : 'bg-slate-800 text-slate-400'
                     }`}
                   >
@@ -160,22 +160,22 @@ export default function Sidebar({ activeView, setActiveView, isCollapsed, setIsC
         </nav>
       </div>
 
-      {/* User Agency Footer */}
+      {/* User Agency Footer with 16px Padding */}
       {!isCollapsed && (
-        <div className="p-3 border-t border-slate-800/80 bg-slate-900/40 space-y-2">
+        <div className="p-4 border-t border-slate-800/80 bg-slate-900/40 space-y-2">
           <button
             onClick={() => setActiveView('profile')}
-            className="w-full flex items-center justify-between hover:bg-slate-800/50 p-1.5 rounded-xl transition text-left"
+            className="w-full flex items-center justify-between hover:bg-slate-800/50 p-2 rounded-xl transition text-left"
           >
             <div className="flex items-center gap-2.5 min-w-0">
               <img
                 src={user?.avatar || 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=100&q=80'}
                 alt={user?.name}
-                className="w-8 h-8 rounded-lg object-cover border border-cyan-500/40 shrink-0"
+                className="w-8 h-8 rounded-lg object-cover border border-emerald-500/40 shrink-0"
               />
               <div className="flex flex-col min-w-0">
-                <span className="text-xs font-medium text-white truncate">{user?.name || 'Sarah Connor'}</span>
-                <span className="text-[10px] text-cyan-400 truncate">{userRole || 'ADMIN'}</span>
+                <span className="text-xs font-semibold text-white truncate">{user?.name || 'Sarah Connor'}</span>
+                <span className="text-[10px] text-emerald-400 font-mono truncate">{userRole || 'ADMIN'}</span>
               </div>
             </div>
             <span className="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800 shrink-0">
