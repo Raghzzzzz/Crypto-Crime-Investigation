@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import confetti from 'canvas-confetti';
 import reportService from '../services/reportService';
 import Loader from '../components/common/Loader';
+import PermissionGate from '../components/common/PermissionGate';
 import { 
   FileText, 
   Download, 
@@ -11,11 +12,11 @@ import {
   Sparkles, 
   Share2, 
   Printer, 
-  ShieldCheck,
-  Archive,
-  FileCode,
-  AlertTriangle,
-  RefreshCw
+  ShieldCheck, 
+  Archive, 
+  FileCode, 
+  AlertTriangle, 
+  RefreshCw 
 } from 'lucide-react';
 
 export default function ReportsView() {
@@ -239,48 +240,60 @@ export default function ReportsView() {
 
         {/* Multi-Format Export Center */}
         <div className="flex flex-wrap items-center gap-2">
-          <button
-            onClick={handleExportPDF}
-            className="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-xs font-semibold text-slate-200 transition flex items-center gap-1.5"
-          >
-            <Download className="w-3.5 h-3.5 text-cyan-400" />
-            PDF Affidavit
-          </button>
-          <button
-            onClick={handleExportCSV}
-            className="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-xs font-semibold text-slate-200 transition flex items-center gap-1.5"
-          >
-            <Download className="w-3.5 h-3.5 text-emerald-400" />
-            CSV
-          </button>
-          <button
-            onClick={handleExportExcel}
-            className="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-xs font-semibold text-slate-200 transition flex items-center gap-1.5"
-          >
-            <Download className="w-3.5 h-3.5 text-emerald-500" />
-            Excel (.xlsx)
-          </button>
-          <button
-            onClick={handleExportJSON}
-            className="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-xs font-semibold text-slate-200 transition flex items-center gap-1.5"
-          >
-            <Download className="w-3.5 h-3.5 text-purple-400" />
-            JSON
-          </button>
-          <button
-            onClick={handleExportXML}
-            className="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-xs font-semibold text-slate-200 transition flex items-center gap-1.5"
-          >
-            <Download className="w-3.5 h-3.5 text-amber-400" />
-            XML
-          </button>
-          <button
-            onClick={handleExportZip}
-            className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 hover:opacity-90 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-lg shadow-blue-900/30"
-          >
-            <Archive className="w-3.5 h-3.5 text-cyan-200" />
-            Encrypted ZIP Bundle
-          </button>
+          <PermissionGate permission="reports:export" disabled={true}>
+            <button
+              onClick={handleExportPDF}
+              className="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-xs font-semibold text-slate-200 transition flex items-center gap-1.5"
+            >
+              <Download className="w-3.5 h-3.5 text-cyan-400" />
+              PDF Affidavit
+            </button>
+          </PermissionGate>
+          <PermissionGate permission="reports:export" disabled={true}>
+            <button
+              onClick={handleExportCSV}
+              className="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-xs font-semibold text-slate-200 transition flex items-center gap-1.5"
+            >
+              <Download className="w-3.5 h-3.5 text-emerald-400" />
+              CSV
+            </button>
+          </PermissionGate>
+          <PermissionGate permission="reports:export" disabled={true}>
+            <button
+              onClick={handleExportExcel}
+              className="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-xs font-semibold text-slate-200 transition flex items-center gap-1.5"
+            >
+              <Download className="w-3.5 h-3.5 text-emerald-500" />
+              Excel (.xlsx)
+            </button>
+          </PermissionGate>
+          <PermissionGate permission="reports:export" disabled={true}>
+            <button
+              onClick={handleExportJSON}
+              className="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-xs font-semibold text-slate-200 transition flex items-center gap-1.5"
+            >
+              <Download className="w-3.5 h-3.5 text-purple-400" />
+              JSON
+            </button>
+          </PermissionGate>
+          <PermissionGate permission="reports:export" disabled={true}>
+            <button
+              onClick={handleExportXML}
+              className="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-xs font-semibold text-slate-200 transition flex items-center gap-1.5"
+            >
+              <Download className="w-3.5 h-3.5 text-amber-400" />
+              XML
+            </button>
+          </PermissionGate>
+          <PermissionGate permission="reports:export" disabled={true}>
+            <button
+              onClick={handleExportZip}
+              className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 hover:opacity-90 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-lg shadow-blue-900/30"
+            >
+              <Archive className="w-3.5 h-3.5 text-cyan-200" />
+              Encrypted ZIP Bundle
+            </button>
+          </PermissionGate>
         </div>
       </div>
 

@@ -1,11 +1,25 @@
 import dbService from '../services/dbService.js';
+import { getRolePermissions } from '../config/rbacConfig.js';
 
 export const getInvestigators = async (req, res) => {
   const users = await dbService.getAllUsers();
-  res.json({ success: true, data: users });
+  const usersWithPermissions = users.map(u => ({
+    ...u,
+    permissions: u.permissions || getRolePermissions(u.role)
+  }));
+  res.json({ success: true, data: usersWithPermissions });
 };
 
 export const getProfile = async (req, res) => {
+  if (req.user) {
+    const user = await dbService.findUserById(req.user.id);
+    if (user) {
+      const { passwordHash, passwords, ...clean } = user;
+      clean.permissions = getRolePermissions(clean.role);
+      return res.json({ success: true, data: clean });
+    }
+  }
+
   const users = await dbService.getAllUsers();
   res.json({
     success: true,
@@ -36,8 +50,21 @@ export const getActivity = (req, res) => {
 
 export const createInvestigator = async (req, res) => {
   try {
-    const newUser = await dbService.createUser(req.body);
-    const { passwordHash, ...cleanUser } = newUser;
+    const adminUser = req.user ? req.user.name : 'System Administrator';
+    const newUser = await dbService.createUser({
+      ...req.body,
+      createdBy: adminUser
+    });
+
+    await dbService.createAuditLog({
+      agentName: adminUser,
+      agentRole: 'ADMIN',
+      action: `USER_PROVISIONED: Created ${newUser.name} (${newUser.email}) with role [${newUser.role}]`,
+      status: 'Success'
+    });
+
+    const { passwordHash, passwords, ...cleanUser } = newUser;
+    cleanUser.permissions = getRolePermissions(cleanUser.role);
     res.status(201).json({ success: true, data: cleanUser });
   } catch (err) {
     res.status(400).json({ success: false, message: err.message });
@@ -45,12 +72,124 @@ export const createInvestigator = async (req, res) => {
 };
 
 export const updateInvestigator = async (req, res) => {
-  const users = await dbService.getAllUsers();
-  const user = users.find(u => u.id === req.params.id);
-  res.json({ success: true, data: user || users[0] });
+  try {
+    const { id } = req.params;
+    const adminUser = req.user ? req.user.name : 'System Administrator';
+    const updated = await dbService.updateUser(id, req.body);
+
+    await dbService.createAuditLog({
+      agentName: adminUser,
+      agentRole: 'ADMIN',
+      action: `USER_UPDATED: Modified record for ${updated.name} (${updated.employeeId})`,
+      status: 'Success'
+    });
+
+    const { passwordHash, passwords, ...clean } = updated;
+    clean.permissions = getRolePermissions(clean.role);
+    res.json({ success: true, data: clean });
+  } catch (err) {
+    res.status(400).json({ success: false, message: err.message });
+  }
 };
 
-export const deleteInvestigator = (req, res) => {
-  const { id } = req.params;
-  res.json({ success: true, message: `Investigator ${id} deactivated` });
+export const toggleInvestigatorStatus = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { status } = req.body;
+    const adminUser = req.user ? req.user.name : 'System Administrator';
+    const updated = await dbService.updateUserStatus(id, status);
+
+    await dbService.createAuditLog({
+      agentName: adminUser,
+      agentRole: 'ADMIN',
+      action: `USER_STATUS_CHANGED: Set status of ${updated.name} to [${status}]`,
+      status: 'Success'
+    });
+
+    const { passwordHash, passwords, ...clean } = updated;
+    res.json({ success: true, data: clean });
+  } catch (err) {
+    res.status(400).json({ success: false, message: err.message });
+  }
+};
+
+export const assignInvestigatorRole = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { role } = req.body;
+    const adminUser = req.user ? req.user.name : 'System Administrator';
+    const updated = await dbService.updateUserRole(id, role);
+
+    await dbService.createAuditLog({
+      agentName: adminUser,
+      agentRole: 'ADMIN',
+      action: `USER_ROLE_REASSIGNED: Changed role of ${updated.name} to [${role}]`,
+      status: 'Success'
+    });
+
+    const { passwordHash, passwords, ...clean } = updated;
+    clean.permissions = getRolePermissions(clean.role);
+    res.json({ success: true, data: clean });
+  } catch (err) {
+    res.status(400).json({ success: false, message: err.message });
+  }
+};
+
+export const adminResetPassword = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { newPassword } = req.body;
+    const adminUser = req.user ? req.user.name : 'System Administrator';
+    const updated = await dbService.updateUserPassword(id, newPassword || 'Password@123');
+
+    await dbService.createAuditLog({
+      agentName: adminUser,
+      agentRole: 'ADMIN',
+      action: `ADMIN_PASSWORD_RESET: Force password reset for ${updated.name} (${updated.employeeId})`,
+      status: 'Success'
+    });
+
+    res.json({ success: true, message: `Password reset successfully for ${updated.name}` });
+  } catch (err) {
+    res.status(400).json({ success: false, message: err.message });
+  }
+};
+
+export const deleteInvestigator = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const adminUser = req.user ? req.user.name : 'System Administrator';
+    await dbService.deleteUser(id);
+
+    await dbService.createAuditLog({
+      agentName: adminUser,
+      agentRole: 'ADMIN',
+      action: `USER_DEACTIVATED: Removed user ID ${id} from active agency directory`,
+      status: 'Success'
+    });
+
+    res.json({ success: true, message: `Investigator ${id} deactivated` });
+  } catch (err) {
+    res.status(400).json({ success: false, message: err.message });
+  }
+};
+
+export const getSessions = async (req, res) => {
+  const sessions = await dbService.getUserSessions();
+  res.json({ success: true, data: sessions });
+};
+
+export const revokeSession = async (req, res) => {
+  const { sessionId } = req.params;
+  const adminUser = req.user ? req.user.name : 'System Administrator';
+  await dbService.revokeSession(sessionId);
+
+  await dbService.createAuditLog({
+    agentName: adminUser,
+    agentRole: 'ADMIN',
+    action: `SESSION_FORCED_TERMINATION: Revoked active token session ID ${sessionId}`,
+    status: 'Success'
+  });
+
+  res.json({ success: true, message: `Session ${sessionId} successfully terminated.` });
 };

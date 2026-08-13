@@ -1,7 +1,11 @@
 import React, { lazy, Suspense } from 'react';
 import Loader from '../components/common/Loader';
+import UnauthorizedView from '../components/common/UnauthorizedView';
+import useAuth from '../hooks/useAuth';
+import { canAccessView, normalizeRole, ROLES } from '../config/rbacConfig';
 
 const DashboardPage = lazy(() => import('../pages/Dashboard'));
+const DashboardSystemAdmin = lazy(() => import('../pages/Dashboard/DashboardSystemAdmin'));
 const BlockchainExplorerPage = lazy(() => import('../pages/BlockchainExplorer'));
 const WalletInvestigationPage = lazy(() => import('../pages/WalletInvestigation'));
 const TransactionExplorerPage = lazy(() => import('../pages/TransactionExplorer'));
@@ -21,10 +25,41 @@ const FeedbackView = lazy(() => import('../views/FeedbackView'));
 const InvestigatorManagementView = lazy(() => import('../views/InvestigatorManagementView'));
 
 export default function AppRoutes({ activeView, setActiveView, themeMode, toggleTheme, onTriggerToast }) {
+  const { user, userRole } = useAuth();
+  const currentRole = normalizeRole(userRole || user?.role);
+
+  // Zero Trust Route Guard: Check permission before mounting view
+  const isAuthorized = canAccessView(user, activeView);
+
+  if (!isAuthorized) {
+    return (
+      <UnauthorizedView
+        onNavigate={(view) => setActiveView(view)}
+        attemptedResource={activeView}
+      />
+    );
+  }
+
+  const cleanView = String(activeView || '').trim().replace(/^\//, '');
+
   const renderView = () => {
-    switch (activeView) {
+    switch (cleanView) {
+      case 'admin/dashboard':
+      case 'admin-dashboard':
+        return <DashboardSystemAdmin onNavigate={(view) => setActiveView(view)} />;
+
+      case 'investigator/dashboard':
+      case 'investigator-dashboard':
+      case 'field/dashboard':
+      case 'field-dashboard':
+      case 'analytics/dashboard':
+      case 'analytics-dashboard':
       case 'dashboard':
-        return <DashboardPage onNavigate={(view) => setActiveView(view)} />;
+        if (currentRole === ROLES.ADMIN) {
+          return <DashboardSystemAdmin onNavigate={(view) => setActiveView(view)} />;
+        }
+        return <DashboardPage onNavigate={(view) => setActiveView(view)} roleView={cleanView} />;
+
       case 'explorer':
         return <BlockchainExplorerPage />;
       case 'wallet':

@@ -6,8 +6,13 @@ import {
   updateCase, 
   deleteCase 
 } from '../controllers/caseController.js';
+import { authenticateToken, investigativeAccessGuard } from '../middleware/authMiddleware.js';
 
 const router = express.Router();
+
+// Apply auth & investigative access guard
+router.use(authenticateToken);
+router.use(investigativeAccessGuard);
 
 router.get('/', getCases);
 router.get('/:id', getCaseById);

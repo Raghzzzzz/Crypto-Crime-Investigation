@@ -1,16 +1,20 @@
 import express from 'express';
 import { 
   getLatestBlocks, 
-  getLatestTransactions, 
-  getSmartContracts, 
-  searchBlockchain 
+  getBlockDetails, 
+  getGasOracle, 
+  getChainHealth 
 } from '../controllers/blockchainController.js';
+import { authenticateToken, investigativeAccessGuard } from '../middleware/authMiddleware.js';
 
 const router = express.Router();
 
+router.use(authenticateToken);
+router.use(investigativeAccessGuard);
+
 router.get('/blocks', getLatestBlocks);
-router.get('/transactions/latest', getLatestTransactions);
-router.get('/contracts', getSmartContracts);
-router.get('/search', searchBlockchain);
+router.get('/blocks/:height', getBlockDetails);
+router.get('/gas', getGasOracle);
+router.get('/health', getChainHealth);
 
 export default router;

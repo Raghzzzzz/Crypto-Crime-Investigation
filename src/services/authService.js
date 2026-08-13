@@ -1,5 +1,6 @@
 import apiClient from './apiClient';
 import mockUsers from '../data/mockUsers';
+import { getRolePermissions, normalizeRole, ROLES } from '../config/rbacConfig';
 
 let failedPasswordAttempts = {};
 let lockedPasswordUsers = {};
@@ -25,17 +26,14 @@ export const authService = {
   },
 
   generateEmployeeId: (role) => {
+    const cleanRole = normalizeRole(role);
     const prefixMap = {
-      'ADMIN': 'ADM',
-      'System Administrator': 'ADM',
-      'SENIOR_INVESTIGATOR': 'LID',
-      'Lead Investigator': 'LID',
-      'JUNIOR_INVESTIGATOR': 'INV',
-      'Investigator': 'INV',
-      'ANALYST': 'ANA',
-      'Intelligence Analyst': 'ANA'
+      [ROLES.ADMIN]: 'ADM',
+      [ROLES.SENIOR_INVESTIGATOR]: 'LID',
+      [ROLES.JUNIOR_INVESTIGATOR]: 'INV',
+      [ROLES.ANALYST]: 'ANA'
     };
-    const prefix = prefixMap[role] || 'INV';
+    const prefix = prefixMap[cleanRole] || 'INV';
     let rand = Math.floor(100 + Math.random() * 899);
     let candidate = `${prefix}-${rand}`;
     while (mockUsers.some(u => u.employeeId === candidate)) {
@@ -58,13 +56,20 @@ export const authService = {
   login: async (email, password) => {
     try {
       const res = await apiClient.post('/auth/login', { email, password });
-      if (res && res.data && res.data.accessToken) {
-        const payload = res.data;
+      const responseData = res?.data?.data || res?.data;
+      if (responseData && (responseData.accessToken || responseData.token)) {
+        const payload = responseData;
+        const normalizedUserRole = normalizeRole(payload.user?.role || payload.role);
+        
         if (payload.user) {
+          payload.user.role = normalizedUserRole;
+          payload.user.permissions = getRolePermissions(normalizedUserRole);
           localStorage.setItem('sentinel_user', JSON.stringify(payload.user));
         }
-        if (payload.accessToken) {
-          localStorage.setItem('sentinel_token', payload.accessToken);
+        
+        const token = payload.accessToken || payload.token;
+        if (token) {
+          localStorage.setItem('sentinel_token', token);
         }
         if (payload.refreshToken) {
           localStorage.setItem('sentinel_refresh_token', payload.refreshToken);
@@ -87,6 +92,9 @@ export const authService = {
       throw new Error('Invalid email, employee ID, or password. Authorized INTERPOL access only.');
     }
 
+    const cleanRole = normalizeRole(user.role);
+    const cleanPermissions = getRolePermissions(cleanRole);
+
     const mockResponse = {
       accessToken: `jwt_access_token_${user.id}_${Date.now()}`,
       refreshToken: `jwt_refresh_token_${user.id}_${Date.now()}`,
@@ -96,14 +104,14 @@ export const authService = {
         badgeNumber: user.badgeNumber || 'INT-4581',
         name: user.name,
         email: user.email,
-        role: user.role,
+        role: cleanRole,
         department: user.department,
         agency: user.agency || 'INTERPOL',
         country: user.country || 'USA',
         title: user.title,
         avatar: user.avatar,
         status: user.status || 'Active',
-        permissions: user.permissions,
+        permissions: cleanPermissions,
         lastLogin: new Date().toISOString()
       }
     };
@@ -116,18 +124,15 @@ export const authService = {
   },
 
   createUser: async (userData, creatorAdmin) => {
-    // 1. Email format check
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(userData.email)) {
       throw new Error('Invalid email format.');
     }
 
-    // 2. Duplicate check
     if (mockUsers.some(u => u.email.toLowerCase() === userData.email.toLowerCase())) {
       throw new Error('Email already exists in system directory.');
     }
 
-    // 3. Password Validation
     const pwdCheck = authService.validatePassword(userData.password);
     if (!pwdCheck.valid) {
       throw new Error(pwdCheck.message);
@@ -137,19 +142,7 @@ export const authService = {
       throw new Error('Passwords do not match.');
     }
 
-    // Map role strings
-    const roleMapping = {
-      'System Administrator': 'ADMIN',
-      'Lead Investigator': 'SENIOR_INVESTIGATOR',
-      'Investigator': 'JUNIOR_INVESTIGATOR',
-      'Intelligence Analyst': 'ANALYST',
-      'ADMIN': 'ADMIN',
-      'SENIOR_INVESTIGATOR': 'SENIOR_INVESTIGATOR',
-      'JUNIOR_INVESTIGATOR': 'JUNIOR_INVESTIGATOR',
-      'ANALYST': 'ANALYST'
-    };
-
-    const role = roleMapping[userData.role] || 'JUNIOR_INVESTIGATOR';
+    const role = normalizeRole(userData.role);
     const employeeId = userData.employeeId || authService.generateEmployeeId(role);
     const badgeNumber = userData.badgeNumber || authService.generateBadgeNumber();
 
@@ -166,8 +159,9 @@ export const authService = {
       country: userData.country || 'USA',
       role,
       status: userData.status || 'Active',
+      permissions: getRolePermissions(role),
       avatar: userData.profilePhoto || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',
-      createdBy: creatorAdmin?.name || 'System Administrator',
+      createdBy: creatorAdmin?.name || 'Administrator',
       createdDate: new Date().toISOString()
     };
 
@@ -181,7 +175,6 @@ export const authService = {
   },
 
   updatePassword: async (userId, currentPassword, newPassword, confirmPassword) => {
-    // 1. Check lockout status
     if (lockedPasswordUsers[userId]) {
       const lockUntil = lockedPasswordUsers[userId];
       if (Date.now() < lockUntil) {
@@ -198,20 +191,17 @@ export const authService = {
       throw new Error('User record not found.');
     }
 
-    // 2. Verify current password
     if (user.password !== currentPassword) {
       failedPasswordAttempts[userId] = (failedPasswordAttempts[userId] || 0) + 1;
       if (failedPasswordAttempts[userId] >= 5) {
-        lockedPasswordUsers[userId] = Date.now() + 5 * 60 * 1000; // 5 mins lockout
+        lockedPasswordUsers[userId] = Date.now() + 5 * 60 * 1000;
         throw new Error('Too many failed attempts. Account password change locked for 5 minutes.');
       }
       throw new Error(`Current password incorrect. (${5 - failedPasswordAttempts[userId]} attempts remaining)`);
     }
 
-    // Reset failed count on valid current password
     failedPasswordAttempts[userId] = 0;
 
-    // 3. New password validation
     if (currentPassword === newPassword) {
       throw new Error('New password must be different from current password.');
     }
@@ -225,10 +215,8 @@ export const authService = {
       throw new Error('Confirm password does not match new password.');
     }
 
-    // Update password
     user.password = newPassword;
 
-    // Sync localStorage if it's the current user
     const storedUser = localStorage.getItem('sentinel_user');
     if (storedUser) {
       try {
@@ -245,6 +233,126 @@ export const authService = {
     } catch (e) {}
 
     return { success: true, message: 'Password Updated Successfully' };
+  },
+
+  getInvestigators: async () => {
+    try {
+      const res = await apiClient.get('/investigator');
+      if (res && res.data && res.data.data) {
+        return res.data;
+      }
+    } catch (e) {}
+    return { success: true, data: mockUsers };
+  },
+
+  updateInvestigator: async (id, updateData) => {
+    const user = mockUsers.find(u => u.id === id || u.employeeId === id);
+    if (user) {
+      if (updateData.role) {
+        updateData.role = normalizeRole(updateData.role);
+        updateData.permissions = getRolePermissions(updateData.role);
+      }
+      Object.assign(user, updateData);
+    }
+    try {
+      const res = await apiClient.put(`/investigator/${id}`, updateData);
+      if (res && res.data) return res.data;
+    } catch (e) {}
+    return { success: true, data: user };
+  },
+
+  toggleUserStatus: async (id, status) => {
+    const user = mockUsers.find(u => u.id === id || u.employeeId === id);
+    if (user) {
+      user.status = status;
+    }
+    try {
+      const res = await apiClient.patch(`/investigator/${id}/status`, { status });
+      if (res && res.data) return res.data;
+    } catch (e) {}
+    return { success: true, data: user };
+  },
+
+  assignUserRole: async (id, role) => {
+    const cleanRole = normalizeRole(role);
+    const user = mockUsers.find(u => u.id === id || u.employeeId === id);
+    if (user) {
+      user.role = cleanRole;
+      user.permissions = getRolePermissions(cleanRole);
+    }
+    try {
+      const res = await apiClient.patch(`/investigator/${id}/role`, { role: cleanRole });
+      if (res && res.data) return res.data;
+    } catch (e) {}
+    return { success: true, data: user };
+  },
+
+  adminResetPassword: async (id, newPassword) => {
+    const user = mockUsers.find(u => u.id === id || u.employeeId === id);
+    if (user) {
+      user.password = newPassword;
+    }
+    try {
+      const res = await apiClient.post(`/investigator/${id}/reset-password`, { newPassword });
+      if (res && res.data) return res.data;
+    } catch (e) {}
+    return { success: true, message: 'Password reset successfully.' };
+  },
+
+  deleteInvestigator: async (id) => {
+    const idx = mockUsers.findIndex(u => u.id === id || u.employeeId === id);
+    if (idx !== -1) {
+      mockUsers.splice(idx, 1);
+    }
+    try {
+      await apiClient.delete(`/investigator/${id}`);
+    } catch (e) {}
+    return { success: true, message: 'User deactivated.' };
+  },
+
+  getActiveSessions: async () => {
+    try {
+      const res = await apiClient.get('/investigator/sessions/active');
+      if (res && res.data && res.data.data) {
+        return res.data;
+      }
+    } catch (e) {}
+    return {
+      success: true,
+      data: [
+        {
+          id: 'SES-9481',
+          userId: 'USR-001',
+          employeeId: 'ADM-001',
+          userName: 'Sarah Connor',
+          role: ROLES.ADMIN,
+          ipAddress: '192.168.10.42 (Encrypted Gateway)',
+          device: 'macOS Sonoma - Chrome Sentinel Security Extension',
+          loginTime: new Date(Date.now() - 15 * 60000).toISOString(),
+          lastActivity: 'Just now',
+          status: 'Active'
+        },
+        {
+          id: 'SES-7123',
+          userId: 'USR-002',
+          employeeId: 'LID-103',
+          userName: 'Michael Ross',
+          role: ROLES.SENIOR_INVESTIGATOR,
+          ipAddress: '10.244.12.89 (INTERPOL Secure VPN)',
+          device: 'Linux Forensic Workstation - Firefox ESR',
+          loginTime: new Date(Date.now() - 45 * 60000).toISOString(),
+          lastActivity: '3 mins ago',
+          status: 'Active'
+        }
+      ]
+    };
+  },
+
+  revokeSession: async (sessionId) => {
+    try {
+      await apiClient.delete(`/investigator/sessions/${sessionId}`);
+    } catch (e) {}
+    return { success: true, message: `Session ${sessionId} revoked.` };
   },
 
   logout: async () => {

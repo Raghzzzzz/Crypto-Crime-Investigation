@@ -12,7 +12,10 @@ import {
   AlertTriangle, 
   ChevronRight, 
   Search,
-  RefreshCw
+  RefreshCw,
+  Cpu,
+  FolderLock,
+  Blocks
 } from 'lucide-react';
 
 import dashboardService from '../../services/dashboardService';
@@ -21,9 +24,20 @@ import DashboardFilters from './DashboardFilters';
 import DashboardGraph from './DashboardGraph';
 import DashboardBriefing from './DashboardBriefing';
 import DashboardCases from './DashboardCases';
+import DashboardSystemAdmin from './DashboardSystemAdmin';
 import Loader from '../../components/common/Loader';
+import useAuth from '../../hooks/useAuth';
+import { normalizeRole, ROLES } from '../../config/rbacConfig';
 
-export default function DashboardPage({ onNavigate }) {
+export default function DashboardPage({ onNavigate, roleView }) {
+  const { user, userRole } = useAuth();
+  const currentRole = normalizeRole(userRole || user?.role);
+
+  // If Admin role, render dedicated Infrastructure & System Governance Dashboard
+  if (currentRole === ROLES.ADMIN || roleView === 'admin/dashboard' || roleView === 'admin-dashboard') {
+    return <DashboardSystemAdmin onNavigate={onNavigate} />;
+  }
+
   // Advanced Filters State (Simplified to 2 filters)
   const [selectedChain, setSelectedChain] = useState('ALL');
   const [selectedRisk, setSelectedRisk] = useState('ALL');
@@ -34,6 +48,10 @@ export default function DashboardPage({ onNavigate }) {
   const [briefingData, setBriefingData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+
+  const isSenior = currentRole === ROLES.SENIOR_INVESTIGATOR;
+  const isJunior = currentRole === ROLES.JUNIOR_INVESTIGATOR;
+  const isAnalyst = currentRole === ROLES.ANALYST;
 
   const fetchDashboard = async () => {
     setLoading(true);
@@ -82,6 +100,19 @@ export default function DashboardPage({ onNavigate }) {
     );
   }
 
+  // Role-customized Titles & Badges
+  const dashboardTitle = isJunior 
+    ? 'Field Forensics & Investigation Command' 
+    : isAnalyst 
+    ? 'Threat Intelligence & Analytics Command' 
+    : 'Cybercrime Command Center';
+
+  const badgeText = isJunior 
+    ? 'FIELD FORENSICS ACTIVE' 
+    : isAnalyst 
+    ? 'AI THREAT LAB ACTIVE' 
+    : 'DEFCON 2 THREAT LEVEL';
+
   return (
     <div className="space-y-6 pb-12">
       {/* Error Alert Bar with Retry */}
@@ -104,31 +135,50 @@ export default function DashboardPage({ onNavigate }) {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-white font-['Space_Grotesk'] tracking-tight flex items-center gap-3">
-            Cybercrime Command Center
+            {dashboardTitle}
             <span className="text-xs font-mono font-normal px-2.5 py-1 rounded-lg bg-red-950/80 text-red-400 border border-red-800/80 glow-red">
-              DEFCON 2 THREAT LEVEL
+              {badgeText}
             </span>
           </h1>
           <p className="text-xs text-slate-400 mt-1">
-            Executive Cryptocurrency Crime & High-Risk Wallet Intelligence Dashboard
+            {isJunior
+              ? 'Operational field docket, evidence tracking, and target wallet inspection.'
+              : isAnalyst
+              ? 'High-dimensional GraphSAGE GNN detection, ML anomaly profiling, and intelligence reporting.'
+              : 'Executive Cryptocurrency Crime & High-Risk Wallet Intelligence Dashboard'}
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <button
-            onClick={() => onNavigate('reports')}
-            className="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-xs font-medium text-slate-200 transition flex items-center gap-2"
-          >
-            <FileText className="w-4 h-4 text-cyan-400" />
-            Generate FIU Report
-          </button>
-          <button
-            onClick={() => onNavigate('graph')}
-            className="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-xs font-medium text-white transition flex items-center gap-2 shadow-lg shadow-blue-900/30"
-          >
-            <BrainCircuit className="w-4 h-4 text-cyan-200" />
-            Open Graph Analysis →
-          </button>
+          {(isSenior || isAnalyst) && (
+            <button
+              onClick={() => onNavigate('reports')}
+              className="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-xs font-medium text-slate-200 transition flex items-center gap-2"
+            >
+              <FileText className="w-4 h-4 text-cyan-400" />
+              Generate FIU Report
+            </button>
+          )}
+
+          {(isSenior || isAnalyst) && (
+            <button
+              onClick={() => onNavigate('graph')}
+              className="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-xs font-medium text-white transition flex items-center gap-2 shadow-lg shadow-blue-900/30"
+            >
+              <BrainCircuit className="w-4 h-4 text-cyan-200" />
+              Open Graph Analysis →
+            </button>
+          )}
+
+          {isJunior && (
+            <button
+              onClick={() => onNavigate('evidence')}
+              className="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-xs font-medium text-white transition flex items-center gap-2 shadow-lg shadow-blue-900/30"
+            >
+              <FolderLock className="w-4 h-4 text-cyan-200" />
+              Upload Court Evidence →
+            </button>
+          )}
         </div>
       </div>
 
@@ -232,12 +282,23 @@ export default function DashboardPage({ onNavigate }) {
             </div>
           </div>
 
-          <button
-            onClick={() => onNavigate('wallet')}
-            className="w-full mt-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-xs font-semibold text-cyan-400 hover:text-cyan-300 transition flex items-center justify-center gap-1"
-          >
-            Inspect Target Wallet <ChevronRight className="w-4 h-4" />
-          </button>
+          {(isSenior || isJunior) && (
+            <button
+              onClick={() => onNavigate('wallet')}
+              className="w-full mt-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-xs font-semibold text-cyan-400 hover:text-cyan-300 transition flex items-center justify-center gap-1"
+            >
+              Inspect Target Wallet <ChevronRight className="w-4 h-4" />
+            </button>
+          )}
+
+          {isAnalyst && (
+            <button
+              onClick={() => onNavigate('risk')}
+              className="w-full mt-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-xs font-semibold text-purple-400 hover:text-purple-300 transition flex items-center justify-center gap-1"
+            >
+              Risk Assessment Scoring <ChevronRight className="w-4 h-4" />
+            </button>
+          )}
         </div>
       </div>
 
@@ -245,43 +306,75 @@ export default function DashboardPage({ onNavigate }) {
       <DashboardBriefing briefingData={briefingData} onNavigate={onNavigate} />
 
       {/* Recent Active Cases Table */}
-      <DashboardCases onNavigate={onNavigate} />
+      {(isSenior || isJunior) && (
+        <DashboardCases onNavigate={onNavigate} />
+      )}
 
       {/* Quick Action Navigation Bar */}
       <div className="glass-panel p-5 flex flex-wrap items-center justify-between gap-4">
         <div>
           <h3 className="text-sm font-bold text-white font-['Space_Grotesk']">
-            Investigator Quick Action Suite
+            {isJunior ? 'Field Operations Quick Suite' : isAnalyst ? 'Threat Analytics Quick Suite' : 'Investigator Quick Action Suite'}
           </h3>
           <p className="text-xs text-slate-400">
-            Launch specialized cyber investigation tools or generate court evidence bundles.
+            {isJunior
+              ? 'Launch wallet investigation, inspect multi-chain dockets, or upload verified exhibits.'
+              : isAnalyst
+              ? 'Run GraphSAGE neural clustering, classify mixer patterns, or compile intelligence briefings.'
+              : 'Launch specialized cyber investigation tools or generate court evidence bundles.'}
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <button
-            onClick={() => onNavigate('reports')}
-            className="px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-xs font-semibold text-slate-200 hover:text-white transition flex items-center gap-2"
-          >
-            <FileText className="w-4 h-4 text-cyan-400" />
-            Generate FIU Report
-          </button>
+          {(isSenior || isAnalyst) && (
+            <button
+              onClick={() => onNavigate('reports')}
+              className="px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-xs font-semibold text-slate-200 hover:text-white transition flex items-center gap-2"
+            >
+              <FileText className="w-4 h-4 text-cyan-400" />
+              Generate FIU Report
+            </button>
+          )}
 
-          <button
-            onClick={() => onNavigate('graph')}
-            className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs transition flex items-center gap-2 shadow-lg shadow-blue-900/30"
-          >
-            <BrainCircuit className="w-4 h-4 text-cyan-200" />
-            Open Graph Analysis
-          </button>
+          {(isSenior || isAnalyst) && (
+            <button
+              onClick={() => onNavigate('graph')}
+              className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs transition flex items-center gap-2 shadow-lg shadow-blue-900/30"
+            >
+              <BrainCircuit className="w-4 h-4 text-cyan-200" />
+              Open Graph Analysis
+            </button>
+          )}
 
-          <button
-            onClick={() => onNavigate('wallet')}
-            className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-bold text-xs transition flex items-center gap-2 shadow-lg shadow-cyan-900/30"
-          >
-            <Search className="w-4 h-4" />
-            Start Investigation
-          </button>
+          {(isSenior || isJunior) && (
+            <button
+              onClick={() => onNavigate('wallet')}
+              className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-bold text-xs transition flex items-center gap-2 shadow-lg shadow-cyan-900/30"
+            >
+              <Search className="w-4 h-4" />
+              Start Investigation
+            </button>
+          )}
+
+          {isJunior && (
+            <button
+              onClick={() => onNavigate('evidence')}
+              className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs transition flex items-center gap-2 shadow-lg shadow-blue-900/30"
+            >
+              <FolderLock className="w-4 h-4 text-cyan-200" />
+              Evidence Vault
+            </button>
+          )}
+
+          {isAnalyst && (
+            <button
+              onClick={() => onNavigate('ai')}
+              className="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-xs transition flex items-center gap-2 shadow-lg shadow-purple-900/30"
+            >
+              <Cpu className="w-4 h-4" />
+              AI Anomaly Detection
+            </button>
+          )}
         </div>
       </div>
     </div>

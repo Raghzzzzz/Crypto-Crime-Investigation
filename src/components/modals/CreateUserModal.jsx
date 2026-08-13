@@ -29,7 +29,7 @@ export default function CreateUserModal({ isOpen, onClose, onUserCreated, onTrig
   const [department, setDepartment] = useState('Federal Cyber Command');
   const [agency, setAgency] = useState('INTERPOL');
   const [country, setCountry] = useState('USA');
-  const [role, setRole] = useState('Investigator');
+  const [role, setRole] = useState('JUNIOR_INVESTIGATOR');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -52,7 +52,7 @@ export default function CreateUserModal({ isOpen, onClose, onUserCreated, onTrig
 
   if (!isOpen) return null;
 
-  const isAdmin = userRole === 'ADMIN' || userRole === 'System Administrator';
+  const isAdmin = userRole === 'ADMIN';
 
   const handleRoleChange = (newRole) => {
     setRole(newRole);
@@ -271,12 +271,12 @@ export default function CreateUserModal({ isOpen, onClose, onUserCreated, onTrig
               <select
                 value={role}
                 onChange={(e) => handleRoleChange(e.target.value)}
-                className="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:border-cyan-500 font-semibold"
+                className="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:border-cyan-500 font-semibold font-mono"
               >
-                <option value="System Administrator">System Administrator (Full Access)</option>
-                <option value="Lead Investigator">Lead Investigator (Senior Clearance)</option>
-                <option value="Investigator">Investigator (Field Clearance)</option>
-                <option value="Intelligence Analyst">Intelligence Analyst (Read-Only AI)</option>
+                <option value="ADMIN">ADMIN (Platform Administrator)</option>
+                <option value="SENIOR_INVESTIGATOR">SENIOR_INVESTIGATOR (Lead Case Clearance)</option>
+                <option value="JUNIOR_INVESTIGATOR">JUNIOR_INVESTIGATOR (Field Clearance)</option>
+                <option value="ANALYST">ANALYST (Threat Intelligence Clearance)</option>
               </select>
             </div>
 

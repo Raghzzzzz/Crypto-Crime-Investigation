@@ -5,8 +5,12 @@ import {
   uploadEvidence, 
   deleteEvidence 
 } from '../controllers/evidenceController.js';
+import { authenticateToken, investigativeAccessGuard } from '../middleware/authMiddleware.js';
 
 const router = express.Router();
+
+router.use(authenticateToken);
+router.use(investigativeAccessGuard);
 
 router.get('/', getEvidenceList);
 router.get('/:id', getEvidenceById);

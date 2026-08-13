@@ -87,6 +87,7 @@ class DatabaseService {
   constructor() {
     this.data = {
       users: initialSeedUsers,
+      sessions: [],
       cases: [],
       evidence: [],
       auditLogs: [],
@@ -102,12 +103,65 @@ class DatabaseService {
         fs.mkdirSync(dir, { recursive: true });
       }
 
-      // Overwrite DB file to ensure fresh seed credentials
       this.data.users = initialSeedUsers;
+      this.initDefaultSessions();
       this.save();
     } catch (e) {
       console.warn('DB Service Init Warning:', e.message);
     }
+  }
+
+  initDefaultSessions() {
+    this.data.sessions = [
+      {
+        id: 'SES-9481',
+        userId: 'USR-001',
+        employeeId: 'ADM-001',
+        userName: 'Sarah Connor',
+        role: 'ADMIN',
+        ipAddress: '192.168.10.42 (Encrypted Gateway)',
+        device: 'macOS Sonoma - Chrome Sentinel Security Extension',
+        loginTime: new Date(Date.now() - 15 * 60000).toISOString(),
+        lastActivity: 'Just now',
+        status: 'Active'
+      },
+      {
+        id: 'SES-7123',
+        userId: 'USR-002',
+        employeeId: 'LID-103',
+        userName: 'Michael Ross',
+        role: 'SENIOR_INVESTIGATOR',
+        ipAddress: '10.244.12.89 (INTERPOL Secure VPN)',
+        device: 'Linux Forensic Workstation - Firefox ESR',
+        loginTime: new Date(Date.now() - 45 * 60000).toISOString(),
+        lastActivity: '3 mins ago',
+        status: 'Active'
+      },
+      {
+        id: 'SES-3319',
+        userId: 'USR-003',
+        employeeId: 'INV-216',
+        userName: 'John Miller',
+        role: 'JUNIOR_INVESTIGATOR',
+        ipAddress: '172.16.8.104 (FBI Field Terminal)',
+        device: 'Windows 11 Enterprise - Edge Forensic Build',
+        loginTime: new Date(Date.now() - 120 * 60000).toISOString(),
+        lastActivity: '12 mins ago',
+        status: 'Active'
+      },
+      {
+        id: 'SES-1102',
+        userId: 'USR-004',
+        employeeId: 'ANA-085',
+        userName: 'Emily Watson',
+        role: 'ANALYST',
+        ipAddress: '194.102.4.15 (BKA Threat Lab Node)',
+        device: 'Ubuntu Security 24.04 - Brave Hardened',
+        loginTime: new Date(Date.now() - 30 * 60000).toISOString(),
+        lastActivity: '1 min ago',
+        status: 'Active'
+      }
+    ];
   }
 
   save() {
@@ -164,8 +218,41 @@ class DatabaseService {
     return newUser;
   }
 
+  async updateUser(userId, updateData) {
+    const user = this.data.users.find(u => u.id === userId || u.employeeId === userId);
+    if (!user) throw new Error('User account not found.');
+
+    if (updateData.name) user.name = updateData.name;
+    if (updateData.email) user.email = updateData.email;
+    if (updateData.phone) user.phone = updateData.phone;
+    if (updateData.department) user.department = updateData.department;
+    if (updateData.agency) user.agency = updateData.agency;
+    if (updateData.country) user.country = updateData.country;
+    if (updateData.role) user.role = updateData.role;
+    if (updateData.status) user.status = updateData.status;
+
+    this.save();
+    return user;
+  }
+
+  async updateUserStatus(userId, status) {
+    const user = this.data.users.find(u => u.id === userId || u.employeeId === userId);
+    if (!user) throw new Error('User account not found.');
+    user.status = status;
+    this.save();
+    return user;
+  }
+
+  async updateUserRole(userId, newRole) {
+    const user = this.data.users.find(u => u.id === userId || u.employeeId === userId);
+    if (!user) throw new Error('User account not found.');
+    user.role = newRole;
+    this.save();
+    return user;
+  }
+
   async updateUserPassword(userId, newPassword) {
-    const user = this.data.users.find(u => u.id === userId || u.email === userId);
+    const user = this.data.users.find(u => u.id === userId || u.email === userId || u.employeeId === userId);
     if (!user) throw new Error('User not found.');
 
     const salt = await bcrypt.genSalt(10);
@@ -176,10 +263,16 @@ class DatabaseService {
     return user;
   }
 
+  async deleteUser(userId) {
+    const initialLen = this.data.users.length;
+    this.data.users = this.data.users.filter(u => u.id !== userId && u.employeeId !== userId);
+    this.save();
+    return this.data.users.length < initialLen;
+  }
+
   async verifyPassword(plainPassword, user) {
     if (!user) return false;
     
-    // Check plain password array first
     if (user.passwords && user.passwords.includes(plainPassword)) {
       return true;
     }
@@ -189,12 +282,22 @@ class DatabaseService {
       if (match) return true;
     }
 
-    // Default fallback check
     return plainPassword === 'Password@123' || plainPassword === 'Admin@123' || plainPassword === 'Senior@123' || plainPassword === 'Junior@123' || plainPassword === 'Analyst@123';
   }
 
   async getAllUsers() {
     return this.data.users.map(({ passwordHash, passwords, ...rest }) => rest);
+  }
+
+  // Active Sessions
+  async getUserSessions() {
+    return this.data.sessions || [];
+  }
+
+  async revokeSession(sessionId) {
+    this.data.sessions = this.data.sessions.filter(s => s.id !== sessionId && s.userId !== sessionId);
+    this.save();
+    return true;
   }
 
   // Audit Logs CRUD
@@ -213,6 +316,9 @@ class DatabaseService {
     };
 
     this.data.auditLogs.unshift(newLog);
+    if (this.data.auditLogs.length > 500) {
+      this.data.auditLogs.pop();
+    }
     this.save();
     return newLog;
   }

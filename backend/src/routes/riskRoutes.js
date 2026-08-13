@@ -1,14 +1,18 @@
 import express from 'express';
 import { 
-  getRiskScore, 
+  calculateRiskScore, 
   getRiskFactors, 
-  getFeatureImportance 
+  getFlaggedEntities 
 } from '../controllers/riskController.js';
+import { authenticateToken, investigativeAccessGuard } from '../middleware/authMiddleware.js';
 
 const router = express.Router();
 
-router.get('/factors/:wallet', getRiskFactors);
-router.get('/features/:wallet', getFeatureImportance);
-router.get('/:wallet', getRiskScore);
+router.use(authenticateToken);
+router.use(investigativeAccessGuard);
+
+router.post('/score', calculateRiskScore);
+router.get('/factors', getRiskFactors);
+router.get('/flagged', getFlaggedEntities);
 
 export default router;

@@ -3,6 +3,7 @@ import confetti from 'canvas-confetti';
 import { recentCases as fallbackCases } from '../data/mockData';
 import caseService from '../services/caseService';
 import Loader from '../components/common/Loader';
+import PermissionGate from '../components/common/PermissionGate';
 import { 
   Briefcase, 
   Plus, 
@@ -157,13 +158,15 @@ export default function CasesView() {
           </p>
         </div>
 
-        <button
-          onClick={() => setIsModalOpen(true)}
-          className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition flex items-center gap-2 shadow-lg shadow-blue-900/30 hover:scale-[1.02]"
-        >
-          <Plus className="w-4 h-4" />
-          File New Investigation Case
-        </button>
+        <PermissionGate permission="cases:create">
+          <button
+            onClick={() => setIsModalOpen(true)}
+            className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition flex items-center gap-2 shadow-lg shadow-blue-900/30 hover:scale-[1.02]"
+          >
+            <Plus className="w-4 h-4" />
+            File New Investigation Case
+          </button>
+        </PermissionGate>
       </div>
 
       {/* Filter and Search Bar */}
@@ -246,13 +249,15 @@ export default function CasesView() {
                 >
                   Open Case Vault <ChevronRight className="w-3.5 h-3.5" />
                 </button>
-                <button
-                  onClick={() => handleDeleteCase(c.id)}
-                  className="p-2 rounded-xl bg-red-950/60 border border-red-900/60 text-red-400 hover:bg-red-900 transition"
-                  title="Archive Case Docket"
-                >
-                  <Trash2 className="w-4 h-4" />
-                </button>
+                <PermissionGate permission="cases:close">
+                  <button
+                    onClick={() => handleDeleteCase(c.id)}
+                    className="p-2 rounded-xl bg-red-950/60 border border-red-900/60 text-red-400 hover:bg-red-900 transition"
+                    title="Archive Case Docket"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </PermissionGate>
               </div>
             </div>
           ))}

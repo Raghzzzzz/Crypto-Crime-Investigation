@@ -12,10 +12,31 @@ import { AuthProvider } from './contexts/AuthContext';
 import { LanguageProvider } from './contexts/LanguageContext';
 import useAuth from './hooks/useAuth';
 import LoginView from './views/LoginView';
+import { getDefaultRouteForRole, canAccessView } from './config/rbacConfig';
 
 function MainAppContent() {
-  const { isAuthenticated } = useAuth();
-  const [activeView, setActiveView] = useState('dashboard');
+  const { user, userRole, isAuthenticated } = useAuth();
+  const [activeView, setActiveView] = useState(() => {
+    const storedUser = localStorage.getItem('sentinel_user');
+    if (storedUser) {
+      try {
+        const parsed = JSON.parse(storedUser);
+        if (parsed?.role) {
+          return getDefaultRouteForRole(parsed.role);
+        }
+      } catch (e) {}
+    }
+    return '/investigator/dashboard';
+  });
+
+  // Sync / validate activeView when user authenticates or switches role
+  useEffect(() => {
+    if (isAuthenticated && user) {
+      if (!canAccessView(user, activeView) || activeView === 'dashboard') {
+        setActiveView(getDefaultRouteForRole(user.role));
+      }
+    }
+  }, [isAuthenticated, user, userRole]);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
   const [isAIAssistantOpen, setIsAIAssistantOpen] = useState(false);
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
@@ -85,7 +106,14 @@ function MainAppContent() {
   };
 
   if (!isAuthenticated) {
-    return <LoginView onLoginSuccess={() => setActiveView('dashboard')} />;
+    return (
+      <LoginView 
+        onLoginSuccess={(targetRoute, loggedInUser) => {
+          const destination = targetRoute || getDefaultRouteForRole(loggedInUser?.role || userRole);
+          setActiveView(destination);
+        }} 
+      />
+    );
   }
 
   return (

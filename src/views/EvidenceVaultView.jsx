@@ -3,6 +3,7 @@ import confetti from 'canvas-confetti';
 import EvidencePreviewModal from '../components/EvidencePreviewModal';
 import evidenceService from '../services/evidenceService';
 import Loader from '../components/common/Loader';
+import PermissionGate from '../components/common/PermissionGate';
 import { 
   FolderLock, 
   Upload, 
@@ -188,13 +189,15 @@ export default function EvidenceVaultView() {
           </p>
         </div>
 
-        <button
-          onClick={() => setIsUploadModalOpen(true)}
-          className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition flex items-center gap-2 shadow-lg shadow-blue-900/30 hover:scale-[1.02]"
-        >
-          <Upload className="w-4 h-4 text-cyan-200" />
-          Upload Court Exhibit & Hash Seal
-        </button>
+        <PermissionGate permission="evidence:upload">
+          <button
+            onClick={() => setIsUploadModalOpen(true)}
+            className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition flex items-center gap-2 shadow-lg shadow-blue-900/30 hover:scale-[1.02]"
+          >
+            <Upload className="w-4 h-4 text-cyan-200" />
+            Upload Court Exhibit & Hash Seal
+          </button>
+        </PermissionGate>
       </div>
 
       {evidenceList.length === 0 ? (
@@ -241,13 +244,15 @@ export default function EvidenceVaultView() {
                       <Eye className="w-3.5 h-3.5" />
                       Preview File
                     </button>
-                    <button
-                      onClick={() => handleDeleteEvidence(item.id)}
-                      className="p-1 rounded bg-red-950/60 text-red-400 hover:bg-red-900 transition border border-red-900/60"
-                      title="Purge Exhibit"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
+                    <PermissionGate permission="evidence:delete">
+                      <button
+                        onClick={() => handleDeleteEvidence(item.id)}
+                        className="p-1 rounded bg-red-950/60 text-red-400 hover:bg-red-900 transition border border-red-900/60"
+                        title="Purge Exhibit"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </PermissionGate>
                     <span className="text-[10px] font-mono font-bold px-2.5 py-1 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">
                       ✓ {item.status}
                     </span>

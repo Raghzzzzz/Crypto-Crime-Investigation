@@ -1,16 +1,20 @@
 import express from 'express';
 import { 
-  getGraphTopology, 
-  getShortestPath, 
-  getNodeDetails, 
-  getHeatmapData 
+  getGraphData, 
+  expandNode, 
+  tracePath, 
+  detectClusters 
 } from '../controllers/graphController.js';
+import { authenticateToken, investigativeAccessGuard } from '../middleware/authMiddleware.js';
 
 const router = express.Router();
 
-router.get('/topology', getGraphTopology);
-router.post('/shortest-path', getShortestPath);
-router.get('/node/:wallet', getNodeDetails);
-router.get('/heatmap', getHeatmapData);
+router.use(authenticateToken);
+router.use(investigativeAccessGuard);
+
+router.get('/', getGraphData);
+router.post('/expand', expandNode);
+router.post('/trace', tracePath);
+router.post('/cluster', detectClusters);
 
 export default router;

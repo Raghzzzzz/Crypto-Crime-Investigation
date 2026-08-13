@@ -1,16 +1,20 @@
 import express from 'express';
 import { 
-  getWalletByAddress, 
-  getWalletHistory, 
-  getWalletRisk, 
-  getConnectedWallets 
+  getWalletInfo, 
+  getWalletTransactions, 
+  getWalletLabels, 
+  trackWallet 
 } from '../controllers/walletController.js';
+import { authenticateToken, investigativeAccessGuard } from '../middleware/authMiddleware.js';
 
 const router = express.Router();
 
-router.get('/:address', getWalletByAddress);
-router.get('/:address/history', getWalletHistory);
-router.get('/:address/risk', getWalletRisk);
-router.get('/:address/connected', getConnectedWallets);
+router.use(authenticateToken);
+router.use(investigativeAccessGuard);
+
+router.get('/:address', getWalletInfo);
+router.get('/:address/transactions', getWalletTransactions);
+router.get('/:address/labels', getWalletLabels);
+router.post('/track', trackWallet);
 
 export default router;

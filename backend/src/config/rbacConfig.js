@@ -1,0 +1,129 @@
+/**
+ * SentinelTrace AI - Backend Centralized Role-Based Access Control (RBAC) System
+ * Standardized uppercase roles: ADMIN, SENIOR_INVESTIGATOR, JUNIOR_INVESTIGATOR, ANALYST
+ */
+
+export const ROLES = {
+  ADMIN: 'ADMIN',
+  SENIOR_INVESTIGATOR: 'SENIOR_INVESTIGATOR',
+  JUNIOR_INVESTIGATOR: 'JUNIOR_INVESTIGATOR',
+  ANALYST: 'ANALYST'
+};
+
+export function normalizeRole(role) {
+  if (!role) return ROLES.JUNIOR_INVESTIGATOR;
+  const upper = String(role).toUpperCase().trim();
+  if (upper.includes('ADMIN')) return ROLES.ADMIN;
+  if (upper.includes('SENIOR')) return ROLES.SENIOR_INVESTIGATOR;
+  if (upper.includes('JUNIOR') || upper.includes('INVESTIGATOR')) return ROLES.JUNIOR_INVESTIGATOR;
+  if (upper.includes('ANALYST')) return ROLES.ANALYST;
+  return ROLES[upper] || ROLES.JUNIOR_INVESTIGATOR;
+}
+
+export const PERMISSIONS = {
+  // Dashboards
+  DASHBOARD_ADMIN: 'dashboard:admin',
+  DASHBOARD_INVESTIGATOR: 'dashboard:investigator',
+  DASHBOARD_FIELD: 'dashboard:field',
+  DASHBOARD_ANALYTICS: 'dashboard:analytics',
+
+  // Platform & User Management
+  USER_MANAGEMENT: 'user:management',
+  ROLE_MANAGEMENT: 'role:management',
+  ACCESS_CONTROL: 'access:control',
+  SYSTEM_SETTINGS: 'system:settings',
+  AUDIT_LOGS: 'audit:logs',
+  INVESTIGATOR_ANALYTICS: 'investigator:analytics',
+  PLATFORM_MONITORING: 'platform:monitoring',
+
+  // Investigation Forensics
+  BLOCKCHAIN_EXPLORER: 'blockchain:explorer',
+  WALLET_INVESTIGATION: 'wallet:investigation',
+  TRANSACTION_EXPLORER: 'transaction:explorer',
+  GRAPH_ANALYSIS: 'graph:analysis',
+  RISK_SCORING: 'risk:scoring',
+  AI_DETECTION: 'ai:detection',
+  CASES_VIEW: 'cases:view',
+  CASES_ASSIGNED: 'cases:assigned',
+  CASES_CREATE: 'cases:create',
+  CASES_EDIT: 'cases:edit',
+  CASES_CLOSE: 'cases:close',
+  EVIDENCE_VAULT: 'evidence:vault',
+  EVIDENCE_UPLOAD: 'evidence:upload',
+  EVIDENCE_DELETE: 'evidence:delete',
+  REPORTS: 'reports',
+  TIMELINE: 'timeline',
+  FEEDBACK: 'feedback',
+  PROFILE: 'profile'
+};
+
+export const ROLE_PERMISSIONS = {
+  ADMIN: [
+    PERMISSIONS.DASHBOARD_ADMIN,
+    PERMISSIONS.USER_MANAGEMENT,
+    PERMISSIONS.ROLE_MANAGEMENT,
+    PERMISSIONS.ACCESS_CONTROL,
+    PERMISSIONS.SYSTEM_SETTINGS,
+    PERMISSIONS.AUDIT_LOGS,
+    PERMISSIONS.INVESTIGATOR_ANALYTICS,
+    PERMISSIONS.PLATFORM_MONITORING,
+    PERMISSIONS.PROFILE
+  ],
+
+  SENIOR_INVESTIGATOR: [
+    PERMISSIONS.DASHBOARD_INVESTIGATOR,
+    PERMISSIONS.BLOCKCHAIN_EXPLORER,
+    PERMISSIONS.WALLET_INVESTIGATION,
+    PERMISSIONS.TRANSACTION_EXPLORER,
+    PERMISSIONS.GRAPH_ANALYSIS,
+    PERMISSIONS.RISK_SCORING,
+    PERMISSIONS.AI_DETECTION,
+    PERMISSIONS.CASES_VIEW,
+    PERMISSIONS.CASES_CREATE,
+    PERMISSIONS.CASES_EDIT,
+    PERMISSIONS.CASES_CLOSE,
+    PERMISSIONS.EVIDENCE_VAULT,
+    PERMISSIONS.EVIDENCE_UPLOAD,
+    PERMISSIONS.EVIDENCE_DELETE,
+    PERMISSIONS.REPORTS,
+    PERMISSIONS.TIMELINE,
+    PERMISSIONS.FEEDBACK,
+    PERMISSIONS.PROFILE
+  ],
+
+  JUNIOR_INVESTIGATOR: [
+    PERMISSIONS.DASHBOARD_FIELD,
+    PERMISSIONS.WALLET_INVESTIGATION,
+    PERMISSIONS.BLOCKCHAIN_EXPLORER,
+    PERMISSIONS.TRANSACTION_EXPLORER,
+    PERMISSIONS.CASES_VIEW,
+    PERMISSIONS.CASES_ASSIGNED,
+    PERMISSIONS.EVIDENCE_VAULT,
+    PERMISSIONS.EVIDENCE_UPLOAD,
+    PERMISSIONS.TIMELINE,
+    PERMISSIONS.PROFILE,
+    PERMISSIONS.FEEDBACK
+  ],
+
+  ANALYST: [
+    PERMISSIONS.DASHBOARD_ANALYTICS,
+    PERMISSIONS.BLOCKCHAIN_EXPLORER,
+    PERMISSIONS.GRAPH_ANALYSIS,
+    PERMISSIONS.RISK_SCORING,
+    PERMISSIONS.AI_DETECTION,
+    PERMISSIONS.REPORTS,
+    PERMISSIONS.INVESTIGATOR_ANALYTICS,
+    PERMISSIONS.PROFILE,
+    PERMISSIONS.FEEDBACK
+  ]
+};
+
+export function getRolePermissions(role) {
+  const normalized = normalizeRole(role);
+  return ROLE_PERMISSIONS[normalized] || [];
+}
+
+export function roleHasPermission(role, permission) {
+  const permissions = getRolePermissions(role);
+  return permissions.includes(permission);
+}

@@ -1,14 +1,18 @@
 import express from 'express';
 import { 
-  getTransactionByHash, 
-  traceTransaction, 
-  getLatestTransactions 
+  getTransactionDetails, 
+  decodeRawTransaction, 
+  getUTXOFlow 
 } from '../controllers/transactionController.js';
+import { authenticateToken, investigativeAccessGuard } from '../middleware/authMiddleware.js';
 
 const router = express.Router();
 
-router.get('/latest', getLatestTransactions);
-router.get('/:hash', getTransactionByHash);
-router.post('/trace', traceTransaction);
+router.use(authenticateToken);
+router.use(investigativeAccessGuard);
+
+router.get('/:hash', getTransactionDetails);
+router.post('/decode', decodeRawTransaction);
+router.get('/:hash/flow', getUTXOFlow);
 
 export default router;
