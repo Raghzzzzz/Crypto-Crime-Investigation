@@ -80,7 +80,7 @@ app.use('/api/v1/feedback', feedbackRoutes);
 app.use('/api/v1/blockchain', blockchainRoutes);
 app.use('/api/v1/risk', riskRoutes);
 app.use('/api/v1/ai', aiDetectionRoutes);
-app.use('/api/v1/investigator', investigatorRoutes);
+app.use(['/api/v1/investigator', '/api/v1/users'], investigatorRoutes);
 app.use('/api/v1/sessions', sessionRoutes);
 app.use('/api/v1/inbox', inboxRoutes);
 

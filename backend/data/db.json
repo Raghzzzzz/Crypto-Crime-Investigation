@@ -299,6 +299,138 @@
       "isDeleted": true,
       "createdAt": "2026-08-16T16:40:10.396Z",
       "deletedAt": "2026-08-16T16:40:10.400Z"
+    },
+    {
+      "id": "USR-4EAF9E59",
+      "employeeId": "JUN-002",
+      "badgeNumber": "INT-8824",
+      "name": "Special Agent John Doe",
+      "email": "officer_1786902010110@sentineltrace.ai",
+      "phone": "+1 (555) 019-8822",
+      "department": "Cyber Financial Crimes Unit",
+      "agency": "Interpol",
+      "country": "France",
+      "role": "ANALYST",
+      "status": "Disabled",
+      "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+      "passwordHash": "$2b$10$F9qEzKpnsNs9SyBdwt1XDO0F.SpuaxyvWL9ZpK4YcqQd4duBCn1FO",
+      "passwords": [
+        "Password@123"
+      ],
+      "isDeleted": true,
+      "createdAt": "2026-08-16T17:40:10.258Z",
+      "updatedAt": "2026-08-16T17:40:10.294Z",
+      "deletedAt": "2026-08-16T17:40:10.307Z"
+    },
+    {
+      "id": "USR-E286F8E7",
+      "employeeId": "JUN-002",
+      "badgeNumber": "INT-8824",
+      "name": "Special Agent John Doe",
+      "email": "officer_1786902032948@sentineltrace.ai",
+      "phone": "+1 (555) 019-8822",
+      "department": "Cyber Financial Crimes Unit",
+      "agency": "Interpol",
+      "country": "France",
+      "role": "ANALYST",
+      "status": "Disabled",
+      "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+      "passwordHash": "$2b$10$j1xNj48lICbdxGcjVlVqHO7I3CeN5L5zdo2Y57ZjJAqM/3QPyBb6W",
+      "passwords": [
+        "Password@123"
+      ],
+      "isDeleted": true,
+      "createdAt": "2026-08-16T17:40:33.085Z",
+      "updatedAt": "2026-08-16T17:40:33.119Z",
+      "deletedAt": "2026-08-16T17:40:33.133Z"
+    },
+    {
+      "id": "USR-05CFC648",
+      "employeeId": "JUN-002",
+      "badgeNumber": "INT-8824",
+      "name": "Special Agent John Doe",
+      "email": "officer_1786902075492@sentineltrace.ai",
+      "phone": "+1 (555) 019-8822",
+      "department": "Cyber Financial Crimes Unit",
+      "agency": "Interpol",
+      "country": "France",
+      "role": "ANALYST",
+      "status": "Disabled",
+      "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+      "passwordHash": "$2b$10$Lmzja21yY1qFS894Nhwb0.ol83gMf6HjR1vIJaeXtXftQiX4mVjtW",
+      "passwords": [
+        "Password@123"
+      ],
+      "isDeleted": true,
+      "createdAt": "2026-08-16T17:41:15.633Z",
+      "updatedAt": "2026-08-16T17:41:15.659Z",
+      "deletedAt": "2026-08-16T17:41:15.671Z"
+    },
+    {
+      "id": "USR-EF746E08",
+      "employeeId": "JUN-002",
+      "badgeNumber": "INT-8824",
+      "name": "Special Agent John Doe",
+      "email": "officer_1786902143052@sentineltrace.ai",
+      "phone": "+1 (555) 019-8822",
+      "department": "Cyber Financial Crimes Unit",
+      "agency": "Interpol",
+      "country": "France",
+      "role": "ANALYST",
+      "status": "Disabled",
+      "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+      "passwordHash": "$2b$10$7sviTamk1RHlsQGWd/EnaeSYOMMN0WHbPoyB9YS1/qNBIGsBmx2iS",
+      "passwords": [
+        "Password@123"
+      ],
+      "isDeleted": true,
+      "createdAt": "2026-08-16T17:42:23.200Z",
+      "updatedAt": "2026-08-16T17:42:23.257Z",
+      "deletedAt": "2026-08-16T17:42:23.273Z"
+    },
+    {
+      "id": "USR-CBC6FDA3",
+      "employeeId": "JUN-002",
+      "badgeNumber": "INT-8824",
+      "name": "Special Agent John Doe",
+      "email": "officer_1786902181256@sentineltrace.ai",
+      "phone": "+1 (555) 019-8822",
+      "department": "Cyber Financial Crimes Unit",
+      "agency": "Interpol",
+      "country": "France",
+      "role": "ANALYST",
+      "status": "Disabled",
+      "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+      "passwordHash": "$2b$10$pAawheEdAiYRFJuCAU90DuI/un2RfQoaOolZhRT4S/HluLMQesKpO",
+      "passwords": [
+        "Password@123"
+      ],
+      "isDeleted": true,
+      "createdAt": "2026-08-16T17:43:01.405Z",
+      "updatedAt": "2026-08-16T17:43:01.442Z",
+      "deletedAt": "2026-08-16T17:43:01.463Z"
+    },
+    {
+      "id": "USR-BD5DD206",
+      "employeeId": "JUN-002",
+      "badgeNumber": "INT-8824",
+      "name": "Special Agent John Doe",
+      "email": "officer_1786903162412@sentineltrace.ai",
+      "phone": "+1 (555) 019-8822",
+      "department": "Cyber Financial Crimes Unit",
+      "agency": "Interpol",
+      "country": "France",
+      "role": "ANALYST",
+      "status": "Disabled",
+      "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+      "passwordHash": "$2b$10$pZZDjlrfAOml0F9iV0KBpuzGi8j/c3QUfj0mWLNdBDDXzVxEGpp2S",
+      "passwords": [
+        "Password@123"
+      ],
+      "isDeleted": true,
+      "createdAt": "2026-08-16T17:59:22.558Z",
+      "updatedAt": "2026-08-16T17:59:22.587Z",
+      "deletedAt": "2026-08-16T17:59:22.599Z"
     }
   ],
   "sessions": [],
@@ -574,6 +706,692 @@
         }
       ],
       "evidenceCount": 1
+    },
+    {
+      "id": "CASE-BA4CE0",
+      "caseNumber": "INT-2026-6392",
+      "title": "Tornado Cash Sanction Evasion Network",
+      "description": "Automated high-velocity peeling chain detected across mixer relayers.",
+      "targetAddress": "0x12D66f87A04A9E220743712cE6d9bB1B5616B8Fc",
+      "riskLevel": "CRITICAL",
+      "status": "Active Investigation",
+      "assignedAgent": "Michael Ross",
+      "createdBy": "Michael Ross",
+      "createdByRole": "SENIOR_INVESTIGATOR",
+      "assignedInvestigators": [
+        "Michael Ross"
+      ],
+      "leadInvestigator": {
+        "id": "USR-SEN-01",
+        "name": "Michael Ross",
+        "role": "SENIOR_INVESTIGATOR",
+        "email": "senior@sentineltrace.ai",
+        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+        "joinedDate": "2026-08-16T17:40:33.154Z",
+        "status": "ACTIVE"
+      },
+      "coInvestigators": [],
+      "assignedAnalysts": [],
+      "timeline": [
+        {
+          "id": "TL-1786902033154-1",
+          "eventType": "CASE_CREATED",
+          "title": "Case Docket Registered",
+          "description": "Investigation docket registered by Michael Ross for target wallet 0x12D66f87A04A9E220743712cE6d9bB1B5616B8Fc.",
+          "user": "Michael Ross",
+          "userRole": "SENIOR_INVESTIGATOR",
+          "timestamp": "2026-08-16T17:40:33.154Z"
+        }
+      ],
+      "discussions": [],
+      "illicitVolumeUSD": 1850000,
+      "isDeleted": false,
+      "createdAt": "2026-08-16T17:40:33.154Z",
+      "updatedAt": "2026-08-16T17:40:33.154Z",
+      "evidence": [
+        {
+          "id": "EVD-9DB09001",
+          "exhibitNumber": "EX-391",
+          "caseId": "CASE-BA4CE0",
+          "fileName": "Mixer_Hop_Trace.csv",
+          "fileSize": "14.2 KB",
+          "mimeType": "text/csv",
+          "sha256Hash": "608f345b53ba1ffe7cc2e5c07c9263ee1b756f9c60da3444565d32a63cbeb78a",
+          "digitalSignature": "011b977c18517f0e913ef5ad699b6bbdc7dfa3cfaf56802229f7ee06ccc021f6",
+          "status": "VERIFIED",
+          "uploadedBy": "Michael Ross",
+          "isDeleted": false,
+          "createdAt": "2026-08-16T17:40:33.161Z",
+          "chainOfCustody": [
+            {
+              "action": "EVIDENCE_INGESTED",
+              "agent": "Michael Ross",
+              "role": "SENIOR_INVESTIGATOR",
+              "sha256Hash": "608f345b53ba1ffe7cc2e5c07c9263ee1b756f9c60da3444565d32a63cbeb78a",
+              "timestamp": "2026-08-16T17:40:33.164Z",
+              "ipAddress": "::1",
+              "notes": "Initial evidence file attached during case docket filing (INT-2026-6392)."
+            }
+          ]
+        }
+      ],
+      "evidenceCount": 1
+    },
+    {
+      "id": "CASE-92DEE6",
+      "caseNumber": "INT-2026-8051",
+      "title": "Tornado Cash Sanction Evasion Network",
+      "description": "Automated high-velocity peeling chain detected across mixer relayers.",
+      "targetAddress": "0x12D66f87A04A9E220743712cE6d9bB1B5616B8Fc",
+      "riskLevel": "CRITICAL",
+      "status": "Active Investigation",
+      "assignedAgent": "Michael Ross",
+      "createdBy": "Michael Ross",
+      "createdByRole": "SENIOR_INVESTIGATOR",
+      "assignedInvestigators": [
+        "Michael Ross",
+        "John Miller"
+      ],
+      "leadInvestigator": {
+        "id": "USR-SEN-01",
+        "name": "Michael Ross",
+        "role": "SENIOR_INVESTIGATOR",
+        "email": "senior@sentineltrace.ai",
+        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+        "joinedDate": "2026-08-16T17:41:15.685Z",
+        "status": "ACTIVE"
+      },
+      "coInvestigators": [
+        {
+          "id": "USR-003",
+          "name": "John Miller",
+          "email": "junior@sentineltrace.ai",
+          "role": "JUNIOR_INVESTIGATOR",
+          "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+          "joinedDate": "2026-08-16T17:41:15.747Z",
+          "status": "ACTIVE"
+        }
+      ],
+      "assignedAnalysts": [],
+      "timeline": [
+        {
+          "id": "TL-1786902075781-474",
+          "eventType": "COMMENT_ADDED",
+          "title": "Discussion Note Added",
+          "description": "John Miller (JUNIOR_INVESTIGATOR) posted a case discussion note: \"Understood. Pulling transaction trace graph now....\"",
+          "user": "John Miller",
+          "userRole": "JUNIOR_INVESTIGATOR",
+          "timestamp": "2026-08-16T17:41:15.781Z"
+        },
+        {
+          "id": "TL-1786902075769-699",
+          "eventType": "COMMENT_ADDED",
+          "title": "Discussion Note Added",
+          "description": "Michael Ross (SENIOR_INVESTIGATOR) posted a case discussion note: \"Confirmed 500 ETH mixer input from OFAC sanctioned...\"",
+          "user": "Michael Ross",
+          "userRole": "SENIOR_INVESTIGATOR",
+          "timestamp": "2026-08-16T17:41:15.769Z"
+        },
+        {
+          "id": "TL-1786902075747-460",
+          "eventType": "INVITATION_ACCEPTED",
+          "title": "Case Invitation Accepted",
+          "description": "John Miller (JUNIOR_INVESTIGATOR) accepted the case invitation and joined the investigation team.",
+          "user": "John Miller",
+          "userRole": "JUNIOR_INVESTIGATOR",
+          "timestamp": "2026-08-16T17:41:15.747Z"
+        },
+        {
+          "id": "TL-1786902075723-386",
+          "eventType": "INVITATION_SENT",
+          "title": "Case Invitation Dispatched",
+          "description": "Invitation sent to John Miller (junior@sentineltrace.ai) with HIGH priority.",
+          "user": "Michael Ross",
+          "userRole": "SENIOR_INVESTIGATOR",
+          "timestamp": "2026-08-16T17:41:15.723Z"
+        },
+        {
+          "id": "TL-1786902075685-1",
+          "eventType": "CASE_CREATED",
+          "title": "Case Docket Registered",
+          "description": "Investigation docket registered by Michael Ross for target wallet 0x12D66f87A04A9E220743712cE6d9bB1B5616B8Fc.",
+          "user": "Michael Ross",
+          "userRole": "SENIOR_INVESTIGATOR",
+          "timestamp": "2026-08-16T17:41:15.685Z"
+        }
+      ],
+      "discussions": [
+        {
+          "id": "DISC-69C404E7",
+          "parentId": null,
+          "authorId": "USR-002",
+          "authorName": "Michael Ross",
+          "authorRole": "SENIOR_INVESTIGATOR",
+          "authorAvatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+          "content": "Confirmed 500 ETH mixer input from OFAC sanctioned cluster. @Emily Watson verify SHAP feature attributions.",
+          "attachments": [],
+          "mentions": [],
+          "edited": false,
+          "readBy": [
+            "Michael Ross"
+          ],
+          "createdAt": "2026-08-16T17:41:15.769Z",
+          "updatedAt": "2026-08-16T17:41:15.769Z",
+          "isDeleted": false
+        },
+        {
+          "id": "DISC-D7C2D980",
+          "parentId": "DISC-69C404E7",
+          "authorId": "USR-003",
+          "authorName": "John Miller",
+          "authorRole": "JUNIOR_INVESTIGATOR",
+          "authorAvatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+          "content": "Understood. Pulling transaction trace graph now.",
+          "attachments": [],
+          "mentions": [],
+          "edited": false,
+          "readBy": [
+            "John Miller"
+          ],
+          "createdAt": "2026-08-16T17:41:15.781Z",
+          "updatedAt": "2026-08-16T17:41:15.781Z",
+          "isDeleted": false
+        }
+      ],
+      "illicitVolumeUSD": 1850000,
+      "isDeleted": false,
+      "createdAt": "2026-08-16T17:41:15.685Z",
+      "updatedAt": "2026-08-16T17:41:15.685Z",
+      "evidence": [
+        {
+          "id": "EVD-FD211558",
+          "exhibitNumber": "EX-726",
+          "caseId": "CASE-92DEE6",
+          "fileName": "Mixer_Hop_Trace.csv",
+          "fileSize": "14.2 KB",
+          "mimeType": "text/csv",
+          "sha256Hash": "ff5fd77e66b4f26cca7c28a4625faf12ef0f3cc1bce49c9fff1475f0bf78d851",
+          "digitalSignature": "efb411502b6c445237e67760436d5b2478083295fd10443e852cbaa6fa187eee",
+          "status": "VERIFIED",
+          "uploadedBy": "Michael Ross",
+          "isDeleted": false,
+          "createdAt": "2026-08-16T17:41:15.694Z",
+          "chainOfCustody": [
+            {
+              "action": "EVIDENCE_INGESTED",
+              "agent": "Michael Ross",
+              "role": "SENIOR_INVESTIGATOR",
+              "sha256Hash": "ff5fd77e66b4f26cca7c28a4625faf12ef0f3cc1bce49c9fff1475f0bf78d851",
+              "timestamp": "2026-08-16T17:41:15.698Z",
+              "ipAddress": "::1",
+              "notes": "Initial evidence file attached during case docket filing (INT-2026-8051)."
+            }
+          ]
+        }
+      ],
+      "evidenceCount": 1
+    },
+    {
+      "id": "CASE-017F99",
+      "caseNumber": "INT-2026-6041",
+      "title": "Tornado Cash Sanction Evasion Network",
+      "description": "Automated high-velocity peeling chain detected across mixer relayers.",
+      "targetAddress": "0x12D66f87A04A9E220743712cE6d9bB1B5616B8Fc",
+      "riskLevel": "CRITICAL",
+      "status": "Active Investigation",
+      "assignedAgent": "Michael Ross",
+      "createdBy": "Michael Ross",
+      "createdByRole": "SENIOR_INVESTIGATOR",
+      "assignedInvestigators": [
+        "Michael Ross",
+        "John Miller"
+      ],
+      "leadInvestigator": {
+        "id": "USR-SEN-01",
+        "name": "Michael Ross",
+        "role": "SENIOR_INVESTIGATOR",
+        "email": "senior@sentineltrace.ai",
+        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+        "joinedDate": "2026-08-16T17:42:23.290Z",
+        "status": "ACTIVE"
+      },
+      "coInvestigators": [
+        {
+          "id": "USR-003",
+          "name": "John Miller",
+          "email": "junior@sentineltrace.ai",
+          "role": "JUNIOR_INVESTIGATOR",
+          "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+          "joinedDate": "2026-08-16T17:42:23.357Z",
+          "status": "ACTIVE"
+        }
+      ],
+      "assignedAnalysts": [],
+      "timeline": [
+        {
+          "id": "TL-1786902143410-213",
+          "eventType": "COMMENT_ADDED",
+          "title": "Discussion Note Added",
+          "description": "John Miller (JUNIOR_INVESTIGATOR) posted a case discussion note: \"Understood. Pulling transaction trace graph now....\"",
+          "user": "John Miller",
+          "userRole": "JUNIOR_INVESTIGATOR",
+          "timestamp": "2026-08-16T17:42:23.410Z"
+        },
+        {
+          "id": "TL-1786902143377-300",
+          "eventType": "COMMENT_ADDED",
+          "title": "Discussion Note Added",
+          "description": "Michael Ross (SENIOR_INVESTIGATOR) posted a case discussion note: \"Confirmed 500 ETH mixer input from OFAC sanctioned...\"",
+          "user": "Michael Ross",
+          "userRole": "SENIOR_INVESTIGATOR",
+          "timestamp": "2026-08-16T17:42:23.377Z"
+        },
+        {
+          "id": "TL-1786902143357-150",
+          "eventType": "INVITATION_ACCEPTED",
+          "title": "Case Invitation Accepted",
+          "description": "John Miller (JUNIOR_INVESTIGATOR) accepted the case invitation and joined the investigation team.",
+          "user": "John Miller",
+          "userRole": "JUNIOR_INVESTIGATOR",
+          "timestamp": "2026-08-16T17:42:23.357Z"
+        },
+        {
+          "id": "TL-1786902143333-280",
+          "eventType": "INVITATION_SENT",
+          "title": "Case Invitation Dispatched",
+          "description": "Invitation sent to John Miller (junior@sentineltrace.ai) with HIGH priority.",
+          "user": "Michael Ross",
+          "userRole": "SENIOR_INVESTIGATOR",
+          "timestamp": "2026-08-16T17:42:23.333Z"
+        },
+        {
+          "id": "TL-1786902143290-1",
+          "eventType": "CASE_CREATED",
+          "title": "Case Docket Registered",
+          "description": "Investigation docket registered by Michael Ross for target wallet 0x12D66f87A04A9E220743712cE6d9bB1B5616B8Fc.",
+          "user": "Michael Ross",
+          "userRole": "SENIOR_INVESTIGATOR",
+          "timestamp": "2026-08-16T17:42:23.290Z"
+        }
+      ],
+      "discussions": [
+        {
+          "id": "DISC-460BABA9",
+          "parentId": null,
+          "authorId": "USR-002",
+          "authorName": "Michael Ross",
+          "authorRole": "SENIOR_INVESTIGATOR",
+          "authorAvatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+          "content": "Confirmed 500 ETH mixer input from OFAC sanctioned cluster. @Emily Watson verify SHAP feature attributions.",
+          "attachments": [],
+          "mentions": [],
+          "edited": false,
+          "readBy": [
+            "Michael Ross"
+          ],
+          "createdAt": "2026-08-16T17:42:23.377Z",
+          "updatedAt": "2026-08-16T17:42:23.377Z",
+          "isDeleted": false
+        },
+        {
+          "id": "DISC-A9D5E2B0",
+          "parentId": "DISC-460BABA9",
+          "authorId": "USR-003",
+          "authorName": "John Miller",
+          "authorRole": "JUNIOR_INVESTIGATOR",
+          "authorAvatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+          "content": "Understood. Pulling transaction trace graph now.",
+          "attachments": [],
+          "mentions": [],
+          "edited": false,
+          "readBy": [
+            "John Miller"
+          ],
+          "createdAt": "2026-08-16T17:42:23.410Z",
+          "updatedAt": "2026-08-16T17:42:23.410Z",
+          "isDeleted": false
+        }
+      ],
+      "illicitVolumeUSD": 1850000,
+      "isDeleted": false,
+      "createdAt": "2026-08-16T17:42:23.290Z",
+      "updatedAt": "2026-08-16T17:42:23.290Z",
+      "evidence": [
+        {
+          "id": "EVD-1025BCAF",
+          "exhibitNumber": "EX-253",
+          "caseId": "CASE-017F99",
+          "fileName": "Mixer_Hop_Trace.csv",
+          "fileSize": "14.2 KB",
+          "mimeType": "text/csv",
+          "sha256Hash": "4b94755aa5fbff908e496ee45c4b59f2a8c34c6388d8c3507b5c3d3c22ec88f7",
+          "digitalSignature": "3fea1a449e3ae712ded0246a2f214743234838702f133c74ca7f1e210f30a69d",
+          "status": "VERIFIED",
+          "uploadedBy": "Michael Ross",
+          "isDeleted": false,
+          "createdAt": "2026-08-16T17:42:23.298Z",
+          "chainOfCustody": [
+            {
+              "action": "EVIDENCE_INGESTED",
+              "agent": "Michael Ross",
+              "role": "SENIOR_INVESTIGATOR",
+              "sha256Hash": "4b94755aa5fbff908e496ee45c4b59f2a8c34c6388d8c3507b5c3d3c22ec88f7",
+              "timestamp": "2026-08-16T17:42:23.302Z",
+              "ipAddress": "::1",
+              "notes": "Initial evidence file attached during case docket filing (INT-2026-6041)."
+            }
+          ]
+        }
+      ],
+      "evidenceCount": 1
+    },
+    {
+      "id": "CASE-AB773E",
+      "caseNumber": "INT-2026-6955",
+      "title": "Tornado Cash Sanction Evasion Network",
+      "description": "Automated high-velocity peeling chain detected across mixer relayers.",
+      "targetAddress": "0x12D66f87A04A9E220743712cE6d9bB1B5616B8Fc",
+      "riskLevel": "CRITICAL",
+      "status": "Active Investigation",
+      "assignedAgent": "Michael Ross",
+      "createdBy": "Michael Ross",
+      "createdByRole": "SENIOR_INVESTIGATOR",
+      "assignedInvestigators": [
+        "Michael Ross",
+        "John Miller"
+      ],
+      "leadInvestigator": {
+        "id": "USR-SEN-01",
+        "name": "Michael Ross",
+        "role": "SENIOR_INVESTIGATOR",
+        "email": "senior@sentineltrace.ai",
+        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+        "joinedDate": "2026-08-16T17:43:01.482Z",
+        "status": "ACTIVE"
+      },
+      "coInvestigators": [
+        {
+          "id": "USR-003",
+          "name": "John Miller",
+          "email": "junior@sentineltrace.ai",
+          "role": "JUNIOR_INVESTIGATOR",
+          "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+          "joinedDate": "2026-08-16T17:43:01.598Z",
+          "status": "ACTIVE"
+        }
+      ],
+      "assignedAnalysts": [],
+      "timeline": [
+        {
+          "id": "TL-1786902181635-657",
+          "eventType": "COMMENT_ADDED",
+          "title": "Discussion Note Added",
+          "description": "John Miller (JUNIOR_INVESTIGATOR) posted a case discussion note: \"Understood. Pulling transaction trace graph now....\"",
+          "user": "John Miller",
+          "userRole": "JUNIOR_INVESTIGATOR",
+          "timestamp": "2026-08-16T17:43:01.635Z"
+        },
+        {
+          "id": "TL-1786902181621-274",
+          "eventType": "COMMENT_ADDED",
+          "title": "Discussion Note Added",
+          "description": "Michael Ross (SENIOR_INVESTIGATOR) posted a case discussion note: \"Confirmed 500 ETH mixer input from OFAC sanctioned...\"",
+          "user": "Michael Ross",
+          "userRole": "SENIOR_INVESTIGATOR",
+          "timestamp": "2026-08-16T17:43:01.621Z"
+        },
+        {
+          "id": "TL-1786902181598-876",
+          "eventType": "INVITATION_ACCEPTED",
+          "title": "Case Invitation Accepted",
+          "description": "John Miller (JUNIOR_INVESTIGATOR) accepted the case invitation and joined the investigation team.",
+          "user": "John Miller",
+          "userRole": "JUNIOR_INVESTIGATOR",
+          "timestamp": "2026-08-16T17:43:01.598Z"
+        },
+        {
+          "id": "TL-1786902181559-887",
+          "eventType": "INVITATION_SENT",
+          "title": "Case Invitation Dispatched",
+          "description": "Invitation sent to John Miller (junior@sentineltrace.ai) with HIGH priority.",
+          "user": "Michael Ross",
+          "userRole": "SENIOR_INVESTIGATOR",
+          "timestamp": "2026-08-16T17:43:01.559Z"
+        },
+        {
+          "id": "TL-1786902181482-1",
+          "eventType": "CASE_CREATED",
+          "title": "Case Docket Registered",
+          "description": "Investigation docket registered by Michael Ross for target wallet 0x12D66f87A04A9E220743712cE6d9bB1B5616B8Fc.",
+          "user": "Michael Ross",
+          "userRole": "SENIOR_INVESTIGATOR",
+          "timestamp": "2026-08-16T17:43:01.482Z"
+        }
+      ],
+      "discussions": [
+        {
+          "id": "DISC-5A9094F5",
+          "parentId": null,
+          "authorId": "USR-002",
+          "authorName": "Michael Ross",
+          "authorRole": "SENIOR_INVESTIGATOR",
+          "authorAvatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+          "content": "Confirmed 500 ETH mixer input from OFAC sanctioned cluster. @Emily Watson verify SHAP feature attributions.",
+          "attachments": [],
+          "mentions": [],
+          "edited": false,
+          "readBy": [
+            "Michael Ross"
+          ],
+          "createdAt": "2026-08-16T17:43:01.621Z",
+          "updatedAt": "2026-08-16T17:43:01.621Z",
+          "isDeleted": false
+        },
+        {
+          "id": "DISC-392641A1",
+          "parentId": "DISC-5A9094F5",
+          "authorId": "USR-003",
+          "authorName": "John Miller",
+          "authorRole": "JUNIOR_INVESTIGATOR",
+          "authorAvatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+          "content": "Understood. Pulling transaction trace graph now.",
+          "attachments": [],
+          "mentions": [],
+          "edited": false,
+          "readBy": [
+            "John Miller"
+          ],
+          "createdAt": "2026-08-16T17:43:01.635Z",
+          "updatedAt": "2026-08-16T17:43:01.635Z",
+          "isDeleted": false
+        }
+      ],
+      "illicitVolumeUSD": 1850000,
+      "isDeleted": false,
+      "createdAt": "2026-08-16T17:43:01.482Z",
+      "updatedAt": "2026-08-16T17:43:01.482Z",
+      "evidence": [
+        {
+          "id": "EVD-789306C3",
+          "exhibitNumber": "EX-666",
+          "caseId": "CASE-AB773E",
+          "fileName": "Mixer_Hop_Trace.csv",
+          "fileSize": "14.2 KB",
+          "mimeType": "text/csv",
+          "sha256Hash": "2c9834f44754c9c527605da80d5c3743afcf681a04e7248de3ae356cd9f17b94",
+          "digitalSignature": "99d4d75e0c96a37ed61e0fa9537a1176ceb53d3bb7e59f010c523d4d4a1591f0",
+          "status": "VERIFIED",
+          "uploadedBy": "Michael Ross",
+          "isDeleted": false,
+          "createdAt": "2026-08-16T17:43:01.517Z",
+          "chainOfCustody": [
+            {
+              "action": "EVIDENCE_INGESTED",
+              "agent": "Michael Ross",
+              "role": "SENIOR_INVESTIGATOR",
+              "sha256Hash": "2c9834f44754c9c527605da80d5c3743afcf681a04e7248de3ae356cd9f17b94",
+              "timestamp": "2026-08-16T17:43:01.522Z",
+              "ipAddress": "::1",
+              "notes": "Initial evidence file attached during case docket filing (INT-2026-6955)."
+            }
+          ]
+        }
+      ],
+      "evidenceCount": 1
+    },
+    {
+      "id": "CASE-262033",
+      "caseNumber": "INT-2026-7487",
+      "title": "Tornado Cash Sanction Evasion Network",
+      "description": "Automated high-velocity peeling chain detected across mixer relayers.",
+      "targetAddress": "0x12D66f87A04A9E220743712cE6d9bB1B5616B8Fc",
+      "riskLevel": "CRITICAL",
+      "status": "Active Investigation",
+      "assignedAgent": "Michael Ross",
+      "createdBy": "Michael Ross",
+      "createdByRole": "SENIOR_INVESTIGATOR",
+      "assignedInvestigators": [
+        "Michael Ross",
+        "John Miller"
+      ],
+      "leadInvestigator": {
+        "id": "USR-SEN-01",
+        "name": "Michael Ross",
+        "role": "SENIOR_INVESTIGATOR",
+        "email": "senior@sentineltrace.ai",
+        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+        "joinedDate": "2026-08-16T17:59:22.627Z",
+        "status": "ACTIVE"
+      },
+      "coInvestigators": [
+        {
+          "id": "USR-003",
+          "name": "John Miller",
+          "email": "junior@sentineltrace.ai",
+          "role": "JUNIOR_INVESTIGATOR",
+          "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+          "joinedDate": "2026-08-16T17:59:22.721Z",
+          "status": "ACTIVE"
+        }
+      ],
+      "assignedAnalysts": [],
+      "timeline": [
+        {
+          "id": "TL-1786903162781-428",
+          "eventType": "COMMENT_ADDED",
+          "title": "Discussion Note Added",
+          "description": "John Miller (JUNIOR_INVESTIGATOR) posted a case discussion note: \"Understood. Pulling transaction trace graph now....\"",
+          "user": "John Miller",
+          "userRole": "JUNIOR_INVESTIGATOR",
+          "timestamp": "2026-08-16T17:59:22.781Z"
+        },
+        {
+          "id": "TL-1786903162747-660",
+          "eventType": "COMMENT_ADDED",
+          "title": "Discussion Note Added",
+          "description": "Michael Ross (SENIOR_INVESTIGATOR) posted a case discussion note: \"Confirmed 500 ETH mixer input from OFAC sanctioned...\"",
+          "user": "Michael Ross",
+          "userRole": "SENIOR_INVESTIGATOR",
+          "timestamp": "2026-08-16T17:59:22.747Z"
+        },
+        {
+          "id": "TL-1786903162722-510",
+          "eventType": "INVITATION_ACCEPTED",
+          "title": "Case Invitation Accepted",
+          "description": "John Miller (JUNIOR_INVESTIGATOR) accepted the case invitation and joined the investigation team.",
+          "user": "John Miller",
+          "userRole": "JUNIOR_INVESTIGATOR",
+          "timestamp": "2026-08-16T17:59:22.722Z"
+        },
+        {
+          "id": "TL-1786903162685-129",
+          "eventType": "INVITATION_SENT",
+          "title": "Case Invitation Dispatched",
+          "description": "Invitation sent to John Miller (junior@sentineltrace.ai) with HIGH priority.",
+          "user": "Michael Ross",
+          "userRole": "SENIOR_INVESTIGATOR",
+          "timestamp": "2026-08-16T17:59:22.685Z"
+        },
+        {
+          "id": "TL-1786903162627-1",
+          "eventType": "CASE_CREATED",
+          "title": "Case Docket Registered",
+          "description": "Investigation docket registered by Michael Ross for target wallet 0x12D66f87A04A9E220743712cE6d9bB1B5616B8Fc.",
+          "user": "Michael Ross",
+          "userRole": "SENIOR_INVESTIGATOR",
+          "timestamp": "2026-08-16T17:59:22.627Z"
+        }
+      ],
+      "discussions": [
+        {
+          "id": "DISC-6A15A60B",
+          "parentId": null,
+          "authorId": "USR-002",
+          "authorName": "Michael Ross",
+          "authorRole": "SENIOR_INVESTIGATOR",
+          "authorAvatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+          "content": "Confirmed 500 ETH mixer input from OFAC sanctioned cluster. @Emily Watson verify SHAP feature attributions.",
+          "attachments": [],
+          "mentions": [],
+          "edited": false,
+          "readBy": [
+            "Michael Ross"
+          ],
+          "createdAt": "2026-08-16T17:59:22.747Z",
+          "updatedAt": "2026-08-16T17:59:22.747Z",
+          "isDeleted": false
+        },
+        {
+          "id": "DISC-163C1570",
+          "parentId": "DISC-6A15A60B",
+          "authorId": "USR-003",
+          "authorName": "John Miller",
+          "authorRole": "JUNIOR_INVESTIGATOR",
+          "authorAvatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+          "content": "Understood. Pulling transaction trace graph now.",
+          "attachments": [],
+          "mentions": [],
+          "edited": false,
+          "readBy": [
+            "John Miller"
+          ],
+          "createdAt": "2026-08-16T17:59:22.781Z",
+          "updatedAt": "2026-08-16T17:59:22.781Z",
+          "isDeleted": false
+        }
+      ],
+      "illicitVolumeUSD": 1850000,
+      "isDeleted": false,
+      "createdAt": "2026-08-16T17:59:22.627Z",
+      "updatedAt": "2026-08-16T17:59:22.627Z",
+      "evidence": [
+        {
+          "id": "EVD-5E1DCDB9",
+          "exhibitNumber": "EX-485",
+          "caseId": "CASE-262033",
+          "fileName": "Mixer_Hop_Trace.csv",
+          "fileSize": "14.2 KB",
+          "mimeType": "text/csv",
+          "sha256Hash": "a69d444207cc9b624ba495991a8beff3f638c084754ff7e0446b8f956c72034f",
+          "digitalSignature": "e96b2c11a6a3ca28af3ec2796df923ff766b42a954cb11ba61336debc76ef259",
+          "status": "VERIFIED",
+          "uploadedBy": "Michael Ross",
+          "isDeleted": false,
+          "createdAt": "2026-08-16T17:59:22.642Z",
+          "chainOfCustody": [
+            {
+              "action": "EVIDENCE_INGESTED",
+              "agent": "Michael Ross",
+              "role": "SENIOR_INVESTIGATOR",
+              "sha256Hash": "a69d444207cc9b624ba495991a8beff3f638c084754ff7e0446b8f956c72034f",
+              "timestamp": "2026-08-16T17:59:22.648Z",
+              "ipAddress": "::1",
+              "notes": "Initial evidence file attached during case docket filing (INT-2026-7487)."
+            }
+          ]
+        }
+      ],
+      "evidenceCount": 1
     }
   ],
   "evidence": [
@@ -591,8 +1409,8 @@
       "createdAt": "2026-08-13T07:18:30.527Z",
       "reviewerName": "Michael Ross",
       "reviewerRole": "SENIOR_INVESTIGATOR",
-      "reviewDate": "2026-08-16T16:58:44.154Z",
-      "reviewComments": "Cryptographic SHA-256 and FIPS 180-4 integrity checked. Admissible in court."
+      "reviewDate": "2026-08-16T17:59:22.820Z",
+      "reviewComments": "Cryptographic SHA-256 integrity verified under FIPS 180-4 standard."
     },
     {
       "id": "EVD-C8096A2A",
@@ -817,9 +1635,1638 @@
       "uploadedBy": "Michael Ross",
       "isDeleted": false,
       "createdAt": "2026-08-16T17:23:40.606Z"
+    },
+    {
+      "id": "EVD-9DB09001",
+      "exhibitNumber": "EX-391",
+      "caseId": "CASE-BA4CE0",
+      "fileName": "Mixer_Hop_Trace.csv",
+      "fileSize": "14.2 KB",
+      "mimeType": "text/csv",
+      "sha256Hash": "608f345b53ba1ffe7cc2e5c07c9263ee1b756f9c60da3444565d32a63cbeb78a",
+      "digitalSignature": "011b977c18517f0e913ef5ad699b6bbdc7dfa3cfaf56802229f7ee06ccc021f6",
+      "status": "VERIFIED",
+      "uploadedBy": "Michael Ross",
+      "isDeleted": false,
+      "createdAt": "2026-08-16T17:40:33.161Z"
+    },
+    {
+      "id": "EVD-FD211558",
+      "exhibitNumber": "EX-726",
+      "caseId": "CASE-92DEE6",
+      "fileName": "Mixer_Hop_Trace.csv",
+      "fileSize": "14.2 KB",
+      "mimeType": "text/csv",
+      "sha256Hash": "ff5fd77e66b4f26cca7c28a4625faf12ef0f3cc1bce49c9fff1475f0bf78d851",
+      "digitalSignature": "efb411502b6c445237e67760436d5b2478083295fd10443e852cbaa6fa187eee",
+      "status": "VERIFIED",
+      "uploadedBy": "Michael Ross",
+      "isDeleted": false,
+      "createdAt": "2026-08-16T17:41:15.694Z"
+    },
+    {
+      "id": "EVD-1025BCAF",
+      "exhibitNumber": "EX-253",
+      "caseId": "CASE-017F99",
+      "fileName": "Mixer_Hop_Trace.csv",
+      "fileSize": "14.2 KB",
+      "mimeType": "text/csv",
+      "sha256Hash": "4b94755aa5fbff908e496ee45c4b59f2a8c34c6388d8c3507b5c3d3c22ec88f7",
+      "digitalSignature": "3fea1a449e3ae712ded0246a2f214743234838702f133c74ca7f1e210f30a69d",
+      "status": "VERIFIED",
+      "uploadedBy": "Michael Ross",
+      "isDeleted": false,
+      "createdAt": "2026-08-16T17:42:23.298Z"
+    },
+    {
+      "id": "EVD-789306C3",
+      "exhibitNumber": "EX-666",
+      "caseId": "CASE-AB773E",
+      "fileName": "Mixer_Hop_Trace.csv",
+      "fileSize": "14.2 KB",
+      "mimeType": "text/csv",
+      "sha256Hash": "2c9834f44754c9c527605da80d5c3743afcf681a04e7248de3ae356cd9f17b94",
+      "digitalSignature": "99d4d75e0c96a37ed61e0fa9537a1176ceb53d3bb7e59f010c523d4d4a1591f0",
+      "status": "VERIFIED",
+      "uploadedBy": "Michael Ross",
+      "isDeleted": false,
+      "createdAt": "2026-08-16T17:43:01.517Z"
+    },
+    {
+      "id": "EVD-5E1DCDB9",
+      "exhibitNumber": "EX-485",
+      "caseId": "CASE-262033",
+      "fileName": "Mixer_Hop_Trace.csv",
+      "fileSize": "14.2 KB",
+      "mimeType": "text/csv",
+      "sha256Hash": "a69d444207cc9b624ba495991a8beff3f638c084754ff7e0446b8f956c72034f",
+      "digitalSignature": "e96b2c11a6a3ca28af3ec2796df923ff766b42a954cb11ba61336debc76ef259",
+      "status": "VERIFIED",
+      "uploadedBy": "Michael Ross",
+      "isDeleted": false,
+      "createdAt": "2026-08-16T17:59:22.642Z"
     }
   ],
   "auditLogs": [
+    {
+      "id": "AUD-486918A0",
+      "userId": null,
+      "agentName": "Michael Ross",
+      "agentRole": "SENIOR_INVESTIGATOR",
+      "action": "USER_LOGOUT: Session safely revoked for Michael Ross",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": null,
+      "metadata": {},
+      "timestamp": "2026-08-16T17:59:42.707Z"
+    },
+    {
+      "id": "AUD-66FA92A3",
+      "userId": "USR-002",
+      "agentName": "Michael Ross",
+      "agentRole": "SENIOR_INVESTIGATOR",
+      "action": "USER_AUTHENTICATED: Session tokens issued to Michael Ross (SENIOR_INVESTIGATOR)",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": null,
+      "metadata": {},
+      "timestamp": "2026-08-16T17:59:35.646Z"
+    },
+    {
+      "id": "AUD-A6531B47",
+      "userId": null,
+      "agentName": "Michael Ross",
+      "agentRole": "SENIOR_INVESTIGATOR",
+      "action": "COURT_REPORT_GENERATED: Report REP-FIU-9A6B6AC7 for INT-2026-CASE-262033",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "127.0.0.1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": "REP-FIU-9A6B6AC7",
+      "metadata": {},
+      "timestamp": "2026-08-16T17:59:22.860Z"
+    },
+    {
+      "agentName": "Michael Ross",
+      "agentRole": "SENIOR_INVESTIGATOR",
+      "action": "Evidence Approved: Exhibit EX-706 (Tornado_Cash_Payload.bin) status set to VERIFIED",
+      "resourceId": "EVD-0365382E",
+      "status": "Approved"
+    },
+    {
+      "agentName": "John Miller",
+      "agentRole": "JUNIOR_INVESTIGATOR",
+      "action": "Comment Added: Discussion comment on Case INT-2026-7487",
+      "resourceId": "CASE-262033",
+      "status": "Success"
+    },
+    {
+      "agentName": "Michael Ross",
+      "agentRole": "SENIOR_INVESTIGATOR",
+      "action": "Comment Added: Discussion comment on Case INT-2026-7487",
+      "resourceId": "CASE-262033",
+      "status": "Success"
+    },
+    {
+      "agentName": "John Miller",
+      "agentRole": "JUNIOR_INVESTIGATOR",
+      "action": "Invitation Accepted: John Miller joined Case INT-2026-7487",
+      "resourceId": "CASE-262033",
+      "status": "Success"
+    },
+    {
+      "agentName": "Michael Ross",
+      "agentRole": "SENIOR_INVESTIGATOR",
+      "action": "Invitation Sent: Michael Ross invited John Miller to Case INT-2026-7487",
+      "resourceId": "CASE-262033",
+      "status": "Success"
+    },
+    {
+      "id": "AUD-AE0A4CE5",
+      "userId": null,
+      "agentName": "Michael Ross",
+      "agentRole": "SENIOR_INVESTIGATOR",
+      "action": "Initial Evidence Uploaded During Case Creation: 1 exhibit(s) attached to Case INT-2026-7487",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": "CASE-262033",
+      "metadata": {},
+      "timestamp": "2026-08-16T17:59:22.657Z"
+    },
+    {
+      "id": "AUD-93AF4F24",
+      "userId": null,
+      "agentName": "Michael Ross",
+      "agentRole": "SENIOR_INVESTIGATOR",
+      "action": "Initial Evidence Uploaded During Case Creation: Exhibit for Docket INT-2026-7487 (Mixer_Hop_Trace.csv)",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": "EVD-5E1DCDB9",
+      "metadata": {},
+      "timestamp": "2026-08-16T17:59:22.648Z"
+    },
+    {
+      "id": "AUD-F415C67B",
+      "userId": null,
+      "agentName": "Michael Ross",
+      "agentRole": "SENIOR_INVESTIGATOR",
+      "action": "CASE_CREATED: Docket INT-2026-7487 (Tornado Cash Sanction Evasion Network)",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": "CASE-262033",
+      "metadata": {},
+      "timestamp": "2026-08-16T17:59:22.634Z"
+    },
+    {
+      "id": "AUD-0D592C92",
+      "userId": null,
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "USER_DEACTIVATED: Revoked clearance and archived record for ID USR-BD5DD206",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": "USR-BD5DD206",
+      "metadata": {},
+      "timestamp": "2026-08-16T17:59:22.611Z"
+    },
+    {
+      "id": "AUD-9B2B5417",
+      "userId": null,
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "ROLE_ASSIGNED: Clearance for Special Agent John Doe updated to ANALYST",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": "USR-BD5DD206",
+      "metadata": {},
+      "timestamp": "2026-08-16T17:59:22.592Z"
+    },
+    {
+      "id": "AUD-00B7A010",
+      "userId": null,
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "ACCOUNT_STATUS_CHANGED: Set status of Special Agent John Doe to Inactive",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": "USR-BD5DD206",
+      "metadata": {},
+      "timestamp": "2026-08-16T17:59:22.576Z"
+    },
+    {
+      "id": "AUD-42E489D3",
+      "userId": null,
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "USER_PROVISIONED: Provisioned Special Agent John Doe (JUNIOR_INVESTIGATOR) [ID: JUN-002, Badge: INT-8824]",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": "USR-BD5DD206",
+      "metadata": {},
+      "timestamp": "2026-08-16T17:59:22.563Z"
+    },
+    {
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "ADMIN_INVESTIGATION_BLOCK: Administrator attempted access to restricted investigative resource [/api/v1/inbox]",
+      "status": "Blocked",
+      "ipAddress": "::1"
+    },
+    {
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "ADMIN_INVESTIGATION_BLOCK: Administrator attempted access to restricted investigative resource [/api/v1/evidence]",
+      "status": "Blocked",
+      "ipAddress": "::1"
+    },
+    {
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "ADMIN_INVESTIGATION_BLOCK: Administrator attempted access to restricted investigative resource [/api/v1/cases]",
+      "status": "Blocked",
+      "ipAddress": "::1"
+    },
+    {
+      "id": "AUD-5B4D144E",
+      "userId": "USR-001",
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "USER_AUTHENTICATED: Session tokens issued to Sarah Connor (ADMIN)",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": null,
+      "metadata": {},
+      "timestamp": "2026-08-16T17:59:22.337Z"
+    },
+    {
+      "id": "AUD-D729F160",
+      "userId": "USR-004",
+      "agentName": "Emily Watson",
+      "agentRole": "ANALYST",
+      "action": "USER_AUTHENTICATED: Session tokens issued to Emily Watson (ANALYST)",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": null,
+      "metadata": {},
+      "timestamp": "2026-08-16T17:59:22.171Z"
+    },
+    {
+      "id": "AUD-FE51FDC3",
+      "userId": "USR-003",
+      "agentName": "John Miller",
+      "agentRole": "JUNIOR_INVESTIGATOR",
+      "action": "USER_AUTHENTICATED: Session tokens issued to John Miller (JUNIOR_INVESTIGATOR)",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": null,
+      "metadata": {},
+      "timestamp": "2026-08-16T17:59:22.027Z"
+    },
+    {
+      "id": "AUD-A4079713",
+      "userId": "USR-002",
+      "agentName": "Michael Ross",
+      "agentRole": "SENIOR_INVESTIGATOR",
+      "action": "USER_AUTHENTICATED: Session tokens issued to Michael Ross (SENIOR_INVESTIGATOR)",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": null,
+      "metadata": {},
+      "timestamp": "2026-08-16T17:59:21.831Z"
+    },
+    {
+      "id": "AUD-E425EAAB",
+      "userId": null,
+      "agentName": "Michael Ross",
+      "agentRole": "SENIOR_INVESTIGATOR",
+      "action": "USER_LOGOUT: Session safely revoked for Michael Ross",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": null,
+      "metadata": {},
+      "timestamp": "2026-08-16T17:54:12.629Z"
+    },
+    {
+      "agentName": "Michael Ross",
+      "agentRole": "SENIOR_INVESTIGATOR",
+      "action": "FORBIDDEN_PERMISSION_BLOCKED: Missing [audit:logs] on [GET /api/v1/audit]",
+      "status": "Blocked",
+      "ipAddress": "::1"
+    },
+    {
+      "agentName": "Michael Ross",
+      "agentRole": "SENIOR_INVESTIGATOR",
+      "action": "FORBIDDEN_PERMISSION_BLOCKED: Missing [audit:logs] on [GET /api/v1/audit]",
+      "status": "Blocked",
+      "ipAddress": "::1"
+    },
+    {
+      "id": "AUD-BCE34A64",
+      "userId": "USR-002",
+      "agentName": "Michael Ross",
+      "agentRole": "SENIOR_INVESTIGATOR",
+      "action": "USER_AUTHENTICATED: Session tokens issued to Michael Ross (SENIOR_INVESTIGATOR)",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": null,
+      "metadata": {},
+      "timestamp": "2026-08-16T17:49:06.540Z"
+    },
+    {
+      "id": "AUD-85292044",
+      "userId": null,
+      "agentName": "Michael Ross",
+      "agentRole": "SENIOR_INVESTIGATOR",
+      "action": "COURT_REPORT_GENERATED: Report REP-FIU-9B0FD133 for INT-2026-CASE-AB773E",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "127.0.0.1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": "REP-FIU-9B0FD133",
+      "metadata": {},
+      "timestamp": "2026-08-16T17:43:01.686Z"
+    },
+    {
+      "agentName": "Michael Ross",
+      "agentRole": "SENIOR_INVESTIGATOR",
+      "action": "Evidence Approved: Exhibit EX-706 (Tornado_Cash_Payload.bin) status set to VERIFIED",
+      "resourceId": "EVD-0365382E",
+      "status": "Approved"
+    },
+    {
+      "agentName": "John Miller",
+      "agentRole": "JUNIOR_INVESTIGATOR",
+      "action": "Comment Added: Discussion comment on Case INT-2026-6955",
+      "resourceId": "CASE-AB773E",
+      "status": "Success"
+    },
+    {
+      "agentName": "Michael Ross",
+      "agentRole": "SENIOR_INVESTIGATOR",
+      "action": "Comment Added: Discussion comment on Case INT-2026-6955",
+      "resourceId": "CASE-AB773E",
+      "status": "Success"
+    },
+    {
+      "agentName": "John Miller",
+      "agentRole": "JUNIOR_INVESTIGATOR",
+      "action": "Invitation Accepted: John Miller joined Case INT-2026-6955",
+      "resourceId": "CASE-AB773E",
+      "status": "Success"
+    },
+    {
+      "agentName": "Michael Ross",
+      "agentRole": "SENIOR_INVESTIGATOR",
+      "action": "Invitation Sent: Michael Ross invited John Miller to Case INT-2026-6955",
+      "resourceId": "CASE-AB773E",
+      "status": "Success"
+    },
+    {
+      "id": "AUD-901BE39F",
+      "userId": null,
+      "agentName": "Michael Ross",
+      "agentRole": "SENIOR_INVESTIGATOR",
+      "action": "Initial Evidence Uploaded During Case Creation: 1 exhibit(s) attached to Case INT-2026-6955",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": "CASE-AB773E",
+      "metadata": {},
+      "timestamp": "2026-08-16T17:43:01.528Z"
+    },
+    {
+      "id": "AUD-3C9F6C76",
+      "userId": null,
+      "agentName": "Michael Ross",
+      "agentRole": "SENIOR_INVESTIGATOR",
+      "action": "Initial Evidence Uploaded During Case Creation: Exhibit for Docket INT-2026-6955 (Mixer_Hop_Trace.csv)",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": "EVD-789306C3",
+      "metadata": {},
+      "timestamp": "2026-08-16T17:43:01.522Z"
+    },
+    {
+      "id": "AUD-FDA23D73",
+      "userId": null,
+      "agentName": "Michael Ross",
+      "agentRole": "SENIOR_INVESTIGATOR",
+      "action": "CASE_CREATED: Docket INT-2026-6955 (Tornado Cash Sanction Evasion Network)",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": "CASE-AB773E",
+      "metadata": {},
+      "timestamp": "2026-08-16T17:43:01.491Z"
+    },
+    {
+      "id": "AUD-BD363EBE",
+      "userId": null,
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "USER_DEACTIVATED: Revoked clearance and archived record for ID USR-CBC6FDA3",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": "USR-CBC6FDA3",
+      "metadata": {},
+      "timestamp": "2026-08-16T17:43:01.471Z"
+    },
+    {
+      "id": "AUD-B642731B",
+      "userId": null,
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "ROLE_ASSIGNED: Clearance for Special Agent John Doe updated to ANALYST",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": "USR-CBC6FDA3",
+      "metadata": {},
+      "timestamp": "2026-08-16T17:43:01.453Z"
+    },
+    {
+      "id": "AUD-13FAF6CF",
+      "userId": null,
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "ACCOUNT_STATUS_CHANGED: Set status of Special Agent John Doe to Inactive",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": "USR-CBC6FDA3",
+      "metadata": {},
+      "timestamp": "2026-08-16T17:43:01.431Z"
+    },
+    {
+      "id": "AUD-A3CFD884",
+      "userId": null,
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "USER_PROVISIONED: Provisioned Special Agent John Doe (JUNIOR_INVESTIGATOR) [ID: JUN-002, Badge: INT-8824]",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": "USR-CBC6FDA3",
+      "metadata": {},
+      "timestamp": "2026-08-16T17:43:01.412Z"
+    },
+    {
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "ADMIN_INVESTIGATION_BLOCK: Administrator attempted access to restricted investigative resource [/api/v1/inbox]",
+      "status": "Blocked",
+      "ipAddress": "::1"
+    },
+    {
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "ADMIN_INVESTIGATION_BLOCK: Administrator attempted access to restricted investigative resource [/api/v1/evidence]",
+      "status": "Blocked",
+      "ipAddress": "::1"
+    },
+    {
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "ADMIN_INVESTIGATION_BLOCK: Administrator attempted access to restricted investigative resource [/api/v1/cases]",
+      "status": "Blocked",
+      "ipAddress": "::1"
+    },
+    {
+      "id": "AUD-65F65087",
+      "userId": "USR-001",
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "USER_AUTHENTICATED: Session tokens issued to Sarah Connor (ADMIN)",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": null,
+      "metadata": {},
+      "timestamp": "2026-08-16T17:43:01.177Z"
+    },
+    {
+      "id": "AUD-C7B5DD57",
+      "userId": "USR-004",
+      "agentName": "Emily Watson",
+      "agentRole": "ANALYST",
+      "action": "USER_AUTHENTICATED: Session tokens issued to Emily Watson (ANALYST)",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": null,
+      "metadata": {},
+      "timestamp": "2026-08-16T17:43:01.011Z"
+    },
+    {
+      "id": "AUD-3ACD4CE8",
+      "userId": "USR-003",
+      "agentName": "John Miller",
+      "agentRole": "JUNIOR_INVESTIGATOR",
+      "action": "USER_AUTHENTICATED: Session tokens issued to John Miller (JUNIOR_INVESTIGATOR)",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": null,
+      "metadata": {},
+      "timestamp": "2026-08-16T17:43:00.823Z"
+    },
+    {
+      "id": "AUD-CC7132A5",
+      "userId": "USR-002",
+      "agentName": "Michael Ross",
+      "agentRole": "SENIOR_INVESTIGATOR",
+      "action": "USER_AUTHENTICATED: Session tokens issued to Michael Ross (SENIOR_INVESTIGATOR)",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": null,
+      "metadata": {},
+      "timestamp": "2026-08-16T17:43:00.634Z"
+    },
+    {
+      "id": "AUD-86ECAFDC",
+      "userId": null,
+      "agentName": "Michael Ross",
+      "agentRole": "SENIOR_INVESTIGATOR",
+      "action": "COURT_REPORT_GENERATED: Report REP-FIU-1AC47B96 for INT-2026-CASE-017F99",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "127.0.0.1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": "REP-FIU-1AC47B96",
+      "metadata": {},
+      "timestamp": "2026-08-16T17:42:23.476Z"
+    },
+    {
+      "agentName": "Michael Ross",
+      "agentRole": "SENIOR_INVESTIGATOR",
+      "action": "Evidence Approved: Exhibit EX-706 (Tornado_Cash_Payload.bin) status set to VERIFIED",
+      "resourceId": "EVD-0365382E",
+      "status": "Approved"
+    },
+    {
+      "agentName": "John Miller",
+      "agentRole": "JUNIOR_INVESTIGATOR",
+      "action": "Comment Added: Discussion comment on Case INT-2026-6041",
+      "resourceId": "CASE-017F99",
+      "status": "Success"
+    },
+    {
+      "agentName": "Michael Ross",
+      "agentRole": "SENIOR_INVESTIGATOR",
+      "action": "Comment Added: Discussion comment on Case INT-2026-6041",
+      "resourceId": "CASE-017F99",
+      "status": "Success"
+    },
+    {
+      "agentName": "John Miller",
+      "agentRole": "JUNIOR_INVESTIGATOR",
+      "action": "Invitation Accepted: John Miller joined Case INT-2026-6041",
+      "resourceId": "CASE-017F99",
+      "status": "Success"
+    },
+    {
+      "agentName": "Michael Ross",
+      "agentRole": "SENIOR_INVESTIGATOR",
+      "action": "Invitation Sent: Michael Ross invited John Miller to Case INT-2026-6041",
+      "resourceId": "CASE-017F99",
+      "status": "Success"
+    },
+    {
+      "id": "AUD-DBF1E20F",
+      "userId": null,
+      "agentName": "Michael Ross",
+      "agentRole": "SENIOR_INVESTIGATOR",
+      "action": "Initial Evidence Uploaded During Case Creation: 1 exhibit(s) attached to Case INT-2026-6041",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": "CASE-017F99",
+      "metadata": {},
+      "timestamp": "2026-08-16T17:42:23.309Z"
+    },
+    {
+      "id": "AUD-05EAF10C",
+      "userId": null,
+      "agentName": "Michael Ross",
+      "agentRole": "SENIOR_INVESTIGATOR",
+      "action": "Initial Evidence Uploaded During Case Creation: Exhibit for Docket INT-2026-6041 (Mixer_Hop_Trace.csv)",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": "EVD-1025BCAF",
+      "metadata": {},
+      "timestamp": "2026-08-16T17:42:23.303Z"
+    },
+    {
+      "id": "AUD-A0C913DF",
+      "userId": null,
+      "agentName": "Michael Ross",
+      "agentRole": "SENIOR_INVESTIGATOR",
+      "action": "CASE_CREATED: Docket INT-2026-6041 (Tornado Cash Sanction Evasion Network)",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": "CASE-017F99",
+      "metadata": {},
+      "timestamp": "2026-08-16T17:42:23.293Z"
+    },
+    {
+      "id": "AUD-74269C85",
+      "userId": null,
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "USER_DEACTIVATED: Revoked clearance and archived record for ID USR-EF746E08",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": "USR-EF746E08",
+      "metadata": {},
+      "timestamp": "2026-08-16T17:42:23.279Z"
+    },
+    {
+      "id": "AUD-85C90BAD",
+      "userId": null,
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "ROLE_ASSIGNED: Clearance for Special Agent John Doe updated to ANALYST",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": "USR-EF746E08",
+      "metadata": {},
+      "timestamp": "2026-08-16T17:42:23.265Z"
+    },
+    {
+      "id": "AUD-7DDB302A",
+      "userId": null,
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "ACCOUNT_STATUS_CHANGED: Set status of Special Agent John Doe to Inactive",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": "USR-EF746E08",
+      "metadata": {},
+      "timestamp": "2026-08-16T17:42:23.246Z"
+    },
+    {
+      "id": "AUD-9E8BD1AC",
+      "userId": null,
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "USER_PROVISIONED: Provisioned Special Agent John Doe (JUNIOR_INVESTIGATOR) [ID: JUN-002, Badge: INT-8824]",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": "USR-EF746E08",
+      "metadata": {},
+      "timestamp": "2026-08-16T17:42:23.223Z"
+    },
+    {
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "ADMIN_INVESTIGATION_BLOCK: Administrator attempted access to restricted investigative resource [/api/v1/inbox]",
+      "status": "Blocked",
+      "ipAddress": "::1"
+    },
+    {
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "ADMIN_INVESTIGATION_BLOCK: Administrator attempted access to restricted investigative resource [/api/v1/evidence]",
+      "status": "Blocked",
+      "ipAddress": "::1"
+    },
+    {
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "ADMIN_INVESTIGATION_BLOCK: Administrator attempted access to restricted investigative resource [/api/v1/cases]",
+      "status": "Blocked",
+      "ipAddress": "::1"
+    },
+    {
+      "id": "AUD-BE847F36",
+      "userId": "USR-001",
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "USER_AUTHENTICATED: Session tokens issued to Sarah Connor (ADMIN)",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": null,
+      "metadata": {},
+      "timestamp": "2026-08-16T17:42:23.001Z"
+    },
+    {
+      "id": "AUD-A3101EEE",
+      "userId": "USR-004",
+      "agentName": "Emily Watson",
+      "agentRole": "ANALYST",
+      "action": "USER_AUTHENTICATED: Session tokens issued to Emily Watson (ANALYST)",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": null,
+      "metadata": {},
+      "timestamp": "2026-08-16T17:42:22.805Z"
+    },
+    {
+      "id": "AUD-49B10F67",
+      "userId": "USR-003",
+      "agentName": "John Miller",
+      "agentRole": "JUNIOR_INVESTIGATOR",
+      "action": "USER_AUTHENTICATED: Session tokens issued to John Miller (JUNIOR_INVESTIGATOR)",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": null,
+      "metadata": {},
+      "timestamp": "2026-08-16T17:42:22.630Z"
+    },
+    {
+      "id": "AUD-5D57B675",
+      "userId": "USR-002",
+      "agentName": "Michael Ross",
+      "agentRole": "SENIOR_INVESTIGATOR",
+      "action": "USER_AUTHENTICATED: Session tokens issued to Michael Ross (SENIOR_INVESTIGATOR)",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": null,
+      "metadata": {},
+      "timestamp": "2026-08-16T17:42:22.454Z"
+    },
+    {
+      "agentName": "Michael Ross",
+      "agentRole": "SENIOR_INVESTIGATOR",
+      "action": "Evidence Approved: Exhibit EX-706 (Tornado_Cash_Payload.bin) status set to VERIFIED",
+      "resourceId": "EVD-0365382E",
+      "status": "Approved"
+    },
+    {
+      "agentName": "John Miller",
+      "agentRole": "JUNIOR_INVESTIGATOR",
+      "action": "Comment Added: Discussion comment on Case INT-2026-8051",
+      "resourceId": "CASE-92DEE6",
+      "status": "Success"
+    },
+    {
+      "agentName": "Michael Ross",
+      "agentRole": "SENIOR_INVESTIGATOR",
+      "action": "Comment Added: Discussion comment on Case INT-2026-8051",
+      "resourceId": "CASE-92DEE6",
+      "status": "Success"
+    },
+    {
+      "agentName": "John Miller",
+      "agentRole": "JUNIOR_INVESTIGATOR",
+      "action": "Invitation Accepted: John Miller joined Case INT-2026-8051",
+      "resourceId": "CASE-92DEE6",
+      "status": "Success"
+    },
+    {
+      "agentName": "Michael Ross",
+      "agentRole": "SENIOR_INVESTIGATOR",
+      "action": "Invitation Sent: Michael Ross invited John Miller to Case INT-2026-8051",
+      "resourceId": "CASE-92DEE6",
+      "status": "Success"
+    },
+    {
+      "id": "AUD-A2D361D9",
+      "userId": null,
+      "agentName": "Michael Ross",
+      "agentRole": "SENIOR_INVESTIGATOR",
+      "action": "Initial Evidence Uploaded During Case Creation: 1 exhibit(s) attached to Case INT-2026-8051",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": "CASE-92DEE6",
+      "metadata": {},
+      "timestamp": "2026-08-16T17:41:15.702Z"
+    },
+    {
+      "id": "AUD-BAB89143",
+      "userId": null,
+      "agentName": "Michael Ross",
+      "agentRole": "SENIOR_INVESTIGATOR",
+      "action": "Initial Evidence Uploaded During Case Creation: Exhibit for Docket INT-2026-8051 (Mixer_Hop_Trace.csv)",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": "EVD-FD211558",
+      "metadata": {},
+      "timestamp": "2026-08-16T17:41:15.698Z"
+    },
+    {
+      "id": "AUD-74433706",
+      "userId": null,
+      "agentName": "Michael Ross",
+      "agentRole": "SENIOR_INVESTIGATOR",
+      "action": "CASE_CREATED: Docket INT-2026-8051 (Tornado Cash Sanction Evasion Network)",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": "CASE-92DEE6",
+      "metadata": {},
+      "timestamp": "2026-08-16T17:41:15.688Z"
+    },
+    {
+      "id": "AUD-8471107B",
+      "userId": null,
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "USER_DEACTIVATED: Revoked clearance and archived record for ID USR-05CFC648",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": "USR-05CFC648",
+      "metadata": {},
+      "timestamp": "2026-08-16T17:41:15.675Z"
+    },
+    {
+      "id": "AUD-B7751D47",
+      "userId": null,
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "ROLE_ASSIGNED: Clearance for Special Agent John Doe updated to ANALYST",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": "USR-05CFC648",
+      "metadata": {},
+      "timestamp": "2026-08-16T17:41:15.664Z"
+    },
+    {
+      "id": "AUD-FCB9A4CF",
+      "userId": null,
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "ACCOUNT_STATUS_CHANGED: Set status of Special Agent John Doe to Inactive",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": "USR-05CFC648",
+      "metadata": {},
+      "timestamp": "2026-08-16T17:41:15.650Z"
+    },
+    {
+      "id": "AUD-91E5F971",
+      "userId": null,
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "USER_PROVISIONED: Provisioned Special Agent John Doe (JUNIOR_INVESTIGATOR) [ID: JUN-002, Badge: INT-8824]",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": "USR-05CFC648",
+      "metadata": {},
+      "timestamp": "2026-08-16T17:41:15.638Z"
+    },
+    {
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "ADMIN_INVESTIGATION_BLOCK: Administrator attempted access to restricted investigative resource [/api/v1/inbox]",
+      "status": "Blocked",
+      "ipAddress": "::1"
+    },
+    {
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "ADMIN_INVESTIGATION_BLOCK: Administrator attempted access to restricted investigative resource [/api/v1/evidence]",
+      "status": "Blocked",
+      "ipAddress": "::1"
+    },
+    {
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "ADMIN_INVESTIGATION_BLOCK: Administrator attempted access to restricted investigative resource [/api/v1/cases]",
+      "status": "Blocked",
+      "ipAddress": "::1"
+    },
+    {
+      "id": "AUD-DA6DC02D",
+      "userId": "USR-001",
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "USER_AUTHENTICATED: Session tokens issued to Sarah Connor (ADMIN)",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": null,
+      "metadata": {},
+      "timestamp": "2026-08-16T17:41:15.433Z"
+    },
+    {
+      "id": "AUD-6A70060C",
+      "userId": "USR-004",
+      "agentName": "Emily Watson",
+      "agentRole": "ANALYST",
+      "action": "USER_AUTHENTICATED: Session tokens issued to Emily Watson (ANALYST)",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": null,
+      "metadata": {},
+      "timestamp": "2026-08-16T17:41:15.292Z"
+    },
+    {
+      "id": "AUD-F08112DC",
+      "userId": "USR-003",
+      "agentName": "John Miller",
+      "agentRole": "JUNIOR_INVESTIGATOR",
+      "action": "USER_AUTHENTICATED: Session tokens issued to John Miller (JUNIOR_INVESTIGATOR)",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": null,
+      "metadata": {},
+      "timestamp": "2026-08-16T17:41:15.121Z"
+    },
+    {
+      "id": "AUD-2F3AF579",
+      "userId": "USR-002",
+      "agentName": "Michael Ross",
+      "agentRole": "SENIOR_INVESTIGATOR",
+      "action": "USER_AUTHENTICATED: Session tokens issued to Michael Ross (SENIOR_INVESTIGATOR)",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": null,
+      "metadata": {},
+      "timestamp": "2026-08-16T17:41:14.957Z"
+    },
+    {
+      "id": "AUD-180629F9",
+      "userId": null,
+      "agentName": "Michael Ross",
+      "agentRole": "SENIOR_INVESTIGATOR",
+      "action": "Initial Evidence Uploaded During Case Creation: 1 exhibit(s) attached to Case INT-2026-6392",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": "CASE-BA4CE0",
+      "metadata": {},
+      "timestamp": "2026-08-16T17:40:33.169Z"
+    },
+    {
+      "id": "AUD-AFD5D4BB",
+      "userId": null,
+      "agentName": "Michael Ross",
+      "agentRole": "SENIOR_INVESTIGATOR",
+      "action": "Initial Evidence Uploaded During Case Creation: Exhibit for Docket INT-2026-6392 (Mixer_Hop_Trace.csv)",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": "EVD-9DB09001",
+      "metadata": {},
+      "timestamp": "2026-08-16T17:40:33.165Z"
+    },
+    {
+      "id": "AUD-9EBB6B5B",
+      "userId": null,
+      "agentName": "Michael Ross",
+      "agentRole": "SENIOR_INVESTIGATOR",
+      "action": "CASE_CREATED: Docket INT-2026-6392 (Tornado Cash Sanction Evasion Network)",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": "CASE-BA4CE0",
+      "metadata": {},
+      "timestamp": "2026-08-16T17:40:33.158Z"
+    },
+    {
+      "id": "AUD-A1A665BB",
+      "userId": null,
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "USER_DEACTIVATED: Revoked clearance and archived record for ID USR-E286F8E7",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": "USR-E286F8E7",
+      "metadata": {},
+      "timestamp": "2026-08-16T17:40:33.141Z"
+    },
+    {
+      "id": "AUD-CE5B7FC3",
+      "userId": null,
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "ROLE_ASSIGNED: Clearance for Special Agent John Doe updated to ANALYST",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": "USR-E286F8E7",
+      "metadata": {},
+      "timestamp": "2026-08-16T17:40:33.122Z"
+    },
+    {
+      "id": "AUD-B3D73FB1",
+      "userId": null,
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "ACCOUNT_STATUS_CHANGED: Set status of Special Agent John Doe to Inactive",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": "USR-E286F8E7",
+      "metadata": {},
+      "timestamp": "2026-08-16T17:40:33.108Z"
+    },
+    {
+      "id": "AUD-9334A0A4",
+      "userId": null,
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "USER_PROVISIONED: Provisioned Special Agent John Doe (JUNIOR_INVESTIGATOR) [ID: JUN-002, Badge: INT-8824]",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": "USR-E286F8E7",
+      "metadata": {},
+      "timestamp": "2026-08-16T17:40:33.091Z"
+    },
+    {
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "ADMIN_INVESTIGATION_BLOCK: Administrator attempted access to restricted investigative resource [/api/v1/inbox]",
+      "status": "Blocked",
+      "ipAddress": "::1"
+    },
+    {
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "ADMIN_INVESTIGATION_BLOCK: Administrator attempted access to restricted investigative resource [/api/v1/evidence]",
+      "status": "Blocked",
+      "ipAddress": "::1"
+    },
+    {
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "ADMIN_INVESTIGATION_BLOCK: Administrator attempted access to restricted investigative resource [/api/v1/cases]",
+      "status": "Blocked",
+      "ipAddress": "::1"
+    },
+    {
+      "id": "AUD-04195C10",
+      "userId": "USR-001",
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "USER_AUTHENTICATED: Session tokens issued to Sarah Connor (ADMIN)",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": null,
+      "metadata": {},
+      "timestamp": "2026-08-16T17:40:32.884Z"
+    },
+    {
+      "id": "AUD-1827F264",
+      "userId": "USR-004",
+      "agentName": "Emily Watson",
+      "agentRole": "ANALYST",
+      "action": "USER_AUTHENTICATED: Session tokens issued to Emily Watson (ANALYST)",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": null,
+      "metadata": {},
+      "timestamp": "2026-08-16T17:40:32.731Z"
+    },
+    {
+      "id": "AUD-8DCB2649",
+      "userId": "USR-003",
+      "agentName": "John Miller",
+      "agentRole": "JUNIOR_INVESTIGATOR",
+      "action": "USER_AUTHENTICATED: Session tokens issued to John Miller (JUNIOR_INVESTIGATOR)",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": null,
+      "metadata": {},
+      "timestamp": "2026-08-16T17:40:32.571Z"
+    },
+    {
+      "id": "AUD-65C785E7",
+      "userId": "USR-002",
+      "agentName": "Michael Ross",
+      "agentRole": "SENIOR_INVESTIGATOR",
+      "action": "USER_AUTHENTICATED: Session tokens issued to Michael Ross (SENIOR_INVESTIGATOR)",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": null,
+      "metadata": {},
+      "timestamp": "2026-08-16T17:40:32.369Z"
+    },
+    {
+      "id": "AUD-EB03CAA3",
+      "userId": null,
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "USER_DEACTIVATED: Revoked clearance and archived record for ID USR-4EAF9E59",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": "USR-4EAF9E59",
+      "metadata": {},
+      "timestamp": "2026-08-16T17:40:10.311Z"
+    },
+    {
+      "id": "AUD-F6F5126A",
+      "userId": null,
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "ROLE_ASSIGNED: Clearance for Special Agent John Doe updated to ANALYST",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": "USR-4EAF9E59",
+      "metadata": {},
+      "timestamp": "2026-08-16T17:40:10.298Z"
+    },
+    {
+      "id": "AUD-33DB0073",
+      "userId": null,
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "ACCOUNT_STATUS_CHANGED: Set status of Special Agent John Doe to Inactive",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": "USR-4EAF9E59",
+      "metadata": {},
+      "timestamp": "2026-08-16T17:40:10.281Z"
+    },
+    {
+      "id": "AUD-3D5565C2",
+      "userId": null,
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "USER_PROVISIONED: Provisioned Special Agent John Doe (JUNIOR_INVESTIGATOR) [ID: JUN-002, Badge: INT-8824]",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": "USR-4EAF9E59",
+      "metadata": {},
+      "timestamp": "2026-08-16T17:40:10.263Z"
+    },
+    {
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "ADMIN_INVESTIGATION_BLOCK: Administrator attempted access to restricted investigative resource [/api/v1/inbox]",
+      "status": "Blocked",
+      "ipAddress": "::1"
+    },
+    {
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "ADMIN_INVESTIGATION_BLOCK: Administrator attempted access to restricted investigative resource [/api/v1/evidence]",
+      "status": "Blocked",
+      "ipAddress": "::1"
+    },
+    {
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "ADMIN_INVESTIGATION_BLOCK: Administrator attempted access to restricted investigative resource [/api/v1/cases]",
+      "status": "Blocked",
+      "ipAddress": "::1"
+    },
+    {
+      "id": "AUD-2A96B13B",
+      "userId": "USR-001",
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "USER_AUTHENTICATED: Session tokens issued to Sarah Connor (ADMIN)",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": null,
+      "metadata": {},
+      "timestamp": "2026-08-16T17:40:10.052Z"
+    },
+    {
+      "id": "AUD-7EF46632",
+      "userId": "USR-004",
+      "agentName": "Emily Watson",
+      "agentRole": "ANALYST",
+      "action": "USER_AUTHENTICATED: Session tokens issued to Emily Watson (ANALYST)",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": null,
+      "metadata": {},
+      "timestamp": "2026-08-16T17:40:09.894Z"
+    },
+    {
+      "id": "AUD-E2C0FD2E",
+      "userId": "USR-003",
+      "agentName": "John Miller",
+      "agentRole": "JUNIOR_INVESTIGATOR",
+      "action": "USER_AUTHENTICATED: Session tokens issued to John Miller (JUNIOR_INVESTIGATOR)",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": null,
+      "metadata": {},
+      "timestamp": "2026-08-16T17:40:09.700Z"
+    },
+    {
+      "id": "AUD-C41D6B15",
+      "userId": "USR-002",
+      "agentName": "Michael Ross",
+      "agentRole": "SENIOR_INVESTIGATOR",
+      "action": "USER_AUTHENTICATED: Session tokens issued to Michael Ross (SENIOR_INVESTIGATOR)",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": null,
+      "metadata": {},
+      "timestamp": "2026-08-16T17:40:09.501Z"
+    },
+    {
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "ADMIN_INVESTIGATION_BLOCK: Administrator attempted access to restricted investigative resource [/api/v1/inbox]",
+      "status": "Blocked",
+      "ipAddress": "::1"
+    },
+    {
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "ADMIN_INVESTIGATION_BLOCK: Administrator attempted access to restricted investigative resource [/api/v1/evidence]",
+      "status": "Blocked",
+      "ipAddress": "::1"
+    },
+    {
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "ADMIN_INVESTIGATION_BLOCK: Administrator attempted access to restricted investigative resource [/api/v1/cases]",
+      "status": "Blocked",
+      "ipAddress": "::1"
+    },
+    {
+      "id": "AUD-06F08DC7",
+      "userId": "USR-001",
+      "agentName": "Sarah Connor",
+      "agentRole": "ADMIN",
+      "action": "USER_AUTHENTICATED: Session tokens issued to Sarah Connor (ADMIN)",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": null,
+      "metadata": {},
+      "timestamp": "2026-08-16T17:39:22.436Z"
+    },
+    {
+      "id": "AUD-CA19A15B",
+      "userId": "USR-004",
+      "agentName": "Emily Watson",
+      "agentRole": "ANALYST",
+      "action": "USER_AUTHENTICATED: Session tokens issued to Emily Watson (ANALYST)",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": null,
+      "metadata": {},
+      "timestamp": "2026-08-16T17:39:22.242Z"
+    },
+    {
+      "id": "AUD-22ACDFFB",
+      "userId": "USR-003",
+      "agentName": "John Miller",
+      "agentRole": "JUNIOR_INVESTIGATOR",
+      "action": "USER_AUTHENTICATED: Session tokens issued to John Miller (JUNIOR_INVESTIGATOR)",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": null,
+      "metadata": {},
+      "timestamp": "2026-08-16T17:39:22.050Z"
+    },
+    {
+      "id": "AUD-4A6AC544",
+      "userId": "USR-002",
+      "agentName": "Michael Ross",
+      "agentRole": "SENIOR_INVESTIGATOR",
+      "action": "USER_AUTHENTICATED: Session tokens issued to Michael Ross (SENIOR_INVESTIGATOR)",
+      "endpoint": null,
+      "method": null,
+      "ipAddress": "::1",
+      "browser": "Sentinel Forensic Browser Extension",
+      "device": "Authorized Terminal",
+      "status": "Success",
+      "reason": null,
+      "resourceId": null,
+      "metadata": {},
+      "timestamp": "2026-08-16T17:39:21.837Z"
+    },
     {
       "agentName": "Michael Ross",
       "agentRole": "SENIOR_INVESTIGATOR",
@@ -3415,6 +5862,237 @@
   ],
   "reports": [
     {
+      "id": "REP-FIU-9A6B6AC7",
+      "reportNumber": "INT-2026-CASE-262033",
+      "title": "Lazarus Group Multi-Chain Mixer Laundering Operation",
+      "targetAddress": "0x71C7656EC7ab88b098defB751B7401B5f6d8976F",
+      "illicitVolumeUSD": "$12,450,000 USD",
+      "status": "COURT_CERTIFIED",
+      "sha256Digest": "c1f8fbd897484e1cdafe0d6238f6a26b650746fb972e918587ee1167bcf461c8",
+      "generatedBy": "Michael Ross",
+      "generatedAt": "2026-08-16T17:59:22.860Z",
+      "rawDocument": {
+        "reportId": "REP-FIU-9A6B6AC7",
+        "classification": "RESTRICTED / COURT-ADMISSIBLE FORENSIC EVIDENCE",
+        "jurisdiction": "INTERPOL / EU-FIU Cyber Command",
+        "generatedBy": "Michael Ross",
+        "userRole": "SENIOR_INVESTIGATOR",
+        "generatedAt": "2026-08-16T17:59:22.860Z",
+        "caseData": {
+          "caseNumber": "INT-2026-CASE-262033",
+          "title": "Lazarus Group Multi-Chain Mixer Laundering Operation",
+          "targetAddress": "0x71C7656EC7ab88b098defB751B7401B5f6d8976F",
+          "illicitFundsTotalUSD": "$12,450,000 USD",
+          "primaryChain": "Ethereum Mainnet"
+        },
+        "riskAssessment": {
+          "compositeScore": 98.4,
+          "threatLevel": "CRITICAL",
+          "mixerAffinity": "CONFIRMED (Tornado Cash)",
+          "fatfRecommendation": "FATF Recommendation 15 / Red Flag Indicators Met"
+        },
+        "evidenceExhibits": [
+          {
+            "exhibitNumber": "EX-001",
+            "fileName": "TornadoCash_Deposit_Trace.csv",
+            "sha256": "9a8f4c21e78b9012a3456789abcdef0123456789abcdef0123456789abcdef31c2",
+            "status": "VERIFIED"
+          },
+          {
+            "exhibitNumber": "EX-002",
+            "fileName": "GraphSAGE_GNN_Topology_Export.png",
+            "sha256": "b2d84c21e78b9012a3456789abcdef0123456789abcdef0123456789abcdef44f1",
+            "status": "VERIFIED"
+          },
+          {
+            "exhibitNumber": "EX-003",
+            "fileName": "Binance_Subpoena_KYC_Affidavit.pdf",
+            "sha256": "c3e94c21e78b9012a3456789abcdef0123456789abcdef0123456789abcdef55a0",
+            "status": "LEGAL_HOLD"
+          }
+        ],
+        "timelineEvents": [
+          {
+            "time": "2026-08-01 04:12:00 UTC",
+            "event": "Initial Exploit: 450 ETH drained from Cross-Chain Bridge"
+          },
+          {
+            "time": "2026-08-01 04:28:15 UTC",
+            "event": "Peel Chain Fan-Out: Split into 14 separate 32-ETH relay addresses"
+          },
+          {
+            "time": "2026-08-01 05:44:30 UTC",
+            "event": "Mixer Deposition: 100 ETH deposited into Tornado Cash 100-ETH pool"
+          },
+          {
+            "time": "2026-08-02 11:20:00 UTC",
+            "event": "CEX Withdrawal: 89 ETH withdrawn to Binance deposit address"
+          }
+        ],
+        "cryptographicVerification": {
+          "algorithm": "SHA-256 / HMAC-SHA256",
+          "reportDigest": "c1f8fbd897484e1cdafe0d6238f6a26b650746fb972e918587ee1167bcf461c8",
+          "digitalSignature": "b8392dfcc7b473f9891db8adb8edc699ced87699032d6e5cf63a6358dd6ba2a1",
+          "qrVerificationUrl": "https://verify.sentineltrace.ai/report/REP-FIU-9A6B6AC7?digest=c1f8fbd897484e1c",
+          "legalNotice": "This document constitutes cryptographically signed digital evidence produced under Federal Rules of Evidence Rule 902(13)/(14)."
+        }
+      }
+    },
+    {
+      "id": "REP-FIU-9B0FD133",
+      "reportNumber": "INT-2026-CASE-AB773E",
+      "title": "Lazarus Group Multi-Chain Mixer Laundering Operation",
+      "targetAddress": "0x71C7656EC7ab88b098defB751B7401B5f6d8976F",
+      "illicitVolumeUSD": "$12,450,000 USD",
+      "status": "COURT_CERTIFIED",
+      "sha256Digest": "927f65e848bfdc493a32371ab2d82fbd640066acb5069a140ba3032f80932102",
+      "generatedBy": "Michael Ross",
+      "generatedAt": "2026-08-16T17:43:01.686Z",
+      "rawDocument": {
+        "reportId": "REP-FIU-9B0FD133",
+        "classification": "RESTRICTED / COURT-ADMISSIBLE FORENSIC EVIDENCE",
+        "jurisdiction": "INTERPOL / EU-FIU Cyber Command",
+        "generatedBy": "Michael Ross",
+        "userRole": "SENIOR_INVESTIGATOR",
+        "generatedAt": "2026-08-16T17:43:01.686Z",
+        "caseData": {
+          "caseNumber": "INT-2026-CASE-AB773E",
+          "title": "Lazarus Group Multi-Chain Mixer Laundering Operation",
+          "targetAddress": "0x71C7656EC7ab88b098defB751B7401B5f6d8976F",
+          "illicitFundsTotalUSD": "$12,450,000 USD",
+          "primaryChain": "Ethereum Mainnet"
+        },
+        "riskAssessment": {
+          "compositeScore": 98.4,
+          "threatLevel": "CRITICAL",
+          "mixerAffinity": "CONFIRMED (Tornado Cash)",
+          "fatfRecommendation": "FATF Recommendation 15 / Red Flag Indicators Met"
+        },
+        "evidenceExhibits": [
+          {
+            "exhibitNumber": "EX-001",
+            "fileName": "TornadoCash_Deposit_Trace.csv",
+            "sha256": "9a8f4c21e78b9012a3456789abcdef0123456789abcdef0123456789abcdef31c2",
+            "status": "VERIFIED"
+          },
+          {
+            "exhibitNumber": "EX-002",
+            "fileName": "GraphSAGE_GNN_Topology_Export.png",
+            "sha256": "b2d84c21e78b9012a3456789abcdef0123456789abcdef0123456789abcdef44f1",
+            "status": "VERIFIED"
+          },
+          {
+            "exhibitNumber": "EX-003",
+            "fileName": "Binance_Subpoena_KYC_Affidavit.pdf",
+            "sha256": "c3e94c21e78b9012a3456789abcdef0123456789abcdef0123456789abcdef55a0",
+            "status": "LEGAL_HOLD"
+          }
+        ],
+        "timelineEvents": [
+          {
+            "time": "2026-08-01 04:12:00 UTC",
+            "event": "Initial Exploit: 450 ETH drained from Cross-Chain Bridge"
+          },
+          {
+            "time": "2026-08-01 04:28:15 UTC",
+            "event": "Peel Chain Fan-Out: Split into 14 separate 32-ETH relay addresses"
+          },
+          {
+            "time": "2026-08-01 05:44:30 UTC",
+            "event": "Mixer Deposition: 100 ETH deposited into Tornado Cash 100-ETH pool"
+          },
+          {
+            "time": "2026-08-02 11:20:00 UTC",
+            "event": "CEX Withdrawal: 89 ETH withdrawn to Binance deposit address"
+          }
+        ],
+        "cryptographicVerification": {
+          "algorithm": "SHA-256 / HMAC-SHA256",
+          "reportDigest": "927f65e848bfdc493a32371ab2d82fbd640066acb5069a140ba3032f80932102",
+          "digitalSignature": "a3298089416442a58dd9072f2612ceb9ed079e380751f5f3b70f48eadc1710bd",
+          "qrVerificationUrl": "https://verify.sentineltrace.ai/report/REP-FIU-9B0FD133?digest=927f65e848bfdc49",
+          "legalNotice": "This document constitutes cryptographically signed digital evidence produced under Federal Rules of Evidence Rule 902(13)/(14)."
+        }
+      }
+    },
+    {
+      "id": "REP-FIU-1AC47B96",
+      "reportNumber": "INT-2026-CASE-017F99",
+      "title": "Lazarus Group Multi-Chain Mixer Laundering Operation",
+      "targetAddress": "0x71C7656EC7ab88b098defB751B7401B5f6d8976F",
+      "illicitVolumeUSD": "$12,450,000 USD",
+      "status": "COURT_CERTIFIED",
+      "sha256Digest": "984a7233a40f0721165b8e34e7bf42052232bad312db8cb19e5f8bbbf35e4a85",
+      "generatedBy": "Michael Ross",
+      "generatedAt": "2026-08-16T17:42:23.475Z",
+      "rawDocument": {
+        "reportId": "REP-FIU-1AC47B96",
+        "classification": "RESTRICTED / COURT-ADMISSIBLE FORENSIC EVIDENCE",
+        "jurisdiction": "INTERPOL / EU-FIU Cyber Command",
+        "generatedBy": "Michael Ross",
+        "userRole": "SENIOR_INVESTIGATOR",
+        "generatedAt": "2026-08-16T17:42:23.475Z",
+        "caseData": {
+          "caseNumber": "INT-2026-CASE-017F99",
+          "title": "Lazarus Group Multi-Chain Mixer Laundering Operation",
+          "targetAddress": "0x71C7656EC7ab88b098defB751B7401B5f6d8976F",
+          "illicitFundsTotalUSD": "$12,450,000 USD",
+          "primaryChain": "Ethereum Mainnet"
+        },
+        "riskAssessment": {
+          "compositeScore": 98.4,
+          "threatLevel": "CRITICAL",
+          "mixerAffinity": "CONFIRMED (Tornado Cash)",
+          "fatfRecommendation": "FATF Recommendation 15 / Red Flag Indicators Met"
+        },
+        "evidenceExhibits": [
+          {
+            "exhibitNumber": "EX-001",
+            "fileName": "TornadoCash_Deposit_Trace.csv",
+            "sha256": "9a8f4c21e78b9012a3456789abcdef0123456789abcdef0123456789abcdef31c2",
+            "status": "VERIFIED"
+          },
+          {
+            "exhibitNumber": "EX-002",
+            "fileName": "GraphSAGE_GNN_Topology_Export.png",
+            "sha256": "b2d84c21e78b9012a3456789abcdef0123456789abcdef0123456789abcdef44f1",
+            "status": "VERIFIED"
+          },
+          {
+            "exhibitNumber": "EX-003",
+            "fileName": "Binance_Subpoena_KYC_Affidavit.pdf",
+            "sha256": "c3e94c21e78b9012a3456789abcdef0123456789abcdef0123456789abcdef55a0",
+            "status": "LEGAL_HOLD"
+          }
+        ],
+        "timelineEvents": [
+          {
+            "time": "2026-08-01 04:12:00 UTC",
+            "event": "Initial Exploit: 450 ETH drained from Cross-Chain Bridge"
+          },
+          {
+            "time": "2026-08-01 04:28:15 UTC",
+            "event": "Peel Chain Fan-Out: Split into 14 separate 32-ETH relay addresses"
+          },
+          {
+            "time": "2026-08-01 05:44:30 UTC",
+            "event": "Mixer Deposition: 100 ETH deposited into Tornado Cash 100-ETH pool"
+          },
+          {
+            "time": "2026-08-02 11:20:00 UTC",
+            "event": "CEX Withdrawal: 89 ETH withdrawn to Binance deposit address"
+          }
+        ],
+        "cryptographicVerification": {
+          "algorithm": "SHA-256 / HMAC-SHA256",
+          "reportDigest": "984a7233a40f0721165b8e34e7bf42052232bad312db8cb19e5f8bbbf35e4a85",
+          "digitalSignature": "247e47f74cb23e29044aa0864668174dbdab4a048f74bd41d7bd4841463c1bda",
+          "qrVerificationUrl": "https://verify.sentineltrace.ai/report/REP-FIU-1AC47B96?digest=984a7233a40f0721",
+          "legalNotice": "This document constitutes cryptographically signed digital evidence produced under Federal Rules of Evidence Rule 902(13)/(14)."
+        }
+      }
+    },
+    {
       "id": "REP-FIU-9481",
       "reportNumber": "FIU-CRIM-2026-0841",
       "title": "Tornado Cash Decentralized Mixer Laundering Dossier",
@@ -3439,6 +6117,90 @@
     }
   ],
   "inbox": [
+    {
+      "id": "INB-730016DD",
+      "recipientRole": "JUNIOR_INVESTIGATOR",
+      "recipientEmail": "junior@sentineltrace.ai",
+      "recipientName": "John Miller",
+      "recipientId": "USR-003",
+      "senderName": "Michael Ross",
+      "senderRole": "SENIOR_INVESTIGATOR",
+      "senderAvatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+      "type": "CASE_INVITATION",
+      "caseId": "CASE-262033",
+      "caseNumber": "INT-2026-7487",
+      "caseName": "Tornado Cash Sanction Evasion Network",
+      "priority": "HIGH",
+      "status": "ACCEPTED",
+      "read": true,
+      "message": "Please review incoming peeling chain transactions for this case docket.",
+      "metadata": {},
+      "createdAt": "2026-08-16T17:59:22.678Z",
+      "updatedAt": "2026-08-16T17:59:22.712Z"
+    },
+    {
+      "id": "INB-5FF292AA",
+      "recipientRole": "JUNIOR_INVESTIGATOR",
+      "recipientEmail": "junior@sentineltrace.ai",
+      "recipientName": "John Miller",
+      "recipientId": "USR-003",
+      "senderName": "Michael Ross",
+      "senderRole": "SENIOR_INVESTIGATOR",
+      "senderAvatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+      "type": "CASE_INVITATION",
+      "caseId": "CASE-AB773E",
+      "caseNumber": "INT-2026-6955",
+      "caseName": "Tornado Cash Sanction Evasion Network",
+      "priority": "HIGH",
+      "status": "ACCEPTED",
+      "read": true,
+      "message": "Please review incoming peeling chain transactions for this case docket.",
+      "metadata": {},
+      "createdAt": "2026-08-16T17:43:01.551Z",
+      "updatedAt": "2026-08-16T17:43:01.592Z"
+    },
+    {
+      "id": "INB-BD5248AE",
+      "recipientRole": "JUNIOR_INVESTIGATOR",
+      "recipientEmail": "junior@sentineltrace.ai",
+      "recipientName": "John Miller",
+      "recipientId": "USR-003",
+      "senderName": "Michael Ross",
+      "senderRole": "SENIOR_INVESTIGATOR",
+      "senderAvatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+      "type": "CASE_INVITATION",
+      "caseId": "CASE-017F99",
+      "caseNumber": "INT-2026-6041",
+      "caseName": "Tornado Cash Sanction Evasion Network",
+      "priority": "HIGH",
+      "status": "ACCEPTED",
+      "read": true,
+      "message": "Please review incoming peeling chain transactions for this case docket.",
+      "metadata": {},
+      "createdAt": "2026-08-16T17:42:23.329Z",
+      "updatedAt": "2026-08-16T17:42:23.353Z"
+    },
+    {
+      "id": "INB-E64E8232",
+      "recipientRole": "JUNIOR_INVESTIGATOR",
+      "recipientEmail": "junior@sentineltrace.ai",
+      "recipientName": "John Miller",
+      "recipientId": "USR-003",
+      "senderName": "Michael Ross",
+      "senderRole": "SENIOR_INVESTIGATOR",
+      "senderAvatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+      "type": "CASE_INVITATION",
+      "caseId": "CASE-92DEE6",
+      "caseNumber": "INT-2026-8051",
+      "caseName": "Tornado Cash Sanction Evasion Network",
+      "priority": "HIGH",
+      "status": "ACCEPTED",
+      "read": true,
+      "message": "Please review incoming peeling chain transactions for this case docket.",
+      "metadata": {},
+      "createdAt": "2026-08-16T17:41:15.720Z",
+      "updatedAt": "2026-08-16T17:41:15.743Z"
+    },
     {
       "id": "INB-55A9961B",
       "recipientRole": "JUNIOR_INVESTIGATOR",

@@ -8,6 +8,7 @@
     "server": "node backend/server.js",
     "build": "vite build",
     "test:backend": "node backend/test/runTests.js",
+    "test:e2e": "node backend/test/e2eTestSuite.js",
     "lint": "oxlint",
     "preview": "vite preview"
   },

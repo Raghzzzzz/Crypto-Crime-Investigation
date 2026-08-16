@@ -93,14 +93,15 @@ export const markAllAsRead = async (req, res) => {
 
 export const sendInvitation = async (req, res) => {
   try {
-    const { caseId, targetEmail, targetRole, message, priority } = req.body;
-    if (!caseId || !targetEmail) {
+    const { caseId, targetEmail, recipientEmail, targetRole, role, message, priority } = req.body;
+    const finalEmail = targetEmail || recipientEmail;
+    if (!caseId || !finalEmail) {
       return errorResponse(res, 'Case ID and Target Email are required.', 400, 'ERR_INVALID_INVITATION');
     }
 
     const result = await dbService.inviteToCase(caseId, req.user, {
-      targetEmail,
-      targetRole: targetRole || 'JUNIOR_INVESTIGATOR',
+      targetEmail: finalEmail,
+      targetRole: targetRole || role || 'JUNIOR_INVESTIGATOR',
       message,
       priority: priority || 'HIGH'
     });

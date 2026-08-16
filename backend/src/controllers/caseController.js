@@ -79,14 +79,14 @@ export const createCase = async (req, res) => {
         for (const fileItem of evidenceFiles) {
           const evidenceExhibit = await evidenceService.ingestEvidence({
             caseId: newCase.id,
-            fileName: fileItem.fileName,
+            fileName: fileItem.fileName || fileItem.name || fileItem.originalFilename || 'unnamed_evidence',
             fileContent: fileItem.fileContent || fileItem.base64 || '',
-            fileSize: fileItem.fileSize || '1.2 MB',
-            mimeType: fileItem.mimeType || 'application/octet-stream',
+            fileSize: fileItem.fileSize || fileItem.size || '1.2 MB',
+            mimeType: fileItem.mimeType || fileItem.type || 'application/octet-stream',
             uploadedBy: creatorName,
             uploaderRole: creatorRole,
             ipAddress: req.ip,
-            auditAction: `Initial Evidence Uploaded During Case Creation: Exhibit for Docket ${newCase.caseNumber} (${fileItem.fileName})`,
+            auditAction: `Initial Evidence Uploaded During Case Creation: Exhibit for Docket ${newCase.caseNumber} (${fileItem.fileName || fileItem.name})`,
             custodyNotes: `Initial evidence file attached during case docket filing (${newCase.caseNumber}).`
           });
           attachedEvidence.push(evidenceExhibit);

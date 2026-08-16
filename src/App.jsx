@@ -18,6 +18,7 @@ import { getDefaultRouteForRole, canAccessView } from './config/rbacConfig';
 function MainAppContent() {
   const { user, userRole, isAuthenticated, isLoading } = useAuth();
   const [activeView, setActiveView] = useState(() => {
+    const pathName = window.location.pathname ? window.location.pathname.replace(/^\//, '') : '';
     const savedActiveView = localStorage.getItem('sentinel_active_view');
     const storedUser = localStorage.getItem('sentinel_user');
     let parsedUser = null;
@@ -28,23 +29,46 @@ function MainAppContent() {
         // ignore JSON parse error
       }
     }
+
+    // 1. Try URL path first if not empty / root
+    if (pathName && pathName !== '/' && parsedUser && canAccessView(parsedUser, pathName)) {
+      return pathName;
+    }
+    // 2. Try saved localStorage active view
     if (savedActiveView && parsedUser && canAccessView(parsedUser, savedActiveView)) {
       return savedActiveView;
     }
+    // 3. Fallback to role default dashboard
     if (parsedUser?.role) {
       return getDefaultRouteForRole(parsedUser.role);
     }
     return '/investigator/dashboard';
   });
 
-  // Save activeView in localStorage on every navigation so reloads and updates preserve current view
+  // Sync browser URL bar and localStorage on every view change
   useEffect(() => {
     if (activeView) {
       localStorage.setItem('sentinel_active_view', activeView);
+      const cleanPath = activeView.startsWith('/') ? activeView : `/${activeView}`;
+      if (window.location.pathname !== cleanPath) {
+        window.history.replaceState(null, '', cleanPath);
+      }
     }
   }, [activeView]);
 
-  // Sync / validate activeView only if user clearance changes or route is strictly forbidden
+  // Handle browser Back / Forward buttons seamlessly without full reload
+  useEffect(() => {
+    const handlePopState = () => {
+      const currentPath = window.location.pathname.replace(/^\//, '');
+      if (currentPath && user && canAccessView(user, currentPath)) {
+        setActiveView(currentPath);
+      }
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, [user]);
+
+  // Validate activeView only if user clearance changes or route is strictly forbidden
   useEffect(() => {
     if (isAuthenticated && user) {
       if (!canAccessView(user, activeView)) {

@@ -6,9 +6,7 @@ import {
   CheckCircle2, 
   Briefcase, 
   DollarSign, 
-  Clock, 
-  TrendingUp, 
-  Users 
+  Clock
 } from 'lucide-react';
 
 export default function InvestigatorAnalyticsView() {
