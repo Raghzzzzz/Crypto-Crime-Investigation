@@ -437,73 +437,77 @@ body:not(.light-theme) .bg-purple-900\/60 {
 }
 
 /* ========================================================= */
+/* ========================================================= */
 /* ENTERPRISE GREEN INTELLIGENCE LIGHT THEME                 */
-/* High Contrast & Clear Text Visibility                      */
+/* High Contrast & WCAG AAA Text Visibility                   */
 /* ========================================================= */
 
 body.light-theme {
   /* Surface System Hierarchy */
   --surface-0-bg: #F3F6F8;
   --surface-1-sidebar: #EEF2F6;
-  --surface-2-panels: #F8FAFC;
+  --surface-2-panels: #FFFFFF;
   --surface-3-cards: #FFFFFF;
   --surface-4-inputs-modals: #FFFFFF;
 
   --border-color: #D7DEE7;
   --text-primary: #0F172A;
-  --text-secondary: #334155;
-  --text-body: #475569;
-  --text-label: #1E293B;
+  --text-secondary: #1E293B;
+  --text-body: #334155;
+  --text-label: #0F172A;
   --text-placeholder: #64748B;
 
   /* Status Colors */
-  --status-primary-blue: #2563EB;
+  --status-primary-blue: #1D4ED8;
   --status-success-green: #15803D;
-  --status-warning-amber: #D97706;
-  --status-danger-red: #DC2626;
-  --status-info-cyan: #0284C7;
+  --status-warning-amber: #B45309;
+  --status-danger-red: #B91C1C;
+  --status-info-cyan: #0369A1;
 
   /* Buttons & Accents */
-  --primary-button: #166534;
-  --primary-button-hover: #14532D;
-  --focus-ring: #22C55E;
+  --primary-button: #15803D;
+  --primary-button-hover: #166534;
+  --focus-ring: #16A34A;
 
   background-color: #F3F6F8 !important;
-  color: #475569 !important;
+  color: #1E293B !important;
   font-family: 'Inter', sans-serif;
 }
 
 /* 1. CARDS, PANELS & CONTAINERS (Light Theme) */
 body.light-theme .glass-panel {
   background-color: #FFFFFF !important;
-  background-image: linear-gradient(180deg, rgba(15, 118, 110, 0.025), rgba(15, 118, 110, 0.01)) !important;
+  background-image: none !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   border: 1px solid #D7DEE7 !important;
   border-radius: 16px !important;
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05) !important;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04) !important;
   transition: all 200ms ease-out !important;
+  color: #1E293B !important;
 }
 
 body.light-theme .glass-panel-hover:hover,
 body.light-theme .glass-panel:hover {
   background-color: #FFFFFF !important;
   border-color: #CBD5E1 !important;
-  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.07) !important;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08) !important;
   transform: translateY(-1px) !important;
 }
 
 /* Secondary Container Surfaces (Light Theme) */
-body.light-theme div[class*="bg-slate-900"],
-body.light-theme div[class*="bg-slate-950"],
+body.light-theme div[class*="bg-slate-900"]:not(.bg-red-950):not(.bg-emerald-950):not(.bg-blue-950):not(.bg-amber-950):not(.bg-purple-950),
+body.light-theme div[class*="bg-slate-950"]:not(.bg-red-950):not(.bg-emerald-950):not(.bg-blue-950):not(.bg-amber-950):not(.bg-purple-950),
 body.light-theme div[class*="bg-[#0B1220]"],
 body.light-theme div[class*="bg-[#111827]"],
 body.light-theme div[class*="bg-[#0F172A]"],
-body.light-theme div[class*="bg-[#070B14]"] {
-  background-color: #F8FAFC !important;
-  background-image: linear-gradient(180deg, rgba(15, 118, 110, 0.015), rgba(15, 118, 110, 0.005)) !important;
+body.light-theme div[class*="bg-[#070B14]"],
+body.light-theme div[class*="bg-[#090E17]"],
+body.light-theme div[class*="bg-[#080D1A]"],
+body.light-theme div[class*="bg-[#070C14]"] {
+  background-color: #FFFFFF !important;
   border-color: #D7DEE7 !important;
-  color: #475569 !important;
+  color: #1E293B !important;
 }
 
 /* 2. NAVBAR & HEADER (Light Theme) */
@@ -511,16 +515,16 @@ body.light-theme header {
   background-color: #FFFFFF !important;
   border-bottom: 1px solid #D7DEE7 !important;
   color: #0F172A !important;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03) !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
 }
 
-body.light-theme header button:not(.bg-blue-600):not(.bg-gradient-to-r) {
+body.light-theme header button:not([class*="bg-emerald-"]):not([class*="bg-teal-"]):not([class*="bg-blue-"]):not([class*="bg-gradient-"]):not([class*="bg-red-"]):not(.btn-primary) {
   background-color: #F8FAFC !important;
   border: 1px solid #D7DEE7 !important;
-  color: #334155 !important;
+  color: #0F172A !important;
 }
 
-body.light-theme header button:hover:not(.bg-blue-600):not(.bg-gradient-to-r) {
+body.light-theme header button:hover:not([class*="bg-emerald-"]):not([class*="bg-teal-"]):not([class*="bg-blue-"]):not([class*="bg-gradient-"]):not([class*="bg-red-"]):not(.btn-primary) {
   background-color: #EEF2F6 !important;
   color: #0F172A !important;
   border-color: #CBD5E1 !important;
@@ -534,16 +538,16 @@ body.light-theme aside {
 
 body.light-theme aside nav button {
   color: #334155 !important;
-  font-weight: 500 !important;
+  font-weight: 600 !important;
   transition: all 200ms ease-out !important;
 }
 
 body.light-theme aside nav button svg {
-  color: #334155 !important;
+  color: #475569 !important;
 }
 
 body.light-theme aside nav button:hover {
-  background-color: #F8FAFC !important;
+  background-color: #FFFFFF !important;
   color: #0F172A !important;
 }
 
@@ -553,33 +557,55 @@ body.light-theme aside nav button:hover svg {
 
 body.light-theme aside nav button.font-semibold,
 body.light-theme aside nav button.bg-blue-600\/15,
+body.light-theme aside nav button.bg-emerald-500\/15,
 body.light-theme aside nav button.font-bold {
-  background: rgba(21, 128, 61, 0.08) !important;
-  border: 1px solid rgba(21, 128, 61, 0.15) !important;
-  color: #166534 !important;
+  background: rgba(21, 128, 61, 0.1) !important;
+  border-left: 4px solid #15803D !important;
+  border-top: 1px solid rgba(21, 128, 61, 0.2) !important;
+  border-right: 1px solid rgba(21, 128, 61, 0.2) !important;
+  border-bottom: 1px solid rgba(21, 128, 61, 0.2) !important;
+  color: #14532D !important;
   box-shadow: none !important;
   font-weight: 700 !important;
 }
 
 body.light-theme aside nav button.font-semibold svg,
 body.light-theme aside nav button.bg-blue-600\/15 svg,
+body.light-theme aside nav button.bg-emerald-500\/15 svg,
 body.light-theme aside nav button.font-bold svg {
-  color: #166534 !important;
+  color: #14532D !important;
+}
+
+/* Sidebar Badges */
+body.light-theme aside nav button span[class*="rounded-full"],
+body.light-theme aside nav button span.font-mono {
+  background-color: #E2E8F0 !important;
+  color: #0F172A !important;
+  border: 1px solid #CBD5E1 !important;
+  font-weight: 700 !important;
+}
+
+body.light-theme aside nav button.font-bold span[class*="rounded-full"],
+body.light-theme aside nav button.bg-emerald-500\/15 span[class*="rounded-full"],
+body.light-theme aside nav button.font-bold span.font-mono,
+body.light-theme aside nav button.bg-emerald-500\/15 span.font-mono {
+  background-color: #DCFCE7 !important;
+  color: #14532D !important;
+  border: 1px solid #86EFAC !important;
 }
 
 /* 4. LIGHT THEME TYPOGRAPHY & TEXT VISIBILITY TOKENS */
-/* Main Headings: #0F172A */
+/* Main Headings */
 body.light-theme h1,
 body.light-theme .page-title,
 body.light-theme .main-title {
   color: #0F172A !important;
   font-family: 'Space Grotesk', 'IBM Plex Sans', sans-serif !important;
-  font-size: 28px !important;
   font-weight: 700 !important;
   line-height: 1.25 !important;
 }
 
-/* Secondary Headings & Text: #334155 */
+/* Secondary Headings */
 body.light-theme h2,
 body.light-theme h3,
 body.light-theme h4,
@@ -587,56 +613,71 @@ body.light-theme h5,
 body.light-theme h6,
 body.light-theme .section-title,
 body.light-theme .card-title,
-body.light-theme .secondary-text,
-body.light-theme .text-secondary {
-  color: #1E293B !important;
+body.light-theme .subheading {
+  color: #0F172A !important;
   font-family: 'Space Grotesk', 'IBM Plex Sans', sans-serif !important;
-  font-weight: 600 !important;
+  font-weight: 700 !important;
   line-height: 1.35 !important;
 }
 
-/* Body Text: #475569 */
+/* Body Text */
 body.light-theme p,
 body.light-theme .body-text,
 body.light-theme .text-body {
-  color: #475569 !important;
+  color: #334155 !important;
   font-family: 'Inter', sans-serif !important;
   font-weight: 400 !important;
   line-height: 1.5 !important;
 }
 
-/* Labels: #1E293B */
+/* Secondary / Description text */
+body.light-theme .description-text,
+body.light-theme .text-description,
+body.light-theme p.text-slate-400,
+body.light-theme p.text-xs,
+body.light-theme .secondary-text,
+body.light-theme .text-secondary {
+  color: #475569 !important;
+}
+
+/* Form & Input Labels */
 body.light-theme label,
 body.light-theme .small-label,
 body.light-theme .text-label,
 body.light-theme .field-label {
-  color: #1E293B !important;
+  color: #0F172A !important;
   font-family: 'Inter', sans-serif !important;
   font-weight: 600 !important;
 }
 
 /* Color Class Mapping for Light Theme */
-body.light-theme .text-slate-400,
-body.light-theme .text-slate-500 {
+body.light-theme .text-slate-500,
+body.light-theme .text-slate-600 {
+  color: #475569 !important;
+}
+
+body.light-theme .text-slate-400 {
   color: #475569 !important;
 }
 
 body.light-theme .text-slate-300,
 body.light-theme .text-slate-200 {
-  color: #334155 !important;
-}
-
-body.light-theme .text-slate-100 {
   color: #1E293B !important;
 }
 
-body.light-theme .text-white:not(button.bg-blue-600 *):not(button.bg-gradient-to-r *):not(button.bg-red-600 *):not(.bg-red-600 *):not(button.bg-emerald-800 *):not(button.bg-emerald-600 *) {
+body.light-theme .text-slate-100 {
   color: #0F172A !important;
 }
 
-/* Placeholder Text: #64748B */
+body.light-theme .text-white {
+  color: #0F172A !important;
+}
+
+/* Placeholder Text */
 body.light-theme ::placeholder,
-body.light-theme .placeholder-text {
+body.light-theme .placeholder-text,
+body.light-theme .placeholder-slate-500,
+body.light-theme .placeholder-slate-400 {
   color: #64748B !important;
   opacity: 1 !important;
 }
@@ -644,20 +685,63 @@ body.light-theme .placeholder-text {
 /* Monospace Text */
 body.light-theme .font-mono,
 body.light-theme code,
-body.light-theme pre {
+body.light-theme pre,
+body.light-theme .wallet-address,
+body.light-theme .tx-hash,
+body.light-theme .block-number {
   font-family: 'IBM Plex Mono', monospace !important;
   color: #0F172A !important;
-  font-weight: 500 !important;
+  font-weight: 600 !important;
 }
 
+/* High-Contrast Neon Replacements for Light Theme */
 body.light-theme .text-cyan-400,
-body.light-theme .text-cyan-300 {
-  color: #0284C7 !important;
+body.light-theme .text-cyan-300,
+body.light-theme .text-cyan-500,
+body.light-theme .text-sky-400,
+body.light-theme .text-sky-500 {
+  color: #0369A1 !important; /* Sky 700 - 5.8:1 ratio */
 }
 
 body.light-theme .text-emerald-400,
-body.light-theme .text-emerald-300 {
-  color: #15803D !important;
+body.light-theme .text-emerald-300,
+body.light-theme .text-emerald-500,
+body.light-theme .text-green-400,
+body.light-theme .text-green-300,
+body.light-theme .text-green-500,
+body.light-theme .text-teal-400,
+body.light-theme .text-teal-300 {
+  color: #15803D !important; /* Green 700 - 5.5:1 ratio */
+}
+
+body.light-theme .text-amber-400,
+body.light-theme .text-amber-300,
+body.light-theme .text-amber-500,
+body.light-theme .text-yellow-400,
+body.light-theme .text-yellow-500,
+body.light-theme .text-orange-400 {
+  color: #B45309 !important; /* Amber 700 - 5.2:1 ratio */
+}
+
+body.light-theme .text-blue-400,
+body.light-theme .text-blue-300,
+body.light-theme .text-blue-500,
+body.light-theme .text-indigo-400 {
+  color: #1D4ED8 !important; /* Blue 700 - 5.9:1 ratio */
+}
+
+body.light-theme .text-purple-400,
+body.light-theme .text-purple-300,
+body.light-theme .text-purple-500,
+body.light-theme .text-fuchsia-400 {
+  color: #6B21A8 !important; /* Purple 700 - 6.1:1 ratio */
+}
+
+body.light-theme .text-red-400,
+body.light-theme .text-red-300,
+body.light-theme .text-red-500,
+body.light-theme .text-rose-400 {
+  color: #B91C1C !important; /* Red 700 - 5.7:1 ratio */
 }
 
 /* Borders */
@@ -676,7 +760,7 @@ body.light-theme table {
 
 body.light-theme table thead tr {
   background-color: #EEF2F6 !important;
-  border-bottom: 1px solid #D7DEE7 !important;
+  border-bottom: 2px solid #CBD5E1 !important;
   color: #0F172A !important;
   font-weight: 700 !important;
 }
@@ -684,150 +768,244 @@ body.light-theme table thead tr {
 body.light-theme table th {
   color: #0F172A !important;
   font-weight: 700 !important;
+  background-color: #EEF2F6 !important;
 }
 
 body.light-theme table td {
-  color: #334155 !important;
+  color: #1E293B !important;
+  font-weight: 500 !important;
 }
 
 body.light-theme table tbody tr {
   background-color: #FFFFFF !important;
-  border-bottom: 1px solid #D7DEE7 !important;
-  transition: background-color 200ms ease-out !important;
+  border-bottom: 1px solid #E2E8F0 !important;
+  transition: background-color 150ms ease-out !important;
 }
 
 body.light-theme table tbody tr:nth-child(even) {
-  background-color: #FCFCFD !important;
+  background-color: #F8FAFC !important;
 }
 
 body.light-theme table tbody tr:hover {
-  background-color: #F8FAFC !important;
-  background-image: linear-gradient(180deg, rgba(15, 118, 110, 0.025), rgba(15, 118, 110, 0.01)) !important;
+  background-color: #F1F5F9 !important;
   border-left: 3px solid #15803D !important;
 }
 
-/* 6. FORMS & INPUT CONTROLS (Light Theme) */
+/* 6. FORMS, INPUTS & SELECTS (Light Theme) */
 body.light-theme input:not([type="checkbox"]):not([type="radio"]), 
 body.light-theme select,
 body.light-theme textarea {
   background-color: #FFFFFF !important;
-  border: 1px solid #D7DEE7 !important;
+  border: 1px solid #CBD5E1 !important;
   color: #0F172A !important;
   border-radius: 12px !important;
   font-weight: 500 !important;
   transition: all 200ms ease-out !important;
 }
 
+body.light-theme select option {
+  background-color: #FFFFFF !important;
+  color: #0F172A !important;
+}
+
 body.light-theme input:focus, 
 body.light-theme select:focus,
 body.light-theme textarea:focus {
-  border-color: #22C55E !important;
-  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25) !important;
+  border-color: #16A34A !important;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2) !important;
   outline: none !important;
   color: #0F172A !important;
 }
 
 /* 7. BUTTONS (Light Theme) */
+/* Primary Action Buttons - White Text on Dark Solid Backgrounds */
+body.light-theme button[class*="bg-emerald-"],
+body.light-theme button[class*="bg-green-"],
+body.light-theme button[class*="bg-teal-"],
+body.light-theme button[class*="bg-blue-600"],
+body.light-theme button[class*="bg-blue-700"],
+body.light-theme button[class*="bg-cyan-600"],
+body.light-theme button[class*="bg-gradient-to-r"],
+body.light-theme button[class*="bg-gradient-"],
+body.light-theme button[class*="bg-red-600"],
+body.light-theme button[class*="bg-red-700"],
+body.light-theme .btn-primary,
+body.light-theme .btn-danger {
+  color: #FFFFFF !important;
+}
+
+body.light-theme button[class*="bg-emerald-"] *,
+body.light-theme button[class*="bg-green-"] *,
+body.light-theme button[class*="bg-teal-"] *,
+body.light-theme button[class*="bg-blue-600"] *,
+body.light-theme button[class*="bg-blue-700"] *,
+body.light-theme button[class*="bg-cyan-600"] *,
+body.light-theme button[class*="bg-gradient-to-r"] *,
+body.light-theme button[class*="bg-gradient-"] *,
+body.light-theme button[class*="bg-red-600"] *,
+body.light-theme button[class*="bg-red-700"] *,
+body.light-theme .btn-primary *,
+body.light-theme .btn-danger * {
+  color: #FFFFFF !important;
+  fill: currentColor !important;
+}
+
 body.light-theme button.bg-blue-600,
 body.light-theme button.bg-gradient-to-r,
 body.light-theme button.bg-cyan-600 {
-  background: #166534 !important;
+  background: #15803D !important;
   color: #FFFFFF !important;
-  border: 1px solid #14532D !important;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05) !important;
+  border: 1px solid #166534 !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08) !important;
   font-weight: 600 !important;
-  transition: all 200ms ease-out !important;
 }
 
 body.light-theme button.bg-blue-600:hover,
 body.light-theme button.bg-gradient-to-r:hover,
 body.light-theme button.bg-cyan-600:hover {
-  background: #14532D !important;
-  box-shadow: 0 4px 12px rgba(20, 83, 45, 0.2) !important;
+  background: #166534 !important;
+  box-shadow: 0 4px 12px rgba(22, 101, 52, 0.25) !important;
 }
 
-/* Secondary Buttons */
-body.light-theme button.bg-slate-900:not(.react-flow *),
-body.light-theme button.bg-slate-800:not(.react-flow *) {
+/* Secondary Buttons & Action Chips in Light Theme */
+body.light-theme button.bg-slate-900:not([class*="bg-emerald-"]):not([class*="bg-red-"]):not([class*="bg-blue-"]):not([class*="bg-gradient-"]):not(.react-flow *),
+body.light-theme button.bg-slate-800:not([class*="bg-emerald-"]):not([class*="bg-red-"]):not([class*="bg-blue-"]):not([class*="bg-gradient-"]):not(.react-flow *),
+body.light-theme button[class*="bg-slate-800"],
+body.light-theme button[class*="bg-slate-900"] {
   background-color: #FFFFFF !important;
-  border: 1px solid #D7DEE7 !important;
+  border: 1px solid #CBD5E1 !important;
   color: #0F172A !important;
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
 }
 
-body.light-theme button.bg-slate-900:hover:not(.react-flow *),
-body.light-theme button.bg-slate-800:hover:not(.react-flow *) {
-  background-color: #F8FAFC !important;
+body.light-theme button.bg-slate-900 * ,
+body.light-theme button.bg-slate-800 * ,
+body.light-theme button[class*="bg-slate-800"] *,
+body.light-theme button[class*="bg-slate-900"] * {
   color: #0F172A !important;
-  border-color: #CBD5E1 !important;
+}
+
+body.light-theme button.bg-slate-900:hover:not([class*="bg-emerald-"]):not([class*="bg-red-"]):not([class*="bg-blue-"]):not([class*="bg-gradient-"]):not(.react-flow *),
+body.light-theme button.bg-slate-800:hover:not([class*="bg-emerald-"]):not([class*="bg-red-"]):not([class*="bg-blue-"]):not([class*="bg-gradient-"]):not(.react-flow *),
+body.light-theme button[class*="bg-slate-800"]:hover,
+body.light-theme button[class*="bg-slate-900"]:hover {
+  background-color: #F1F5F9 !important;
+  color: #0F172A !important;
+  border-color: #94A3B8 !important;
 }
 
 /* Danger Buttons */
 body.light-theme button.bg-red-600,
-body.light-theme button.bg-red-950 {
+body.light-theme button.bg-red-700 {
   background-color: #DC2626 !important;
   color: #FFFFFF !important;
   border: 1px solid #B91C1C !important;
 }
 
-/* 8. STATUS BADGES & PILLS (Light Theme) */
-body.light-theme .bg-red-950,
-body.light-theme .bg-red-900\/60 {
+body.light-theme button.bg-red-950,
+body.light-theme button.bg-red-950\/60,
+body.light-theme button.bg-red-950\/80 {
   background-color: #FEE2E2 !important;
   color: #991B1B !important;
+  border: 1px solid #FCA5A5 !important;
+}
+
+body.light-theme button.bg-red-950:hover,
+body.light-theme button.bg-red-950\/60:hover,
+body.light-theme button.bg-red-950\/80:hover {
+  background-color: #FCA5A5 !important;
+  color: #7F1D1D !important;
+}
+
+/* 8. STATUS BADGES, PILLS & TOAST ALERTS (Light Theme) */
+body.light-theme .bg-red-950,
+body.light-theme *[class*="bg-red-950"] {
+  background-color: #FEE2E2 !important;
+  color: #7F1D1D !important;
   border-color: #FCA5A5 !important;
 }
 
+body.light-theme .bg-red-950 *,
+body.light-theme *[class*="bg-red-950"] * {
+  color: #7F1D1D !important;
+}
+
 body.light-theme .bg-amber-950,
-body.light-theme .bg-amber-900\/60 {
+body.light-theme *[class*="bg-amber-950"] {
   background-color: #FEF3C7 !important;
-  color: #92400E !important;
+  color: #78350F !important;
   border-color: #FDE68A !important;
 }
 
+body.light-theme .bg-amber-950 *,
+body.light-theme *[class*="bg-amber-950"] * {
+  color: #78350F !important;
+}
+
 body.light-theme .bg-emerald-950,
-body.light-theme .bg-emerald-900\/60 {
+body.light-theme *[class*="bg-emerald-950"],
+body.light-theme .bg-green-950 {
   background-color: #DCFCE7 !important;
-  color: #166534 !important;
+  color: #14532D !important;
   border-color: #86EFAC !important;
 }
 
+body.light-theme .bg-emerald-950 *,
+body.light-theme *[class*="bg-emerald-950"] *,
+body.light-theme .bg-green-950 * {
+  color: #14532D !important;
+}
+
 body.light-theme .bg-blue-950,
-body.light-theme .bg-blue-900\/60 {
+body.light-theme *[class*="bg-blue-950"],
+body.light-theme .bg-cyan-950 {
   background-color: #DBEAFE !important;
-  color: #1E40AF !important;
+  color: #1E3A8A !important;
   border-color: #93C5FD !important;
 }
 
+body.light-theme .bg-blue-950 *,
+body.light-theme *[class*="bg-blue-950"] *,
+body.light-theme .bg-cyan-950 * {
+  color: #1E3A8A !important;
+}
+
 body.light-theme .bg-purple-950,
-body.light-theme .bg-purple-900\/60 {
+body.light-theme *[class*="bg-purple-950"] {
   background-color: #F3E8FF !important;
-  color: #6B21A8 !important;
+  color: #581C87 !important;
   border-color: #D8B4FE !important;
+}
+
+body.light-theme .bg-purple-950 *,
+body.light-theme *[class*="bg-purple-950"] * {
+  color: #581C87 !important;
 }
 
 body.light-theme .bg-slate-900,
 body.light-theme .bg-slate-950 {
   background-color: #F8FAFC !important;
-  color: #334155 !important;
+  color: #0F172A !important;
   border-color: #D7DEE7 !important;
 }
 
 /* 9. MODALS, DRAWERS & DROPDOWNS (Light Theme) */
 body.light-theme .fixed.inset-0.bg-black\/80,
-body.light-theme .fixed.inset-0.bg-slate-950\/80 {
-  background-color: rgba(15, 23, 42, 0.25) !important;
-  backdrop-filter: blur(4px) !important;
+body.light-theme .fixed.inset-0.bg-slate-950\/80,
+body.light-theme .fixed.inset-0.bg-black\/70,
+body.light-theme .fixed.inset-0.bg-black\/60 {
+  background-color: rgba(15, 23, 42, 0.45) !important;
+  backdrop-filter: blur(6px) !important;
 }
 
 body.light-theme div[class*="bg-[#0F172A]"],
 body.light-theme div[class*="bg-[#111827]"],
-body.light-theme div[class*="bg-[#070B14]"] {
+body.light-theme div[class*="bg-[#070B14]"],
+body.light-theme div[class*="bg-[#090E17]"] {
   background-color: #FFFFFF !important;
-  background-image: linear-gradient(180deg, rgba(15, 118, 110, 0.025), rgba(15, 118, 110, 0.01)) !important;
   border: 1px solid #D7DEE7 !important;
   color: #0F172A !important;
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.15) !important;
   border-radius: 16px !important;
 }
 
@@ -835,62 +1013,102 @@ body.light-theme div[class*="bg-[#070B14]"] {
 body.light-theme .recharts-default-tooltip,
 body.light-theme .recharts-tooltip-wrapper > div {
   background-color: #FFFFFF !important;
-  border: 1px solid #D7DEE7 !important;
+  border: 1px solid #CBD5E1 !important;
   color: #0F172A !important;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06) !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1) !important;
   border-radius: 12px !important;
 }
 
 body.light-theme .recharts-cartesian-grid line {
-  stroke: #D7DEE7 !important;
+  stroke: #E2E8F0 !important;
 }
 
 body.light-theme .recharts-text,
 body.light-theme .recharts-label {
-  fill: #334155 !important;
+  fill: #475569 !important;
+  font-weight: 500 !important;
 }
 
 /* 11. REACT FLOW GRAPH CANVAS (Light Theme) */
 body.light-theme .react-flow {
-  background-color: #F6F8FB !important;
+  background-color: #F8FAFC !important;
 }
 
 body.light-theme .react-flow__background {
-  background-color: #F6F8FB !important;
+  background-color: #F8FAFC !important;
 }
 
 body.light-theme .react-flow__node {
   background-color: #FFFFFF !important;
-  border: 1px solid #D7DEE7 !important;
+  border: 1px solid #CBD5E1 !important;
   color: #0F172A !important;
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05) !important;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06) !important;
   border-radius: 12px !important;
 }
 
 body.light-theme .react-flow__controls {
   background-color: #FFFFFF !important;
-  border: 1px solid #D7DEE7 !important;
+  border: 1px solid #CBD5E1 !important;
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05) !important;
   border-radius: 10px !important;
 }
 
 body.light-theme .react-flow__controls button {
   background-color: #FFFFFF !important;
-  border-bottom: 1px solid #D7DEE7 !important;
+  border-bottom: 1px solid #CBD5E1 !important;
   color: #334155 !important;
   fill: #334155 !important;
 }
 
 body.light-theme .react-flow__controls button:hover {
-  background-color: #F8FAFC !important;
-  color: #166534 !important;
-  fill: #166534 !important;
+  background-color: #F1F5F9 !important;
+  color: #15803D !important;
+  fill: #15803D !important;
 }
 
 body.light-theme .react-flow__minimap {
   background-color: #FFFFFF !important;
-  border: 1px solid #D7DEE7 !important;
+  border: 1px solid #CBD5E1 !important;
   border-radius: 10px !important;
+}
+
+/* 12. TOAST NOTIFICATIONS (Light Theme) */
+body.light-theme .toast-container > div,
+body.light-theme div[class*="shadow-2xl"][class*="fixed bottom-6"] > div,
+body.light-theme .toast-critical,
+body.light-theme .toast-success,
+body.light-theme .toast-default {
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12) !important;
+}
+
+body.light-theme .toast-critical {
+  background-color: #FEE2E2 !important;
+  border: 1px solid #FCA5A5 !important;
+  color: #7F1D1D !important;
+}
+
+body.light-theme .toast-critical * {
+  color: #7F1D1D !important;
+}
+
+body.light-theme .toast-success {
+  background-color: #DCFCE7 !important;
+  border: 1px solid #86EFAC !important;
+  color: #14532D !important;
+}
+
+body.light-theme .toast-success * {
+  color: #14532D !important;
+}
+
+body.light-theme .toast-default {
+  background-color: #FFFFFF !important;
+  border: 1px solid #CBD5E1 !important;
+  color: #0F172A !important;
+}
+
+body.light-theme .toast-default * {
+  color: #1E293B !important;
 }
 
 /* Light Theme Scrollbars */
@@ -902,5 +1120,6 @@ body.light-theme ::-webkit-scrollbar-thumb {
   border-radius: 4px;
 }
 body.light-theme ::-webkit-scrollbar-thumb:hover {
-  background: #0F766E !important;
+  background: #15803D !important;
 }
+

@@ -384,7 +384,11 @@ export default function FeedbackView() {
                         {item.status}
                       </span>
                       <button
-                        onClick={() => handleDeleteFeedback(item.id)}
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleDeleteFeedback(item.id);
+                        }}
                         className="text-slate-500 hover:text-red-400 transition"
                       >
                         <Trash2 className="w-3.5 h-3.5" />

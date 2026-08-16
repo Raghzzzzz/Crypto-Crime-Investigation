@@ -1,67 +1,96 @@
 import { Server } from 'socket.io';
+import logger from '../utils/logger.js';
 
-let io = null;
+let ioInstance = null;
 
-export const initWebSocket = (httpServer) => {
-  io = new Server(httpServer, {
+/**
+ * SentinelTrace AI - Real-Time Forensic WebSocket Broadcast Engine
+ */
+export function initWebSocket(server) {
+  ioInstance = new Server(server, {
     cors: {
       origin: '*',
       methods: ['GET', 'POST']
     }
   });
 
-  io.on('connection', (socket) => {
-    console.log(`[WebSocket] Client Connected: ${socket.id}`);
+  ioInstance.on('connection', (socket) => {
+    logger.info(`[WebSocket Gateway] Investigator client connected: ${socket.id}`);
 
-    socket.emit('system:status', {
-      status: 'ONLINE',
-      engine: 'SENTINELTRACE AI REALTIME WEBSOCKET STREAMING',
-      time: new Date().toISOString()
+    socket.emit('system:ready', {
+      service: 'SentinelTrace Real-Time Stream Engine',
+      timestamp: new Date().toISOString(),
+      activeClearance: 'Zero-Trust Stream Active'
     });
 
     socket.on('disconnect', () => {
-      console.log(`[WebSocket] Client Disconnected: ${socket.id}`);
+      logger.info(`[WebSocket Gateway] Client disconnected: ${socket.id}`);
     });
   });
 
-  // Simulated Real-Time Live Stream interval (every 12 seconds)
-  setInterval(() => {
-    if (!io) return;
-    
-    // Broadcast live block stream event
-    const newBlockHeight = 21940115 + Math.floor(Math.random() * 5);
-    io.emit('block:new', {
-      chain: 'ETH',
-      blockNumber: newBlockHeight,
-      txCount: 150 + Math.floor(Math.random() * 80),
-      timestamp: new Date().toISOString()
-    });
+  return ioInstance;
+}
 
-    // Randomly broadcast high-risk alert event (20% probability)
-    if (Math.random() < 0.25) {
-      io.emit('alert:critical', {
-        id: `ALERT-${Date.now()}`,
-        type: 'CRITICAL',
-        title: 'Tornado Cash Inflow Flagged',
-        message: 'Wallet 0x71C7... transferred 145 ETH into Tornado Cash Pool.',
-        time: 'Just now',
-        timestamp: new Date().toISOString()
-      });
+export const websocketService = {
+  getIO: () => ioInstance,
+
+  broadcast: (event, payload) => {
+    if (ioInstance) {
+      ioInstance.emit(event, { ...payload, broadcastAt: new Date().toISOString() });
     }
-  }, 12000);
+  },
 
-  return io;
-};
+  broadcastCriticalAlert: (alertData) => {
+    websocketService.broadcast('alert:critical', {
+      title: 'CRITICAL: High-Risk Laundering Alert',
+      severity: 'DEFCON-2',
+      ...alertData
+    });
+  },
 
-export const getIO = () => {
-  if (!io) throw new Error('WebSocket server not initialized.');
-  return io;
-};
+  broadcastCaseUpdate: (caseData) => {
+    websocketService.broadcast('case:updated', caseData);
+  },
 
-export const broadcastAlert = (alertData) => {
-  if (io) {
-    io.emit('alert:critical', alertData);
+  broadcastEvidenceUpload: (evidenceData) => {
+    websocketService.broadcast('evidence:uploaded', evidenceData);
+  },
+
+  broadcastAICompleted: (aiData) => {
+    websocketService.broadcast('ai:completed', aiData);
+  },
+
+  broadcastBlockchainEvent: (eventData) => {
+    websocketService.broadcast('blockchain:event', eventData);
+  },
+
+  broadcastPermissionChange: (permissionData) => {
+    websocketService.broadcast('permission:changed', permissionData);
+  },
+
+  broadcastInboxItem: (item) => {
+    websocketService.broadcast('inbox:new_item', item);
+  },
+
+  broadcastInboxUpdate: (item) => {
+    websocketService.broadcast('inbox:updated', item);
+  },
+
+  broadcastTeamUpdate: (teamData) => {
+    websocketService.broadcast('case:team_updated', teamData);
+  },
+
+  broadcastTimelineEvent: (timelineData) => {
+    websocketService.broadcast('case:timeline_event', timelineData);
+  },
+
+  broadcastDiscussionMessage: (discussionData) => {
+    websocketService.broadcast('case:discussion_message', discussionData);
+  },
+
+  broadcastEvidenceReview: (reviewData) => {
+    websocketService.broadcast('evidence:reviewed', reviewData);
   }
 };
 
-export default { initWebSocket, getIO, broadcastAlert };
+export default websocketService;

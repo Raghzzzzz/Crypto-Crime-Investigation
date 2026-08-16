@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import confetti from 'canvas-confetti';
+import useAuth from '../hooks/useAuth';
 import EvidencePreviewModal from '../components/EvidencePreviewModal';
 import evidenceService from '../services/evidenceService';
 import Loader from '../components/common/Loader';
@@ -21,40 +22,13 @@ import {
   Cpu,
   AlertTriangle,
   RefreshCw,
-  Trash2
+  Trash2,
+  Award
 } from 'lucide-react';
 
 export default function EvidenceVaultView() {
-  const [evidenceList, setEvidenceList] = useState([
-    {
-      id: 'EV-8821-A',
-      fileName: 'Tornado_Cash_Relay_Trace_Logs.pcap',
-      fileSize: '42.8 MB',
-      sha256: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
-      timestamp: '2026-07-23 12:10:04 UTC',
-      custodian: 'Agent Sarah Connor (FIU-04)',
-      status: 'VERIFIED COURT EXHIBIT'
-    },
-    {
-      id: 'EV-7940-B',
-      fileName: 'Hydra_Market_Btc_Cluster_Dump.json',
-      fileSize: '128.4 MB',
-      sha256: '9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08',
-      timestamp: '2026-07-23 09:45:12 UTC',
-      custodian: 'Det. Marcus Vance (Cyber-Dep)',
-      status: 'VERIFIED COURT EXHIBIT'
-    },
-    {
-      id: 'EV-6302-C',
-      fileName: 'LockBit_Ransomware_Decryption_Key_Audit.pdf',
-      fileSize: '4.2 MB',
-      sha256: '6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b',
-      timestamp: '2026-07-22 18:22:30 UTC',
-      custodian: 'Agent David Ross (INTERPOL)',
-      status: 'VERIFIED COURT EXHIBIT'
-    },
-  ]);
-
+  const { user, userRole } = useAuth();
+  const [evidenceList, setEvidenceList] = useState([]);
   const [copiedHash, setCopiedHash] = useState(null);
   const [previewItem, setPreviewItem] = useState(null);
   const [isUploadModalOpen, setIsUploadModalOpen] = useState(false);
@@ -64,28 +38,63 @@ export default function EvidenceVaultView() {
   // Form State
   const [uploadFileName, setUploadFileName] = useState('');
   const [uploadCategory, setUploadCategory] = useState('PCAP Packet Trace');
-  const [custodianName, setCustodianName] = useState('Agent Sarah Connor (FIU-04)');
+  const [custodianName, setCustodianName] = useState('Senior Investigator M. Ross');
   const [isHashing, setIsHashing] = useState(false);
 
-  const fetchEvidenceData = async () => {
+  // Review State
+  const [reviewingItem, setReviewingItem] = useState(null);
+  const [reviewStatus, setReviewStatus] = useState('VERIFIED');
+  const [reviewComments, setReviewComments] = useState('');
+
+  const fetchEvidenceData = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
       const res = await evidenceService.getEvidenceList();
-      if (res && res.data && res.data.length > 0) {
-        setEvidenceList(res.data);
-      }
+      const payload = res?.data || res || [];
+      setEvidenceList(Array.isArray(payload) ? payload : []);
     } catch (err) {
       console.warn('Evidence API warning:', err.message);
       setError('Unable to fetch live court exhibits from vault. Displaying cached evidence ledger.');
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
     fetchEvidenceData();
-  }, []);
+  }, [fetchEvidenceData]);
+
+  // Real-time synchronization
+  useEffect(() => {
+    const handleSync = () => fetchEvidenceData();
+    window.addEventListener('sentinel-evidence-sync', handleSync);
+    return () => window.removeEventListener('sentinel-evidence-sync', handleSync);
+  }, [fetchEvidenceData]);
+
+  const handleReviewSubmit = async (e) => {
+    e.preventDefault();
+    if (!reviewingItem) return;
+
+    try {
+      await evidenceService.reviewEvidence(reviewingItem.id || reviewingItem.exhibitNumber, {
+        status: reviewStatus,
+        comments: reviewComments.trim()
+      });
+
+      setEvidenceList(prev => prev.map(item => 
+        (item.id === reviewingItem.id || item.exhibitNumber === reviewingItem.exhibitNumber)
+          ? { ...item, status: reviewStatus, reviewerName: user?.name, reviewDate: new Date().toISOString(), reviewComments }
+          : item
+      ));
+
+      setReviewingItem(null);
+      setReviewComments('');
+      confetti({ particleCount: 50, spread: 40, origin: { y: 0.7 } });
+    } catch (err) {
+      alert(`Failed to record evidence review: ${err.message}`);
+    }
+  };
 
   const handleCopy = (hash, id) => {
     navigator.clipboard.writeText(hash);
@@ -244,30 +253,62 @@ export default function EvidenceVaultView() {
                       <Eye className="w-3.5 h-3.5" />
                       Preview File
                     </button>
+                    {userRole === 'SENIOR_INVESTIGATOR' && (
+                      <button
+                        onClick={() => {
+                          setReviewingItem(item);
+                          setReviewStatus(item.status || 'VERIFIED');
+                          setReviewComments(item.reviewComments || '');
+                        }}
+                        className="px-2.5 py-1 rounded bg-emerald-600/20 hover:bg-emerald-600 text-emerald-300 hover:text-white transition text-xs font-semibold flex items-center gap-1 border border-emerald-500/40"
+                      >
+                        <Award className="w-3.5 h-3.5" /> Review Exhibit
+                      </button>
+                    )}
                     <PermissionGate permission="evidence:delete">
                       <button
-                        onClick={() => handleDeleteEvidence(item.id)}
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleDeleteEvidence(item.id);
+                        }}
                         className="p-1 rounded bg-red-950/60 text-red-400 hover:bg-red-900 transition border border-red-900/60"
                         title="Purge Exhibit"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
                     </PermissionGate>
-                    <span className="text-[10px] font-mono font-bold px-2.5 py-1 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">
-                      ✓ {item.status}
+                    <span className={`text-[10px] font-mono font-bold px-2.5 py-1 rounded border ${
+                      item.status === 'VERIFIED'
+                        ? 'bg-emerald-950 text-emerald-300 border-emerald-800'
+                        : item.status === 'REJECTED'
+                        ? 'bg-red-950 text-red-400 border-red-800'
+                        : item.status === 'NEEDS_REVISION'
+                        ? 'bg-amber-950 text-amber-400 border-amber-800'
+                        : 'bg-blue-950 text-blue-400 border-blue-800'
+                    }`}>
+                      {item.status || 'VERIFIED'}
                     </span>
                   </div>
                 </div>
+
+                {/* Reviewer metadata if available */}
+                {item.reviewerName && (
+                  <div className="p-2 rounded-lg bg-slate-950/80 border border-slate-800 text-[10px] text-slate-300 flex items-center justify-between">
+                    <span>Reviewed by: <strong className="text-cyan-300">{item.reviewerName}</strong> {item.reviewComments ? `— "${item.reviewComments}"` : ''}</span>
+                    <span className="text-slate-500 font-mono">{item.reviewDate ? new Date(item.reviewDate).toLocaleDateString() : ''}</span>
+                  </div>
+                )}
 
                 {/* SHA-256 Hash Row */}
                 <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-950 border border-slate-800 text-xs">
                   <div className="flex items-center gap-2 min-w-0">
                     <Key className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
                     <span className="text-[10px] text-slate-400 font-mono shrink-0">SHA-256:</span>
-                    <span className="font-mono text-[11px] text-slate-300 truncate">{item.sha256}</span>
+                    <span className="font-mono text-[11px] text-slate-300 truncate">{item.sha256 || item.sha256Hash}</span>
                   </div>
                   <button
-                    onClick={() => handleCopy(item.sha256, item.id)}
+                    onClick={() => handleCopy(item.sha256 || item.sha256Hash, item.id)}
                     className="p-1 text-slate-400 hover:text-cyan-400 transition"
                     title="Copy SHA-256 Hash"
                   >
@@ -276,6 +317,72 @@ export default function EvidenceVaultView() {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      )}
+
+      {/* Review Exhibit Modal */}
+      {reviewingItem && (
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
+          <div className="w-full max-w-md bg-[#0F172A] border border-cyan-500/40 rounded-2xl shadow-2xl overflow-hidden p-6 space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                <Award className="w-4 h-4 text-cyan-400" /> Review Evidence Exhibit
+              </h3>
+              <button onClick={() => setReviewingItem(null)} className="text-slate-400 hover:text-white">
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <form onSubmit={handleReviewSubmit} className="space-y-3 text-xs">
+              <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
+                <span className="text-[10px] text-slate-400 font-mono block">Exhibit:</span>
+                <span className="font-bold text-slate-200">{reviewingItem.fileName}</span>
+                <span className="text-[10px] text-slate-400 font-mono block">
+                  SHA-256: {(reviewingItem.sha256 || reviewingItem.sha256Hash)?.slice(0, 24)}...
+                </span>
+              </div>
+
+              <div>
+                <label className="text-slate-300 block mb-1">Decision Status:</label>
+                <select
+                  value={reviewStatus}
+                  onChange={(e) => setReviewStatus(e.target.value)}
+                  className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white font-mono focus:outline-none focus:border-cyan-500"
+                >
+                  <option value="VERIFIED">VERIFIED (Approve Exhibit)</option>
+                  <option value="NEEDS_REVISION">NEEDS_REVISION (Request Revision)</option>
+                  <option value="REJECTED">REJECTED (Reject Exhibit)</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="text-slate-300 block mb-1">Forensic Review Notes / Custody Comments:</label>
+                <textarea
+                  rows={3}
+                  value={reviewComments}
+                  onChange={(e) => setReviewComments(e.target.value)}
+                  placeholder="Enter comments explaining approval, rejection, or required corrections..."
+                  className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white focus:outline-none focus:border-cyan-500"
+                />
+              </div>
+
+              <div className="pt-2 flex justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() => setReviewingItem(null)}
+                  className="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold transition"
+                >
+                  Submit Official Review
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       )}

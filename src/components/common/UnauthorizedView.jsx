@@ -1,7 +1,7 @@
 import React from 'react';
 import useAuth from '../../hooks/useAuth';
 import { ROLE_INFO, getDefaultRouteForRole } from '../../config/rbacConfig';
-import { ShieldAlert, Lock, ArrowLeft, Shield, AlertTriangle } from 'lucide-react';
+import { ShieldAlert, Lock, ArrowLeft, AlertTriangle } from 'lucide-react';
 
 export default function UnauthorizedView({ onNavigate, attemptedResource = 'Investigative Module' }) {
   const { user, userRole } = useAuth();

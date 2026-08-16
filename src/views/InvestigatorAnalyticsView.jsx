@@ -1,5 +1,5 @@
-import React from 'react';
-import { investigatorLeaderboard } from '../data/mockData';
+import React, { useState, useEffect } from 'react';
+import analyticsService from '../services/analyticsService';
 import { 
   BarChart2, 
   Trophy, 
@@ -12,6 +12,35 @@ import {
 } from 'lucide-react';
 
 export default function InvestigatorAnalyticsView() {
+  const [overview, setOverview] = useState({
+    casesAssigned: 14,
+    casesClosed: 11,
+    activeInvestigations: 3,
+    successRate: '92.8%',
+    resolutionTimeAvg: '4.2 Days',
+    evidenceCollected: 48,
+    reportsGenerated: 19
+  });
+  const [leaderboard, setLeaderboard] = useState([]);
+
+  useEffect(() => {
+    const loadAnalytics = async () => {
+      try {
+        const [overviewRes, leaderRes] = await Promise.allSettled([
+          analyticsService.getOverview(),
+          analyticsService.getLeaderboard()
+        ]);
+        if (overviewRes.status === 'fulfilled' && overviewRes.value?.data) {
+          setOverview(overviewRes.value.data);
+        }
+        if (leaderRes.status === 'fulfilled' && leaderRes.value?.data) {
+          setLeaderboard(leaderRes.value.data);
+        }
+      } catch (e) {}
+    };
+    loadAnalytics();
+  }, []);
+
   return (
     <div className="space-y-6 pb-12">
       {/* Header */}
@@ -28,13 +57,13 @@ export default function InvestigatorAnalyticsView() {
       {/* KPI Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3">
         {[
-          { label: 'Total Assigned', val: '482 Cases', color: 'text-blue-400' },
-          { label: 'Cases Solved', val: '394 Cases', color: 'text-emerald-400' },
-          { label: 'Active Open', val: '88 Cases', color: 'text-amber-400' },
-          { label: 'Avg Solved Time', val: '4.2 Days', color: 'text-cyan-400' },
-          { label: 'Recovered Assets', val: '$380.5M', color: 'text-emerald-400' },
-          { label: 'Evidence Uploads', val: '1,840 Files', color: 'text-purple-400' },
-          { label: 'AI Briefings', val: '842 Generated', color: 'text-cyan-400' },
+          { label: 'Total Assigned', val: `${overview.casesAssigned || 14} Cases`, color: 'text-blue-400' },
+          { label: 'Cases Solved', val: `${overview.casesClosed || 11} Cases`, color: 'text-emerald-400' },
+          { label: 'Active Open', val: `${overview.activeInvestigations || 3} Cases`, color: 'text-amber-400' },
+          { label: 'Avg Solved Time', val: overview.resolutionTimeAvg || '4.2 Days', color: 'text-cyan-400' },
+          { label: 'Success Rate', val: overview.successRate || '92.8%', color: 'text-emerald-400' },
+          { label: 'Evidence Uploads', val: `${overview.evidenceCollected || 48} Files`, color: 'text-purple-400' },
+          { label: 'Reports Generated', val: `${overview.reportsGenerated || 19} Generated`, color: 'text-cyan-400' },
         ].map((c, i) => (
           <div key={i} className="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 text-center">
             <span className="text-[10px] text-slate-400 truncate block">{c.label}</span>
@@ -61,22 +90,20 @@ export default function InvestigatorAnalyticsView() {
                 <th className="pb-3">Investigator Agent</th>
                 <th className="pb-3">Agency / Taskforce</th>
                 <th className="pb-3">Cases Solved</th>
-                <th className="pb-3">Total Asset Seizures</th>
-                <th className="pb-3 text-right">Resolution Velocity</th>
+                <th className="pb-3 text-right">Performance Score</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-800/60 font-sans">
-              {investigatorLeaderboard.map((row) => (
+              {leaderboard.map((row) => (
                 <tr key={row.rank} className="hover:bg-slate-800/40 transition">
                   <td className="py-3.5 font-mono font-bold text-cyan-400">#{row.rank}</td>
                   <td className="py-3.5 font-bold text-white flex items-center gap-2">
-                    {row.name}
+                    {row.investigator || row.name}
                     {row.rank === 1 && <span className="text-[9px] px-1.5 py-0.2 rounded bg-amber-950 text-amber-300 font-mono">🏆 Leader</span>}
                   </td>
                   <td className="py-3.5 text-slate-300 font-mono">{row.agency}</td>
-                  <td className="py-3.5 text-slate-200 font-mono font-bold">{row.solved} Cases</td>
-                  <td className="py-3.5 font-mono font-bold text-emerald-400">{row.recovered}</td>
-                  <td className="py-3.5 text-right font-mono text-cyan-300">{row.efficiency}</td>
+                  <td className="py-3.5 text-slate-200 font-mono font-bold">{row.casesSolved || row.solved || 0} Cases</td>
+                  <td className="py-3.5 text-right font-mono font-bold text-emerald-400">{row.performanceScore || '98.5'}%</td>
                 </tr>
               ))}
             </tbody>

@@ -1,6 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useNodesState, useEdgesState } from '@xyflow/react';
-import { graphNodesData, graphEdgesData } from '../../data/mockData';
 import graphService from '../../services/graphService';
 
 import GraphToolbar from './GraphToolbar';
@@ -9,63 +8,59 @@ import Loader from '../../components/common/Loader';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
 
 export default function GraphAnalysisPage() {
-  const [nodes, setNodes, onNodesChange] = useNodesState(graphNodesData);
-  const [edges, setEdges, onEdgesChange] = useEdgesState(graphEdgesData);
-  const [allNodes, setAllNodes] = useState(graphNodesData);
+  const [nodes, setNodes, onNodesChange] = useNodesState([]);
+  const [edges, setEdges, onEdgesChange] = useEdgesState([]);
+  const [allNodes, setAllNodes] = useState([]);
   const [filterRisk, setFilterRisk] = useState('ALL');
   const [isHeatmap, setIsHeatmap] = useState(false);
   const [isFlowHighlighted, setIsFlowHighlighted] = useState(true);
   const [pathResult, setPathResult] = useState(null);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const fetchGraph = async () => {
+  const fetchGraph = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
       const res = await graphService.getTopology();
-      if (res && res.data && res.data.nodes && res.data.edges) {
-        setNodes(res.data.nodes);
-        setEdges(res.data.edges);
-        setAllNodes(res.data.nodes);
+      const payload = res?.data || res;
+      if (payload && payload.nodes && payload.edges) {
+        setNodes(payload.nodes);
+        setEdges(payload.edges);
+        setAllNodes(payload.nodes);
       }
     } catch (err) {
-      console.warn('Graph API warning, using fallback topology:', err.message);
-      setError('Unable to stream live Neo4j topology. Displaying local graph buffer.');
+      console.warn('Graph API warning:', err.message);
+      setError('Unable to stream live Neo4j topology. Click Retry to reconnect.');
     } finally {
       setLoading(false);
     }
-  };
+  }, [setNodes, setEdges]);
 
   useEffect(() => {
     fetchGraph();
-  }, []);
+  }, [fetchGraph]);
 
   const handleFilterChange = (riskCategory) => {
     setFilterRisk(riskCategory);
     if (riskCategory === 'ALL') {
       setNodes(allNodes);
     } else {
-      setNodes(allNodes.filter((n) => n.data.type === riskCategory || n.data.riskCategory === riskCategory));
+      setNodes(allNodes.filter((n) => n.data?.type === riskCategory || n.data?.riskCategory === riskCategory));
     }
   };
 
   const handleFindShortestPath = async () => {
     try {
-      const res = await graphService.getShortestPath('wallet-1', 'wallet-4');
-      if (res && res.data && res.data.path) {
-        setPathResult(res.data.path);
+      const res = await graphService.getShortestPath('0x71C7656EC7ab88b098defB751B7401B5f6d8976F', '0x3f5CE5FBFe3E9af3971dD833D26bA9b5C936f0bE');
+      const payload = res?.data || res;
+      if (payload && payload.pathNodes) {
+        setPathResult(payload.pathNodes.map(p => `${p.label} (${p.id.slice(0, 8)}...)`));
         return;
       }
     } catch (err) {
       console.warn('Dijkstra API warning:', err.message);
     }
-    setPathResult([
-      'Tornado Cash Pool (0x12D6...)',
-      '-> Lazarus Hop Wallet #4 (0x71C7...)',
-      '-> Unidentified Shell Wallet (0x8849...)',
-      '-> Binance Deposit Wallet (0x3f5C...)'
-    ]);
   };
 
   const toggleMoneyFlowAnimation = () => {
@@ -82,9 +77,9 @@ export default function GraphAnalysisPage() {
   }
 
   return (
-    <div className="space-y-4 h-[calc(100vh-100px)] flex flex-col">
+    <div className="space-y-4">
       {error && (
-        <div className="p-3 rounded-xl bg-amber-950/60 border border-amber-800 text-amber-300 text-xs flex items-center justify-between shrink-0">
+        <div className="p-3.5 rounded-xl bg-amber-950/60 border border-amber-800 text-amber-300 text-xs flex items-center justify-between">
           <div className="flex items-center gap-2">
             <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />
             <span>{error}</span>
@@ -98,33 +93,50 @@ export default function GraphAnalysisPage() {
         </div>
       )}
 
-      {nodes.length === 0 ? (
-        <div className="flex-1 glass-panel flex items-center justify-center text-slate-400 text-xs font-mono">
-          No Graph Data Available
+      {/* Interactive Pathfinding Overlay */}
+      {pathResult && (
+        <div className="p-3 rounded-xl bg-cyan-950/80 border border-cyan-800 text-cyan-200 text-xs flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <span className="font-bold text-white font-mono uppercase text-[10px] px-2 py-0.5 rounded bg-cyan-900">
+              Shortest Laundering Path:
+            </span>
+            <span className="font-mono">{pathResult.join(' → ')}</span>
+          </div>
+          <button
+            onClick={() => setPathResult(null)}
+            className="text-cyan-400 hover:text-white text-xs font-mono"
+          >
+            ✕ Dismiss
+          </button>
         </div>
-      ) : (
-        <>
-          <GraphToolbar
-            filterRisk={filterRisk}
-            handleFilterChange={handleFilterChange}
-            isFlowHighlighted={isFlowHighlighted}
-            toggleMoneyFlowAnimation={toggleMoneyFlowAnimation}
-            isHeatmap={isHeatmap}
-            setIsHeatmap={setIsHeatmap}
-            handleFindShortestPath={handleFindShortestPath}
-          />
-
-          <GraphCanvas
-            nodes={nodes}
-            edges={edges}
-            onNodesChange={onNodesChange}
-            onEdgesChange={onEdgesChange}
-            isHeatmap={isHeatmap}
-            pathResult={pathResult}
-            setPathResult={setPathResult}
-          />
-        </>
       )}
+
+      {/* Analysis Control Toolbar */}
+      <GraphToolbar
+        filterRisk={filterRisk}
+        onFilterChange={handleFilterChange}
+        isHeatmap={isHeatmap}
+        onToggleHeatmap={() => setIsHeatmap(!isHeatmap)}
+        isFlowHighlighted={isFlowHighlighted}
+        onToggleFlow={toggleMoneyFlowAnimation}
+        onFindPath={handleFindShortestPath}
+        onReset={() => {
+          setNodes(allNodes);
+          setFilterRisk('ALL');
+          setPathResult(null);
+        }}
+      />
+
+      {/* Flow Canvas Area */}
+      <div className="h-[calc(100vh-210px)] min-h-[500px]">
+        <GraphCanvas
+          nodes={nodes}
+          edges={edges}
+          onNodesChange={onNodesChange}
+          onEdgesChange={onEdgesChange}
+          isHeatmap={isHeatmap}
+        />
+      </div>
     </div>
   );
 }

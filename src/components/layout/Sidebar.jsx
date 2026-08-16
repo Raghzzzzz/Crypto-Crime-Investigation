@@ -24,7 +24,8 @@ import {
   User,
   BarChart2,
   Users,
-  MessageSquare
+  MessageSquare,
+  Inbox
 } from 'lucide-react';
 
 export default function Sidebar({ activeView, setActiveView, isCollapsed, setIsCollapsed }) {
@@ -34,6 +35,7 @@ export default function Sidebar({ activeView, setActiveView, isCollapsed, setIsC
 
   const allMenuItems = [
     { id: 'dashboard', icon: LayoutDashboard },
+    { id: 'inbox', icon: Inbox, badge: 'Taskforce' },
     { id: 'management', icon: Users, badge: 'Admin IAM' },
     { id: 'explorer', icon: Blocks, badge: 'Multi-Chain' },
     { id: 'wallet', icon: Search },

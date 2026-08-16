@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import blockchainService, { 
+import { 
   isValidAddress, 
   getWalletInfo, 
   getTransactionHistory, 
@@ -12,17 +12,13 @@ import blockchainService, {
 import Loader from '../components/common/Loader';
 import { 
   Search, 
-  ShieldAlert, 
   ArrowRightLeft, 
-  MapPin, 
-  Tag, 
   Copy, 
   Check, 
   Bot, 
   Layers, 
   AlertTriangle,
   RefreshCw,
-  Download,
   FileText,
   FileCode
 } from 'lucide-react';
@@ -35,7 +31,7 @@ export default function WalletInvestigationView() {
   const [walletInfo, setWalletInfo] = useState(null);
   const [transactions, setTransactions] = useState([]);
   const [tokenTransfers, setTokenTransfers] = useState([]);
-  const [internalTxs, setInternalTxs] = useState([]);
+  const [_internalTxs, setInternalTxs] = useState([]);
   const [riskData, setRiskData] = useState(null);
   const [aiSummaryText, setAiSummaryText] = useState('');
   const [loading, setLoading] = useState(false);
@@ -109,14 +105,6 @@ export default function WalletInvestigationView() {
     }
   };
 
-  if (loading) {
-    return (
-      <div className="min-h-[400px] flex items-center justify-center p-12">
-        <Loader text="Querying Live Ethereum RPC Nodes & Calculating Risk Embeddings..." />
-      </div>
-    );
-  }
-
   return (
     <div className="space-y-6 pb-12">
       {/* Error Alert Banner */}
@@ -179,13 +167,21 @@ export default function WalletInvestigationView() {
           />
           <button
             type="submit"
-            className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs transition flex items-center gap-2 shadow-lg shadow-blue-900/30"
+            disabled={loading}
+            className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs transition flex items-center gap-2 shadow-lg shadow-blue-900/30 disabled:opacity-50"
           >
-            <Search className="w-4 h-4" />
-            Investigate Wallet
+            {loading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
+            {loading ? 'Investigating...' : 'Investigate Wallet'}
           </button>
         </form>
       </div>
+
+      {loading && !walletInfo && (
+        <div className="min-h-[300px] flex items-center justify-center p-12 glass-panel">
+          <Loader text="Querying Live Ethereum RPC Nodes & Calculating Risk Embeddings..." />
+        </div>
+      )}
+
 
       {walletInfo && (
         <>

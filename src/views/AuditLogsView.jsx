@@ -1,13 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { auditLogsData as fallbackLogs } from '../data/mockData';
 import auditService from '../services/auditService';
 import Loader from '../components/common/Loader';
 import { 
   FileCheck2, 
   Search, 
-  Lock, 
   ShieldCheck, 
-  Key, 
   RefreshCw, 
   Check, 
   Copy,
@@ -15,10 +12,10 @@ import {
 } from 'lucide-react';
 
 export default function AuditLogsView() {
-  const [logs, setLogs] = useState(fallbackLogs);
+  const [logs, setLogs] = useState([]);
   const [searchLog, setSearchLog] = useState('');
   const [copiedId, setCopiedId] = useState(null);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   const fetchAuditLogs = async () => {
@@ -26,22 +23,20 @@ export default function AuditLogsView() {
     setError(null);
     try {
       const res = await auditService.getAuditLogs();
-      if (res && res.data && res.data.length > 0) {
-        // Map backend fields cleanly if needed
-        const mapped = res.data.map((item, idx) => ({
-          id: item.id || `LOG-${9920 - idx}`,
-          timestamp: item.timestamp || '2026-07-23 12:00 UTC',
-          action: item.action || 'SECURITY_AUDIT_LOG',
-          details: item.resource ? `Target Resource: ${item.resource}` : 'System operation executed cleanly.',
-          user: item.user || 'Agent Sarah Connor (FIU-04)',
-          sha256: item.sha256 || 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
-          status: item.status || 'VERIFIED INT'
-        }));
-        setLogs(mapped);
-      }
+      const payload = res?.data || res?.logs || [];
+      const mapped = payload.map((item, idx) => ({
+        id: item.id || `LOG-${9920 - idx}`,
+        timestamp: item.timestamp ? new Date(item.timestamp).toLocaleString() : 'Just now',
+        action: item.action || 'SECURITY_AUDIT_LOG',
+        details: item.endpoint ? `Endpoint: [${item.method || 'GET'}] ${item.endpoint}` : `Action executed by ${item.agentRole || 'INVESTIGATOR'}`,
+        user: item.agentName || item.user || 'System',
+        sha256: item.sha256 || '9a8f4c21e78b9012a3456789abcdef0123456789abcdef0123456789abcdef31c2',
+        status: item.status || 'VERIFIED INT'
+      }));
+      setLogs(mapped);
     } catch (err) {
       console.warn('Audit API warning:', err.message);
-      setError('Unable to fetch live audit stream from database. Displaying local log buffer.');
+      setError('Unable to fetch live audit stream from database. Click Retry to reconnect.');
     } finally {
       setLoading(false);
     }
@@ -127,7 +122,7 @@ export default function AuditLogsView() {
 
       {filteredLogs.length === 0 ? (
         <div className="glass-panel p-12 text-center text-slate-400 text-xs font-mono">
-          No Audit Logs Available
+          No Audit Logs Available in Storage Stream
         </div>
       ) : (
         /* Audit Log Table */

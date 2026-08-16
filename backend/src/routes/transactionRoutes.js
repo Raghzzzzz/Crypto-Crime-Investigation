@@ -1,18 +1,15 @@
 import express from 'express';
-import { 
-  getTransactionDetails, 
-  decodeRawTransaction, 
-  getUTXOFlow 
-} from '../controllers/transactionController.js';
-import { authenticateToken, investigativeAccessGuard } from '../middleware/authMiddleware.js';
+import { getTransactionByHash, decodeTransactionPayload } from '../controllers/transactionController.js';
+import { authenticateToken, requireAuth, authorize, investigativeAccessGuard } from '../middleware/authMiddleware.js';
+import { PERMISSIONS } from '../config/rbacConfig.js';
 
 const router = express.Router();
 
 router.use(authenticateToken);
-router.use(investigativeAccessGuard);
+router.use(requireAuth);
+router.use(investigativeAccessGuard); // Zero Trust: Admins strictly blocked
 
-router.get('/:hash', getTransactionDetails);
-router.post('/decode', decodeRawTransaction);
-router.get('/:hash/flow', getUTXOFlow);
+router.get('/:hash', authorize(PERMISSIONS.TRANSACTION_EXPLORER), getTransactionByHash);
+router.get('/:hash/decode', authorize(PERMISSIONS.TRANSACTION_EXPLORER), decodeTransactionPayload);
 
 export default router;

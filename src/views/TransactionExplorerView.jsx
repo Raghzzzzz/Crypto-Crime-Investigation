@@ -1,19 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import blockchainService, { isValidTxHash, getTransaction } from '../services/blockchainService';
+import { isValidTxHash, getTransaction } from '../services/blockchainService';
 import Loader from '../components/common/Loader';
 import { 
   ArrowRightLeft, 
   Search, 
-  ShieldAlert, 
-  Clock, 
-  Zap, 
-  Layers, 
-  Bot, 
   GitCommit, 
   Copy, 
-  Check,
-  AlertTriangle,
-  RefreshCw
+  Check, 
+  AlertTriangle, 
+  RefreshCw 
 } from 'lucide-react';
 
 const DEFAULT_SAMPLE_TX = '0x9a8f4c21e78b9012a3456789abcdef0123456789abcdef0123456789abcdef31c2';
@@ -66,14 +61,6 @@ export default function TransactionExplorerView() {
     }
   };
 
-  if (loading) {
-    return (
-      <div className="min-h-[400px] flex items-center justify-center p-12">
-        <Loader text="Querying Ethereum Mainnet Block Payload & Decoding Contract Execution..." />
-      </div>
-    );
-  }
-
   return (
     <div className="space-y-6 pb-12">
       {/* Error Alert with Retry */}
@@ -112,13 +99,21 @@ export default function TransactionExplorerView() {
           />
           <button
             type="submit"
-            className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs transition flex items-center gap-2 shadow-lg shadow-blue-900/30"
+            disabled={loading}
+            className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs transition flex items-center gap-2 shadow-lg shadow-blue-900/30 disabled:opacity-50"
           >
-            <Search className="w-4 h-4" />
-            Decode TX Payload
+            {loading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
+            {loading ? 'Decoding...' : 'Decode TX Payload'}
           </button>
         </form>
       </div>
+
+      {loading && !txData && (
+        <div className="min-h-[300px] flex items-center justify-center p-12 glass-panel">
+          <Loader text="Querying Ethereum Mainnet Block Payload & Decoding Contract Execution..." />
+        </div>
+      )}
+
 
       {txData && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">

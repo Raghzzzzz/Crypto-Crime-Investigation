@@ -23,6 +23,7 @@ const ReportsPage = lazy(() => import('../pages/Reports'));
 const SettingsPage = lazy(() => import('../pages/Settings'));
 const FeedbackView = lazy(() => import('../views/FeedbackView'));
 const InvestigatorManagementView = lazy(() => import('../views/InvestigatorManagementView'));
+const InboxPage = lazy(() => import('../pages/Inbox'));
 
 export default function AppRoutes({ activeView, setActiveView, themeMode, toggleTheme, onTriggerToast }) {
   const { user, userRole } = useAuth();
@@ -60,6 +61,8 @@ export default function AppRoutes({ activeView, setActiveView, themeMode, toggle
         }
         return <DashboardPage onNavigate={(view) => setActiveView(view)} roleView={cleanView} />;
 
+      case 'inbox':
+        return <InboxPage onNavigate={(view) => setActiveView(view)} />;
       case 'explorer':
         return <BlockchainExplorerPage />;
       case 'wallet':

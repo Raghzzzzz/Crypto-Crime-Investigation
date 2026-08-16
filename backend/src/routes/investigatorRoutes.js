@@ -1,37 +1,34 @@
 import express from 'express';
-import { 
-  getInvestigators, 
-  getProfile, 
-  getActivity, 
-  createInvestigator, 
-  updateInvestigator, 
-  toggleInvestigatorStatus,
-  assignInvestigatorRole,
+import {
+  getInvestigators,
+  createInvestigator,
+  getNextIdentifiers,
+  updateInvestigator,
+  toggleUserStatus,
+  assignUserRole,
   adminResetPassword,
   deleteInvestigator,
-  getSessions,
+  getActiveSessions,
   revokeSession
 } from '../controllers/investigatorController.js';
-import { authenticateToken, requireAuth, requirePermission, authorizeRoles } from '../middleware/authMiddleware.js';
+import { authenticateToken, requireAuth, authorize } from '../middleware/authMiddleware.js';
 import { PERMISSIONS } from '../config/rbacConfig.js';
 
 const router = express.Router();
 
-// Public/Authenticated Profile & Activity
-router.get('/profile', authenticateToken, getProfile);
-router.get('/activity', authenticateToken, getActivity);
+router.use(authenticateToken);
+router.use(requireAuth);
 
-// Administrator User Management Endpoints
-router.get('/', authenticateToken, getInvestigators);
-router.post('/', authenticateToken, createInvestigator);
-router.put('/:id', authenticateToken, updateInvestigator);
-router.patch('/:id/status', authenticateToken, toggleInvestigatorStatus);
-router.patch('/:id/role', authenticateToken, assignInvestigatorRole);
-router.post('/:id/reset-password', authenticateToken, adminResetPassword);
-router.delete('/:id', authenticateToken, deleteInvestigator);
+router.get('/next-id', authorize(PERMISSIONS.USER_MANAGEMENT), getNextIdentifiers);
+router.get('/', authorize(PERMISSIONS.USER_MANAGEMENT), getInvestigators);
+router.post('/', authorize(PERMISSIONS.USER_MANAGEMENT), createInvestigator);
+router.put('/:id', authorize(PERMISSIONS.USER_MANAGEMENT), updateInvestigator);
+router.patch('/:id/status', authorize(PERMISSIONS.USER_MANAGEMENT), toggleUserStatus);
+router.patch('/:id/role', authorize(PERMISSIONS.ROLE_MANAGEMENT), assignUserRole);
+router.post('/:id/reset-password', authorize(PERMISSIONS.USER_MANAGEMENT), adminResetPassword);
+router.delete('/:id', authorize(PERMISSIONS.USER_MANAGEMENT), deleteInvestigator);
 
-// Session Control Endpoints
-router.get('/sessions/active', authenticateToken, getSessions);
-router.delete('/sessions/:sessionId', authenticateToken, revokeSession);
+router.get('/sessions/active', authorize(PERMISSIONS.ACCESS_CONTROL), getActiveSessions);
+router.delete('/sessions/:id', authorize(PERMISSIONS.ACCESS_CONTROL), revokeSession);
 
 export default router;

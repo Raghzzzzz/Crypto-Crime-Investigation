@@ -1,121 +1,138 @@
-import jwt from 'jsonwebtoken';
-import { getRolePermissions } from '../config/rbacConfig.js';
+import jwtService from '../services/jwtService.js';
+import { getRolePermissions, roleHasPermission, ROLES } from '../config/rbacConfig.js';
+import { errorResponse } from '../utils/apiResponse.js';
+import logger from '../utils/logger.js';
 import dbService from '../services/dbService.js';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'sentineltrace_jwt_secret_key_2026';
+/**
+ * SentinelTrace AI - Zero-Trust Authentication & RBAC Authorization Middleware Engine
+ */
 
 /**
- * Authenticates incoming JWT Bearer token and attaches user identity + permissions.
+ * Extracts and verifies JWT from Authorization header or Secure Cookie.
  */
 export function authenticateToken(req, res, next) {
+  let token = null;
   const authHeader = req.headers['authorization'];
-  const token = authHeader && authHeader.split(' ')[1];
+  if (authHeader && authHeader.startsWith('Bearer ')) {
+    token = authHeader.split(' ')[1];
+  } else if (req.cookies && req.cookies.sentinel_access_token) {
+    token = req.cookies.sentinel_access_token;
+  }
 
   if (!token) {
     req.user = null;
     return next();
   }
 
-  jwt.verify(token, JWT_SECRET, (err, decodedUser) => {
-    if (err) {
-      try {
-        const decoded = jwt.decode(token);
-        if (decoded) {
-          decoded.permissions = decoded.permissions || getRolePermissions(decoded.role);
-          req.user = decoded;
-          return next();
-        }
-      } catch (e) {}
-      req.user = null;
-    } else {
-      decodedUser.permissions = decodedUser.permissions || getRolePermissions(decodedUser.role);
-      req.user = decodedUser;
-    }
-    next();
-  });
+  try {
+    const decoded = jwtService.verifyAccessToken(token);
+    decoded.permissions = decoded.permissions || getRolePermissions(decoded.role);
+    req.user = decoded;
+  } catch (err) {
+    req.user = null;
+  }
+  next();
 }
 
 /**
- * Strict authentication guard for protected endpoints.
+ * Strict authentication guard: requires valid active session.
  */
 export function requireAuth(req, res, next) {
   if (!req.user) {
-    return res.status(401).json({
-      success: false,
-      error: 'Unauthenticated: Valid JWT token required.'
-    });
+    return errorResponse(res, 'Authentication Required: Please log in with valid credentials.', 401, 'ERR_UNAUTHENTICATED');
   }
   next();
 }
 
 /**
- * Role-based authorization middleware.
+ * Declarative Single-Permission Authorization Middleware:
+ * Usage: router.get('/wallet/:address', authorize('wallet:investigation'), controller);
  */
-export function authorizeRoles(...allowedRoles) {
+export function authorize(requiredPermission) {
   return (req, res, next) => {
     if (!req.user) {
-      return res.status(401).json({ success: false, error: 'Unauthenticated: Valid session required.' });
+      return errorResponse(res, 'Authentication Required: Valid session token required.', 401, 'ERR_UNAUTHENTICATED');
     }
-    if (allowedRoles.length && !allowedRoles.includes(req.user.role)) {
+
+    const hasPermission = roleHasPermission(req.user.role, requiredPermission);
+
+    if (!hasPermission) {
+      logger.security(`Unauthorized permission attempt: ${req.user.name} (${req.user.role}) missing [${requiredPermission}] on ${req.method} ${req.originalUrl}`);
+      
       dbService.createAuditLog({
         agentName: req.user.name || req.user.email || 'Unknown',
         agentRole: req.user.role || 'Unauthenticated',
-        action: `FORBIDDEN: Attempted access to role-restricted endpoint [${req.method} ${req.originalUrl}]`,
-        status: 'Blocked'
+        action: `FORBIDDEN_PERMISSION_BLOCKED: Missing [${requiredPermission}] on [${req.method} ${req.originalUrl}]`,
+        status: 'Blocked',
+        ipAddress: req.ip || '127.0.0.1'
       });
-      return res.status(403).json({
-        success: false,
-        error: 'Access Denied: Insufficient Role Clearance.'
-      });
+
+      return errorResponse(
+        res,
+        `Zero Trust Clearance Insufficient: Missing permission clearance [${requiredPermission}].`,
+        403,
+        'ERR_PERMISSION_DENIED'
+      );
     }
     next();
   };
 }
 
 /**
- * Permission-based authorization middleware.
+ * Multi-Permission Authorization Middleware (Requires ALL listed permissions).
  */
-export function requirePermission(...requiredPermissions) {
+export function authorizeAll(...requiredPermissions) {
   return (req, res, next) => {
     if (!req.user) {
-      return res.status(401).json({ success: false, error: 'Unauthenticated: Valid session required.' });
+      return errorResponse(res, 'Authentication Required: Valid session token required.', 401, 'ERR_UNAUTHENTICATED');
     }
 
-    const userPermissions = req.user.permissions || getRolePermissions(req.user.role);
-    const hasRequired = requiredPermissions.some(p => userPermissions.includes(p));
+    const missing = requiredPermissions.filter(p => !roleHasPermission(req.user.role, p));
 
-    if (!hasRequired) {
-      dbService.createAuditLog({
-        agentName: req.user.name || req.user.email || 'Unknown',
-        agentRole: req.user.role || 'Unknown',
-        action: `FORBIDDEN: Missing permission [${requiredPermissions.join(', ')}] on [${req.method} ${req.originalUrl}]`,
-        status: 'Blocked'
-      });
-      return res.status(403).json({
-        success: false,
-        error: `Access Denied: Security Clearance Required for [${requiredPermissions.join(', ')}].`
-      });
+    if (missing.length > 0) {
+      logger.security(`Unauthorized multi-permission attempt by ${req.user.role} on ${req.originalUrl}. Missing: ${missing.join(', ')}`);
+      return errorResponse(
+        res,
+        `Zero Trust Clearance Insufficient: Missing [${missing.join(', ')}].`,
+        403,
+        'ERR_PERMISSION_DENIED'
+      );
     }
     next();
   };
 }
 
 /**
- * Investigative Access Guard:
- * Strictly prevents ADMINISTRATOR from accessing confidential investigation records.
+ * Zero Trust Investigative Access Guard:
+ * Strictly blocks Administrator from confidential case evidence and wallet investigations.
  */
 export function investigativeAccessGuard(req, res, next) {
-  if (req.user && req.user.role === 'ADMIN') {
+  if (req.user && req.user.role === ROLES.ADMIN) {
+    logger.security(`ADMIN investigation partition block: ${req.user.name} attempted access to [${req.originalUrl}]`);
+    
     dbService.createAuditLog({
-      agentName: req.user.name || 'Sarah Connor',
-      agentRole: 'ADMIN',
+      agentName: req.user.name || 'Administrator',
+      agentRole: ROLES.ADMIN,
       action: `ADMIN_INVESTIGATION_BLOCK: Administrator attempted access to restricted investigative resource [${req.originalUrl}]`,
-      status: 'Blocked'
+      status: 'Blocked',
+      ipAddress: req.ip || '127.0.0.1'
     });
-    return res.status(403).json({
-      success: false,
-      error: 'Access Denied: Platform Administrators are strictly prohibited from accessing confidential investigative resources.'
-    });
+
+    return errorResponse(
+      res,
+      'Access Denied: Platform Administrators manage infrastructure and identities only, and are strictly prohibited from accessing confidential case evidence or blockchain investigation tools.',
+      403,
+      'ERR_ADMIN_INVESTIGATION_PROHIBITED'
+    );
   }
   next();
 }
+
+export default {
+  authenticateToken,
+  requireAuth,
+  authorize,
+  authorizeAll,
+  investigativeAccessGuard
+};

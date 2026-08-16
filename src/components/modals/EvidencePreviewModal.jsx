@@ -1,14 +1,7 @@
 import React from 'react';
 import { 
   X, 
-  FileCode, 
-  Key, 
-  ShieldCheck, 
-  Download, 
-  ExternalLink,
-  FileText,
-  Lock,
-  CheckCircle2
+  FileCode 
 } from 'lucide-react';
 
 export default function EvidencePreviewModal({ item, onClose }) {

@@ -4,20 +4,13 @@ import authService from '../../services/authService';
 import { 
   Server, 
   Cpu, 
-  HardDrive, 
   Activity, 
   Users, 
   ShieldCheck, 
-  KeyRound, 
   Database, 
   Wifi, 
   RefreshCw, 
-  Clock, 
   Lock,
-  Terminal,
-  Layers,
-  CheckCircle2,
-  AlertTriangle,
   ArrowRight
 } from 'lucide-react';
 
@@ -25,19 +18,31 @@ export default function DashboardSystemAdmin({ onNavigate }) {
   const { user } = useAuth();
   const [usersCount, setUsersCount] = useState(4);
   const [sessionsCount, setSessionsCount] = useState(4);
-  const [loading, setLoading] = useState(false);
+  const [isRefreshing, setIsRefreshing] = useState(false);
+
+  const fetchTelemetry = async () => {
+    setIsRefreshing(true);
+    try {
+      const [usersRes, sessionsRes] = await Promise.allSettled([
+        authService.getInvestigators(),
+        authService.getActiveSessions()
+      ]);
+      if (usersRes.status === 'fulfilled' && usersRes.value) {
+        const uList = Array.isArray(usersRes.value) ? usersRes.value : (usersRes.value.data || usersRes.value.users || []);
+        if (uList.length) setUsersCount(uList.length);
+      }
+      if (sessionsRes.status === 'fulfilled' && sessionsRes.value) {
+        const sList = Array.isArray(sessionsRes.value) ? sessionsRes.value : (sessionsRes.value.data || sessionsRes.value.sessions || []);
+        if (sList.length) setSessionsCount(sList.length);
+      }
+    } catch {
+      // Gracefully maintain cached telemetry
+    } finally {
+      setIsRefreshing(false);
+    }
+  };
 
   useEffect(() => {
-    const fetchTelemetry = async () => {
-      try {
-        const [usersRes, sessionsRes] = await Promise.all([
-          authService.getInvestigators(),
-          authService.getActiveSessions()
-        ]);
-        if (usersRes?.data) setUsersCount(usersRes.data.length);
-        if (sessionsRes?.data) setSessionsCount(sessionsRes.data.length);
-      } catch (e) {}
-    };
     fetchTelemetry();
   }, []);
 

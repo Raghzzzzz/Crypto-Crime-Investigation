@@ -1,5 +1,4 @@
-import React from 'react';
-import { timelineEventsData } from '../data/mockData';
+import React, { useState, useEffect } from 'react';
 import { 
   Clock, 
   ShieldAlert, 
@@ -9,8 +8,41 @@ import {
   Briefcase, 
   FileCheck 
 } from 'lucide-react';
+import auditService from '../services/auditService';
+
+const defaultTimeline = [
+  { id: 'TL-1', type: 'Wallet Flagged', title: 'Target Wallet Flagged by GraphSAGE', date: '2026-08-01 04:12 UTC', desc: 'Neural network detected abnormal deposit ratio from known Tornado Cash anonymity pool.', user: 'System (AI Monitor)' },
+  { id: 'TL-2', type: 'Transaction Detected', title: 'Multi-Hop Peel Chain Transfer', date: '2026-08-01 04:28 UTC', desc: '145.5 ETH relayed across 3 intermediate mule addresses within 120 seconds.', user: 'Blockchain Indexer' },
+  { id: 'TL-3', type: 'Evidence Added', title: 'SHA-256 Memory Exhibit Sealed', date: '2026-08-01 05:44 UTC', desc: 'Exhibit EX-001 ingested into Evidence Vault with cryptographic verification.', user: 'Senior Investigator M. Ross' },
+  { id: 'TL-4', type: 'Case Assigned', title: 'Formal Case Docket Filed', date: '2026-08-02 09:15 UTC', desc: 'Case docket registered for international law enforcement asset seizure proceedings.', user: 'Agent Sarah Connor (FIU-04)' }
+];
 
 export default function TimelineView() {
+  const [events, setEvents] = useState(defaultTimeline);
+
+  useEffect(() => {
+    const loadAuditTimeline = async () => {
+      try {
+        const res = await auditService.getAuditLogs();
+        const payload = res?.data || res?.logs || [];
+        if (payload.length > 0) {
+          const dynamicEvents = payload.slice(0, 6).map((l, idx) => ({
+            id: `TL-${l.id || idx}`,
+            type: l.action?.includes('EVIDENCE') ? 'Evidence Added' : l.action?.includes('CASE') ? 'Case Assigned' : 'Transaction Detected',
+            title: l.action || 'Forensic Event Recorded',
+            date: l.timestamp ? new Date(l.timestamp).toLocaleString() : 'Recent',
+            desc: l.details || l.reason || 'Cryptographic audit log verified in system ledger.',
+            user: l.user || l.agentName || 'Investigator'
+          }));
+          setEvents(dynamicEvents);
+        }
+      } catch {
+        // Fallback to default forensic timeline
+      }
+    };
+    loadAuditTimeline();
+  }, []);
+
   const getIcon = (type) => {
     switch (type) {
       case 'Wallet Flagged': return <ShieldAlert className="w-4 h-4 text-red-400" />;
@@ -42,7 +74,7 @@ export default function TimelineView() {
         <div className="absolute left-10 md:left-1/2 top-10 bottom-10 w-0.5 bg-gradient-to-b from-blue-500 via-cyan-500 to-emerald-500 transform md:-translate-x-1/2 opacity-40"></div>
 
         <div className="space-y-8 relative">
-          {timelineEventsData.map((ev, idx) => {
+          {events.map((ev, idx) => {
             const isEven = idx % 2 === 0;
             return (
               <div

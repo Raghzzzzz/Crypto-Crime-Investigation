@@ -1,6 +1,6 @@
 import React from 'react';
 import { Handle, Position } from '@xyflow/react';
-import { Shield, AlertTriangle, ArrowRightLeft, ShieldCheck, HelpCircle, Layers } from 'lucide-react';
+import { AlertTriangle, ArrowRightLeft, ShieldCheck, HelpCircle, Layers } from 'lucide-react';
 
 export default function WalletNode({ data }) {
   const getRiskTheme = (type, riskScore) => {

@@ -1,9 +1,17 @@
 import React from 'react';
-import { topStats } from '../../data/mockData';
 import { TrendingUp } from 'lucide-react';
 
 export default function DashboardCards({ statsData }) {
-  const currentStats = statsData || topStats;
+  const currentStats = statsData || {
+    totalWalletsAnalysed: '0',
+    walletsFlagged: '0',
+    highRiskWallets: '0',
+    transactionsAnalysed: '0',
+    casesFiled: '0',
+    moneyLaundered: '$0',
+    recoveredAssets: '$0',
+    avgRiskScore: '0'
+  };
 
   return (
     <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">

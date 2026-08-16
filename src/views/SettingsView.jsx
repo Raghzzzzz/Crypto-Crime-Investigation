@@ -1,9 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
 import investigatorService from '../services/investigatorService';
 import analyticsService from '../services/analyticsService';
 import settingsService from '../services/settingsService';
 import Loader from '../components/common/Loader';
 import { useLanguage } from '../contexts/LanguageContext';
+import { ThemeContext } from '../contexts/ThemeContext';
 import { 
   Settings as SettingsIcon, 
   Key, 
@@ -20,7 +21,22 @@ import {
   Moon
 } from 'lucide-react';
 
-export default function SettingsView({ themeMode = 'dark', toggleTheme }) {
+export default function SettingsView(props) {
+  const themeCtx = useContext(ThemeContext);
+  const currentTheme = themeCtx?.themeMode || props.themeMode || 'dark';
+
+  const handleThemeToggle = (mode) => {
+    if (themeCtx?.setThemeMode) {
+      themeCtx.setThemeMode(mode);
+    } else if (themeCtx?.toggleTheme) {
+      themeCtx.toggleTheme(mode);
+    } else if (props.onToggleTheme) {
+      props.onToggleTheme(mode);
+    } else if (props.toggleTheme) {
+      props.toggleTheme(mode);
+    }
+  };
+
   const { language, changeLanguage, t } = useLanguage();
   const [selectedLanguage, setSelectedLanguage] = useState(language);
   const [timezone, setTimezone] = useState('UTC');
@@ -222,9 +238,9 @@ export default function SettingsView({ themeMode = 'dark', toggleTheme }) {
             <div className="grid grid-cols-2 gap-3">
               <button
                 type="button"
-                onClick={() => toggleTheme && toggleTheme('dark')}
-                className={`p-3 rounded-xl border text-xs font-semibold flex items-center gap-2 transition ${
-                  themeMode === 'dark'
+                onClick={() => handleThemeToggle('dark')}
+                className={`p-3 rounded-xl border text-xs font-semibold flex items-center gap-2 transition cursor-pointer ${
+                  currentTheme === 'dark'
                     ? 'bg-blue-950 border-cyan-500 text-white shadow-md'
                     : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200'
                 }`}
@@ -235,9 +251,9 @@ export default function SettingsView({ themeMode = 'dark', toggleTheme }) {
 
               <button
                 type="button"
-                onClick={() => toggleTheme && toggleTheme('light')}
-                className={`p-3 rounded-xl border text-xs font-semibold flex items-center gap-2 transition ${
-                  themeMode === 'light'
+                onClick={() => handleThemeToggle('light')}
+                className={`p-3 rounded-xl border text-xs font-semibold flex items-center gap-2 transition cursor-pointer ${
+                  currentTheme === 'light'
                     ? 'bg-emerald-950 border-emerald-500 text-emerald-300 shadow-md'
                     : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200'
                 }`}

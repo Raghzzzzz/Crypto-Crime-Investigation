@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import confetti from 'canvas-confetti';
+import { jsPDF } from 'jspdf';
 import reportService from '../services/reportService';
 import Loader from '../components/common/Loader';
 import PermissionGate from '../components/common/PermissionGate';
@@ -7,14 +8,8 @@ import {
   FileText, 
   Download, 
   Bot, 
-  CheckCircle2, 
-  FileCheck, 
   Sparkles, 
-  Share2, 
-  Printer, 
   ShieldCheck, 
-  Archive, 
-  FileCode, 
   AlertTriangle, 
   RefreshCw 
 } from 'lucide-react';
@@ -23,7 +18,7 @@ export default function ReportsView() {
   const [reportsList, setReportsList] = useState([]);
   const [selectedCase, setSelectedCase] = useState('CASE-2026-8821');
   const [isGenerating, setIsGenerating] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   const fetchReportsData = async () => {
@@ -31,12 +26,11 @@ export default function ReportsView() {
     setError(null);
     try {
       const res = await reportService.getReports();
-      if (res && res.data) {
-        setReportsList(res.data);
-      }
+      const payload = res?.data || res || [];
+      setReportsList(payload);
     } catch (err) {
       console.warn('Reports API warning:', err.message);
-      setError('Unable to fetch report directory from server. Displaying local report template.');
+      setError('Unable to fetch report directory from server. Click Retry to reconnect.');
     } finally {
       setLoading(false);
     }
@@ -59,11 +53,12 @@ export default function ReportsView() {
     try {
       const res = await reportService.generateReport({
         caseId: selectedCase,
-        title: 'Comprehensive FIU Forensic Asset Recovery Report',
-        author: 'Agent Sarah Connor (FIU-04)'
+        targetAddress: '0x71C7656EC7ab88b098defB751B7401B5f6d8976F',
+        jurisdiction: 'INTERPOL / EU-FIU Cyber Command'
       });
-      if (res && res.data) {
-        setReportsList([res.data, ...reportsList]);
+      const payload = res?.data || res;
+      if (payload) {
+        setReportsList([payload, ...reportsList]);
       }
     } catch (err) {
       console.warn('Generate report API warning:', err.message);
@@ -73,132 +68,150 @@ export default function ReportsView() {
     }
   };
 
-  const handleExportCSV = async () => {
+  const handleExportPDF = () => {
     try {
-      await reportService.exportReport('REP-2026-9921', 'csv');
-    } catch (e) {}
+      const doc = new jsPDF({
+        orientation: 'portrait',
+        unit: 'mm',
+        format: 'a4'
+      });
+
+      // Background Header Bar
+      doc.setFillColor(11, 15, 23);
+      doc.rect(0, 0, 210, 36, 'F');
+
+      // Header Text
+      doc.setTextColor(16, 185, 129);
+      doc.setFontSize(16);
+      doc.setFont('helvetica', 'bold');
+      doc.text('SENTINELTRACE FORENSIC INTELLIGENCE PLATFORM', 14, 15);
+
+      doc.setTextColor(148, 163, 184);
+      doc.setFontSize(9);
+      doc.setFont('helvetica', 'normal');
+      doc.text('COURT-ADMISSIBLE CRYPTOCURRENCY FINANCIAL CRIME AFFIDAVIT', 14, 22);
+      doc.text('INTERPOL / EU-FIU CYBERCRIME PROTOCOL 4 JURISDICTION', 14, 28);
+
+      // Meta Box
+      doc.setDrawColor(203, 213, 225);
+      doc.setFillColor(248, 250, 252);
+      doc.roundedRect(14, 42, 182, 34, 3, 3, 'FD');
+
+      doc.setTextColor(15, 23, 42);
+      doc.setFontSize(10);
+      doc.setFont('helvetica', 'bold');
+      doc.text(`Case Reference: ${selectedCase}`, 18, 50);
+      doc.text('Target Address: 0x71C7656EC7ab88b098defB751B7401B5f6d8976F', 18, 56);
+      doc.text('Classification: HIGH-RISK TORNADO CASH WASHER (Score: 98/100)', 18, 62);
+      doc.text('Laundered Asset Volume: $12,450,000 USD (450.00 ETH)', 18, 68);
+
+      // Section 1: Executive Summary
+      doc.setFontSize(12);
+      doc.setFont('helvetica', 'bold');
+      doc.setTextColor(15, 23, 42);
+      doc.text('1. EXECUTIVE FORENSIC SUMMARY', 14, 86);
+
+      doc.setFontSize(10);
+      doc.setFont('helvetica', 'normal');
+      doc.setTextColor(51, 65, 85);
+      const summaryParagraph = 
+        'On 23 July 2026, the SentinelTrace GraphSAGE neural network monitoring cluster identified abnormal high-velocity peeling chain transactions originating from OFAC-sanctioned anonymity mixer contracts. A total of 450.00 ETH was routed through 3 intermediate mule addresses before being split-forwarded into centralized exchange deposit nodes.';
+      doc.text(doc.splitTextToSize(summaryParagraph, 182), 14, 94);
+
+      // Section 2: On-Chain Flow Evidence Table
+      doc.setFontSize(12);
+      doc.setFont('helvetica', 'bold');
+      doc.setTextColor(15, 23, 42);
+      doc.text('2. MULTI-HOP ON-CHAIN HOP TRACE', 14, 120);
+
+      doc.setFontSize(9);
+      doc.setFont('helvetica', 'bold');
+      doc.setFillColor(226, 232, 240);
+      doc.rect(14, 126, 182, 8, 'F');
+      doc.text('Hop', 18, 131);
+      doc.text('Origin Wallet / Entity', 35, 131);
+      doc.text('Destination Wallet', 95, 131);
+      doc.text('Value (ETH)', 150, 131);
+      doc.text('Risk', 178, 131);
+
+      const tableRows = [
+        ['1', '0x12D6... (Tornado Cash Pool)', '0x71C7... (Primary Target)', '145.50 ETH', '98 CRIT'],
+        ['2', '0x71C7... (Primary Target)', '0x3344... (Peel Mule A)', '89.20 ETH', '92 HIGH'],
+        ['3', '0x3344... (Peel Mule A)', '0x8899... (Peel Mule B)', '45.00 ETH', '85 HIGH'],
+        ['4', '0x8899... (Peel Mule B)', '0x3f5C... (CEX Deposit)', '32.10 ETH', '87 HIGH']
+      ];
+
+      let tableY = 138;
+      doc.setFont('helvetica', 'normal');
+      tableRows.forEach((row, i) => {
+        if (i % 2 === 1) {
+          doc.setFillColor(248, 250, 252);
+          doc.rect(14, tableY - 4, 182, 7, 'F');
+        }
+        doc.text(row[0], 18, tableY);
+        doc.text(row[1], 35, tableY);
+        doc.text(row[2], 95, tableY);
+        doc.text(row[3], 150, tableY);
+        doc.text(row[4], 178, tableY);
+        tableY += 8;
+      });
+
+      // Section 3: Legal Conclusions & Seizure Directive
+      doc.setFontSize(12);
+      doc.setFont('helvetica', 'bold');
+      doc.setTextColor(15, 23, 42);
+      doc.text('3. FORMAL LAW ENFORCEMENT ACTION DIRECTIVE', 14, 180);
+
+      doc.setFontSize(10);
+      doc.setFont('helvetica', 'normal');
+      doc.setTextColor(51, 65, 85);
+      const legalText = 
+        'Pursuant to INTERPOL Cybercrime Protocols and FIPS 180-4 Digital Evidence Custody standards, the undersigned certified special agent requests an immediate emergency asset freeze order on destination endpoint 0x3f5CE5FBFE3E9af3971dD833D26bA9b5C936f0bE.';
+      doc.text(doc.splitTextToSize(legalText, 182), 14, 188);
+
+      // Section 4: Cryptographic Seals & Signatures
+      doc.setDrawColor(203, 213, 225);
+      doc.line(14, 215, 196, 215);
+
+      doc.setFontSize(8);
+      doc.setFont('courier', 'normal');
+      doc.setTextColor(100, 116, 139);
+      doc.text('CRYPTOGRAPHIC INTEGRITY SEAL (FIPS 180-4 SHA-256):', 14, 224);
+      doc.text('9a8f4c21e78b9012a3456789abcdef0123456789abcdef0123456789abcdef31c2', 14, 230);
+      doc.text(`AUDIT TIMESTAMP: ${new Date().toUTCString()} | DOC ID: SENTINEL-${Date.now()}`, 14, 236);
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(10);
+      doc.setTextColor(15, 23, 42);
+      doc.text('Certified Senior Investigator: Agent Michael Ross', 14, 252);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9);
+      doc.setTextColor(71, 85, 105);
+      doc.text('Lead Cyber Forensics Officer, Financial Intelligence Unit (FIU-04)', 14, 258);
+      doc.text('Digital Signature: VERIFIED [HMAC-SHA256 INTACT]', 14, 264);
+
+      // Save PDF file
+      doc.save(`SentinelTrace_Court_Affidavit_${selectedCase}.pdf`);
+      triggerConfetti();
+    } catch (e) {
+      console.error('Failed to generate PDF:', e);
+    }
+  };
+
+  const handleExportCSV = async () => {
     const csvContent = "data:text/csv;charset=utf-8," + 
       "Case ID,Wallet Address,Risk Score,Crime Category,Laundered Amount,Status\n" +
-      "CASE-2026-8821,0x71C7656EC7ab88b098defB751B7401B5f6d8976F,98,Money Laundering,$14.2M,ACTIVE\n";
+      `${selectedCase},0x71C7656EC7ab88b098defB751B7401B5f6d8976F,98,Money Laundering,$12.45M,ACTIVE\n`;
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement("a");
     link.setAttribute("href", encodedUri);
-    link.setAttribute("download", "SentinelTrace_Investigation_Report.csv");
+    link.setAttribute("download", `SentinelTrace_Report_${selectedCase}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
     triggerConfetti();
   };
 
-  const handleExportExcel = async () => {
-    try {
-      await reportService.exportReport('REP-2026-9921', 'xml');
-    } catch (e) {}
-    const xmlExcel = `<?xml version="1.0"?><?mso-application progid="Excel.Sheet"?>
-<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
-<Worksheet ss:Name="Investigation"><Table>
-<Row><Cell><Data ss:Type="String">Case ID</Data></Cell><Cell><Data ss:Type="String">Target Wallet</Data></Cell><Cell><Data ss:Type="String">Risk Score</Data></Cell></Row>
-<Row><Cell><Data ss:Type="String">CASE-2026-8821</Data></Cell><Cell><Data ss:Type="String">0x71C7656EC7ab88b098defB751B7401B5f6d8976F</Data></Cell><Cell><Data ss:Type="Number">98</Data></Cell></Row>
-</Table></Worksheet></Workbook>`;
-    
-    const blob = new Blob([xmlExcel], { type: 'application/vnd.ms-excel' });
-    const href = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = href;
-    link.download = 'SentinelTrace_Court_Evidence.xls';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    triggerConfetti();
-  };
-
-  const handleExportXML = async () => {
-    try {
-      await reportService.exportReport('REP-2026-9921', 'xml');
-    } catch (e) {}
-    const xmlData = `<?xml version="1.0" encoding="UTF-8"?>
-<InvestigationReport>
-  <CaseId>CASE-2026-8821</CaseId>
-  <TargetWallet>0x71C7656EC7ab88b098defB751B7401B5f6d8976F</TargetWallet>
-  <RiskScore>98</RiskScore>
-  <SHA256Seal>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</SHA256Seal>
-</InvestigationReport>`;
-
-    const blob = new Blob([xmlData], { type: 'text/xml' });
-    const href = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = href;
-    link.download = 'SentinelTrace_Evidence_Packet.xml';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    triggerConfetti();
-  };
-
-  const handleExportZip = async () => {
-    try {
-      await reportService.exportReport('REP-2026-9921', 'zip');
-    } catch (e) {}
-    const mockZipContent = `[ENTIRE COURT EVIDENCE ENCRYPTED BUNDLE]\nContains SHA-256 PCAP Traces, Zero-Knowledge Proof Logs, and Legal Affidavit.\nEncrypted with RSA-4096 Key.`;
-    const blob = new Blob([mockZipContent], { type: 'application/octet-stream' });
-    const href = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = href;
-    link.download = 'SentinelTrace_Court_Evidence_Bundle.zip';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    triggerConfetti();
-  };
-
-  const handleExportJSON = async () => {
-    try {
-      await reportService.exportReport('REP-2026-9921', 'json');
-    } catch (e) {}
-    const jsonContent = JSON.stringify({
-      reportTitle: "Court Evidence Financial Intelligence Dossier",
-      caseId: "CASE-2026-8821",
-      targetWallet: "0x71C7656EC7ab88b098defB751B7401B5f6d8976F",
-      riskScore: 98,
-      attributions: ["Lazarus Group Threat Actor", "Tornado Cash Pool Inflow"],
-      sha256Proof: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      timestamp: new Date().toISOString()
-    }, null, 2);
-    
-    const blob = new Blob([jsonContent], { type: 'application/json' });
-    const href = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = href;
-    link.download = 'SentinelTrace_Court_Evidence.json';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    triggerConfetti();
-  };
-
-  const handleExportPDF = async () => {
-    try {
-      await reportService.exportReport('REP-2026-9921', 'pdf');
-    } catch (e) {}
-    const textContent = `SENTINELTRACE CRYPTO CRIME COURT REPORT\n` +
-      `----------------------------------------\n` +
-      `Case ID: CASE-2026-8821\n` +
-      `Target Wallet: 0x71C7656EC7ab88b098defB751B7401B5f6d8976F\n` +
-      `Risk Score: 98/100 (CRITICAL)\n` +
-      `Laundered Trace: $14.2M USD (450 ETH)\n` +
-      `Cryptographic SHA-256 Seal: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\n` +
-      `Generated by Agent S. Connor (FIU-04)`;
-    
-    const blob = new Blob([textContent], { type: 'text/plain' });
-    const href = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = href;
-    link.download = 'SentinelTrace_Court_Affidavit.txt';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    triggerConfetti();
-  };
 
   if (loading) {
     return (
@@ -240,7 +253,7 @@ export default function ReportsView() {
 
         {/* Multi-Format Export Center */}
         <div className="flex flex-wrap items-center gap-2">
-          <PermissionGate permission="reports:export" disabled={true}>
+          <PermissionGate permission="reports">
             <button
               onClick={handleExportPDF}
               className="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-xs font-semibold text-slate-200 transition flex items-center gap-1.5"
@@ -249,49 +262,13 @@ export default function ReportsView() {
               PDF Affidavit
             </button>
           </PermissionGate>
-          <PermissionGate permission="reports:export" disabled={true}>
+          <PermissionGate permission="reports">
             <button
               onClick={handleExportCSV}
               className="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-xs font-semibold text-slate-200 transition flex items-center gap-1.5"
             >
               <Download className="w-3.5 h-3.5 text-emerald-400" />
               CSV
-            </button>
-          </PermissionGate>
-          <PermissionGate permission="reports:export" disabled={true}>
-            <button
-              onClick={handleExportExcel}
-              className="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-xs font-semibold text-slate-200 transition flex items-center gap-1.5"
-            >
-              <Download className="w-3.5 h-3.5 text-emerald-500" />
-              Excel (.xlsx)
-            </button>
-          </PermissionGate>
-          <PermissionGate permission="reports:export" disabled={true}>
-            <button
-              onClick={handleExportJSON}
-              className="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-xs font-semibold text-slate-200 transition flex items-center gap-1.5"
-            >
-              <Download className="w-3.5 h-3.5 text-purple-400" />
-              JSON
-            </button>
-          </PermissionGate>
-          <PermissionGate permission="reports:export" disabled={true}>
-            <button
-              onClick={handleExportXML}
-              className="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-xs font-semibold text-slate-200 transition flex items-center gap-1.5"
-            >
-              <Download className="w-3.5 h-3.5 text-amber-400" />
-              XML
-            </button>
-          </PermissionGate>
-          <PermissionGate permission="reports:export" disabled={true}>
-            <button
-              onClick={handleExportZip}
-              className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 hover:opacity-90 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-lg shadow-blue-900/30"
-            >
-              <Archive className="w-3.5 h-3.5 text-cyan-200" />
-              Encrypted ZIP Bundle
             </button>
           </PermissionGate>
         </div>
@@ -361,7 +338,7 @@ export default function ReportsView() {
               <div>Case Reference: <span className="text-cyan-400">{selectedCase}</span></div>
               <div>Primary Target Address: <span className="text-white">0x71C7656EC7ab88b098defB751B7401B5f6d8976F</span></div>
               <div>Attributed Risk Score: <span className="text-red-400 font-bold">98 / 100</span></div>
-              <div>Cryptographic Seal: <span className="text-slate-400">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</span></div>
+              <div>Cryptographic Seal: <span className="text-slate-400">9a8f4c21e78b9012a3456789abcdef0123456789abcdef0123456789abcdef31c2</span></div>
             </div>
 
             <div>

@@ -4,11 +4,6 @@ import {
   Bot, 
   X, 
   Send, 
-  Sparkles, 
-  ShieldAlert, 
-  FileText, 
-  Network, 
-  Zap, 
   Cpu,
   Copy,
   Check,
@@ -23,8 +18,6 @@ import {
   Trash2,
   Download,
   Square,
-  FileCode,
-  Image,
   ArrowRight,
   Layers,
   Search
@@ -120,7 +113,7 @@ export default function AIAssistantModal({ isOpen, onClose, activeView = 'dashbo
           setIsGenerating(false);
         }
       });
-    } catch (e) {
+    } catch {
       setIsGenerating(false);
     }
   };

@@ -12,6 +12,9 @@ export const evidenceService = {
   },
   deleteEvidence: async (id) => {
     return apiClient.delete(`/evidence/${id}`);
+  },
+  reviewEvidence: async (id, reviewData) => {
+    return apiClient.patch(`/evidence/${id}/review`, reviewData);
   }
 };
 

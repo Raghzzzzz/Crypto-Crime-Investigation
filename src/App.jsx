@@ -7,6 +7,7 @@ import GlobalSearchModal from './components/modals/GlobalSearchModal';
 import FeedbackModal from './components/modals/FeedbackModal';
 import ChangePasswordModal from './components/modals/ChangePasswordModal';
 import ToastContainer from './components/common/ToastContainer';
+import Loader from './components/common/Loader';
 import AppRoutes from './routes/AppRoutes';
 import { AuthProvider } from './contexts/AuthContext';
 import { LanguageProvider } from './contexts/LanguageContext';
@@ -15,28 +16,43 @@ import LoginView from './views/LoginView';
 import { getDefaultRouteForRole, canAccessView } from './config/rbacConfig';
 
 function MainAppContent() {
-  const { user, userRole, isAuthenticated } = useAuth();
+  const { user, userRole, isAuthenticated, isLoading } = useAuth();
   const [activeView, setActiveView] = useState(() => {
+    const savedActiveView = localStorage.getItem('sentinel_active_view');
     const storedUser = localStorage.getItem('sentinel_user');
+    let parsedUser = null;
     if (storedUser) {
       try {
-        const parsed = JSON.parse(storedUser);
-        if (parsed?.role) {
-          return getDefaultRouteForRole(parsed.role);
-        }
-      } catch (e) {}
+        parsedUser = JSON.parse(storedUser);
+      } catch {
+        // ignore JSON parse error
+      }
+    }
+    if (savedActiveView && parsedUser && canAccessView(parsedUser, savedActiveView)) {
+      return savedActiveView;
+    }
+    if (parsedUser?.role) {
+      return getDefaultRouteForRole(parsedUser.role);
     }
     return '/investigator/dashboard';
   });
 
-  // Sync / validate activeView when user authenticates or switches role
+  // Save activeView in localStorage on every navigation so reloads and updates preserve current view
+  useEffect(() => {
+    if (activeView) {
+      localStorage.setItem('sentinel_active_view', activeView);
+    }
+  }, [activeView]);
+
+  // Sync / validate activeView only if user clearance changes or route is strictly forbidden
   useEffect(() => {
     if (isAuthenticated && user) {
-      if (!canAccessView(user, activeView) || activeView === 'dashboard') {
+      if (!canAccessView(user, activeView)) {
         setActiveView(getDefaultRouteForRole(user.role));
       }
     }
   }, [isAuthenticated, user, userRole]);
+
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
   const [isAIAssistantOpen, setIsAIAssistantOpen] = useState(false);
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
@@ -69,6 +85,7 @@ function MainAppContent() {
       transports: ['websocket', 'polling']
     });
 
+    // Real-Time Socket.io WebSockets Listener
     socket.on('connect', () => {
       console.log('[WebSocket Client] Connected to SENTINELTRACE Real-Time Stream Engine');
     });
@@ -83,6 +100,54 @@ function MainAppContent() {
       });
     });
 
+    socket.on('inbox:new_item', (data) => {
+      triggerToast({
+        id: Date.now(),
+        type: 'info',
+        title: `Taskforce Inbox: ${data.type?.replace(/_/g, ' ') || 'New Notification'}`,
+        message: data.message || 'You have received a new case invitation or update.',
+        time: 'Just now'
+      });
+      window.dispatchEvent(new CustomEvent('sentinel-inbox-sync'));
+    });
+
+    socket.on('inbox:updated', () => {
+      window.dispatchEvent(new CustomEvent('sentinel-inbox-sync'));
+    });
+
+    socket.on('case:team_updated', (data) => {
+      triggerToast({
+        id: Date.now(),
+        type: 'success',
+        title: 'Taskforce Membership Updated',
+        message: data.user ? `${data.user.name} joined the case docket team.` : 'Case team structure updated.',
+        time: 'Just now'
+      });
+      window.dispatchEvent(new CustomEvent('sentinel-case-sync'));
+      window.dispatchEvent(new CustomEvent('sentinel-inbox-sync'));
+    });
+
+    socket.on('case:timeline_event', (data) => {
+      window.dispatchEvent(new CustomEvent('sentinel-timeline-sync', { detail: data }));
+      window.dispatchEvent(new CustomEvent('sentinel-case-sync'));
+    });
+
+    socket.on('case:discussion_message', (data) => {
+      window.dispatchEvent(new CustomEvent('sentinel-discussion-sync', { detail: data }));
+    });
+
+    socket.on('evidence:reviewed', (data) => {
+      triggerToast({
+        id: Date.now(),
+        type: data.status === 'VERIFIED' ? 'success' : 'critical',
+        title: `Evidence ${data.status === 'VERIFIED' ? 'Approved' : 'Reviewed'}`,
+        message: `Exhibit ${data.exhibitNumber || data.fileName || ''} reviewed with status ${data.status}.`,
+        time: 'Just now'
+      });
+      window.dispatchEvent(new CustomEvent('sentinel-evidence-sync'));
+      window.dispatchEvent(new CustomEvent('sentinel-case-sync'));
+    });
+
     return () => {
       socket.disconnect();
     };
@@ -90,8 +155,23 @@ function MainAppContent() {
 
   useEffect(() => {
     const handleToggleSearch = () => setIsSearchModalOpen(prev => !prev);
+    const handleKeyDown = (e) => {
+      if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) {
+        e.preventDefault();
+        setIsSearchModalOpen(prev => !prev);
+      }
+    };
+    const handleCustomToast = (e) => {
+      if (e.detail) triggerToast(e.detail);
+    };
+    window.addEventListener('keydown', handleKeyDown);
     window.addEventListener('toggle-search-modal', handleToggleSearch);
-    return () => window.removeEventListener('toggle-search-modal', handleToggleSearch);
+    window.addEventListener('sentinel-toast', handleCustomToast);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('toggle-search-modal', handleToggleSearch);
+      window.removeEventListener('sentinel-toast', handleCustomToast);
+    };
   }, []);
 
   const triggerToast = (toastObj) => {
@@ -105,6 +185,16 @@ function MainAppContent() {
     setToasts(prev => prev.filter(t => t.id !== id));
   };
 
+  // If initial session hydration is running, show full-screen loader
+  if (isLoading) {
+    return (
+      <div className="min-h-screen w-full bg-[#0B0F17] flex items-center justify-center p-6">
+        <Loader text="Verifying Cryptographic Session & Credentials..." />
+      </div>
+    );
+  }
+
+  // If unauthenticated, render LoginView
   if (!isAuthenticated) {
     return (
       <LoginView 

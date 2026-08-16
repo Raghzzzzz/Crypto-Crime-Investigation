@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import useAuth from '../../hooks/useAuth';
 import { useLanguage } from '../../contexts/LanguageContext';
+import inboxService from '../../services/inboxService';
 import { 
   Search, 
   Bell, 
@@ -16,7 +17,9 @@ import {
   ChevronDown,
   LogOut,
   Settings,
-  Key
+  Key,
+  Inbox,
+  ArrowRight
 } from 'lucide-react';
 
 export default function Navbar({ onOpenSearchModal, onOpenAIAssistant, onOpenChangePassword, onTriggerToast, isSidebarCollapsed, themeMode = 'dark', onToggleTheme, onNavigate }) {
@@ -25,16 +28,46 @@ export default function Navbar({ onOpenSearchModal, onOpenAIAssistant, onOpenCha
   const [showNotifications, setShowNotifications] = useState(false);
   const [showProfileMenu, setShowProfileMenu] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(true);
+  const [inboxUnread, setInboxUnread] = useState(0);
+  const [inboxPreview, setInboxPreview] = useState([]);
   const [notifications, setNotifications] = useState([
     { id: 1, title: 'Tornado Cash Inflow Flagged', text: '450 ETH transferred to target wallet 0x71C7...976F', time: '4 mins ago', severity: 'CRITICAL', read: false },
     { id: 2, title: 'Sanctioned Entity Match', text: 'OFAC Address matched in transaction block #21940112', time: '18 mins ago', severity: 'HIGH', read: false },
     { id: 3, title: 'GraphSAGE Retraining Complete', text: 'Model weights updated with 98.4% precision accuracy', time: '1 hour ago', severity: 'LOW', read: true },
   ]);
 
-  const unreadCount = notifications.filter(n => !n.read).length;
+  const loadInboxCount = useCallback(async () => {
+    if (userRole === 'ADMIN') return;
+    try {
+      const res = await inboxService.getInbox({ unreadOnly: 'true', limit: 5 });
+      const payload = res?.data || res || {};
+      const items = Array.isArray(payload.items) ? payload.items : (Array.isArray(payload) ? payload : []);
+      setInboxPreview(items);
+      setInboxUnread(typeof payload.unreadCount === 'number' ? payload.unreadCount : items.length);
+    } catch {
+      // Graceful fallback
+    }
+  }, [userRole]);
 
-  const handleMarkAllRead = () => {
+  useEffect(() => {
+    loadInboxCount();
+    const handleSync = () => loadInboxCount();
+    window.addEventListener('sentinel-inbox-sync', handleSync);
+    return () => window.removeEventListener('sentinel-inbox-sync', handleSync);
+  }, [loadInboxCount]);
+
+  const unreadCount = (notifications.filter(n => !n.read).length) + inboxUnread;
+
+  const handleMarkAllRead = async () => {
     setNotifications(notifications.map(n => ({ ...n, read: true })));
+    if (userRole !== 'ADMIN') {
+      try {
+        await inboxService.markAllAsRead();
+        setInboxUnread(0);
+      } catch {
+        // noop
+      }
+    }
   };
 
   const handleDismiss = (id) => {
@@ -154,6 +187,33 @@ export default function Navbar({ onOpenSearchModal, onOpenAIAssistant, onOpenCha
 
               {/* Alert List */}
               <div className="space-y-2 max-h-72 overflow-y-auto">
+                {/* Inbox Unread Invitations Preview */}
+                {inboxPreview.length > 0 && userRole !== 'ADMIN' && (
+                  <div className="pb-2 mb-2 border-b border-slate-800 space-y-1.5">
+                    <span className="text-[10px] font-mono text-cyan-400 font-bold uppercase tracking-wider flex items-center gap-1">
+                      <Inbox className="w-3 h-3" /> Case Invitations & Requests
+                    </span>
+                    {inboxPreview.map((item) => (
+                      <div
+                        key={item.id}
+                        onClick={() => {
+                          setShowNotifications(false);
+                          if (onNavigate) onNavigate('inbox');
+                        }}
+                        className="p-2.5 rounded-xl bg-cyan-950/40 border border-cyan-800/80 hover:border-cyan-500 cursor-pointer text-xs transition"
+                      >
+                        <div className="flex items-center justify-between text-[11px] font-bold text-white mb-0.5">
+                          <span className="text-cyan-300 font-mono">{item.caseNumber || 'CASE'}</span>
+                          <span className="text-[9px] px-1.5 py-0.2 rounded bg-cyan-900 text-cyan-200">
+                            {item.priority || 'CRITICAL'}
+                          </span>
+                        </div>
+                        <p className="text-[11px] text-slate-300 truncate">{item.message}</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
                 {notifications.map((item) => (
                   <div
                     key={item.id}
@@ -181,6 +241,21 @@ export default function Navbar({ onOpenSearchModal, onOpenAIAssistant, onOpenCha
                   </div>
                 ))}
               </div>
+
+              {/* View Full Inbox Action */}
+              {userRole !== 'ADMIN' && (
+                <div className="pt-2 border-t border-slate-800">
+                  <button
+                    onClick={() => {
+                      setShowNotifications(false);
+                      if (onNavigate) onNavigate('inbox');
+                    }}
+                    className="w-full py-2 px-3 rounded-xl bg-slate-900 hover:bg-cyan-950/60 border border-slate-800 hover:border-cyan-700 text-cyan-400 text-xs font-semibold font-mono transition flex items-center justify-center gap-1.5"
+                  >
+                    <Inbox className="w-3.5 h-3.5" /> Open Investigation Inbox <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              )}
             </div>
           )}
         </div>

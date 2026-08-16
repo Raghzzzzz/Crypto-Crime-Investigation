@@ -66,7 +66,7 @@ async function callRpc(method, params = []) {
 /**
  * Fetch Live ETH Balance & Wallet Details
  */
-export const getWalletInfo = async (address, options = {}) => {
+export const getWalletInfo = async (address, _options = {}) => {
   const cleanAddress = address?.trim();
   if (!isValidAddress(cleanAddress)) {
     throw new Error('Invalid Ethereum wallet address format (must be 0x followed by 40 hex characters).');
@@ -125,6 +125,7 @@ export const getTransactionHistory = async (address, options = {}) => {
   try {
     const res = await api.get(ETHEREUM_BASE_URL, {
       params: {
+        chainid: 1,
         module: 'account',
         action: 'txlist',
         address: cleanAddress,
@@ -156,7 +157,9 @@ export const getTransactionHistory = async (address, options = {}) => {
       setCache(cacheKey, history);
       return history;
     }
-  } catch (e) {}
+  } catch {
+    // Graceful fallback to cached stream
+  }
 
   // Production Fallback Stream for address
   const fallbackHistory = [

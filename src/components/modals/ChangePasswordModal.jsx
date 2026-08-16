@@ -7,9 +7,7 @@ import {
   Lock, 
   Eye, 
   EyeOff, 
-  CheckCircle2, 
-  AlertTriangle,
-  ShieldCheck
+  AlertTriangle 
 } from 'lucide-react';
 
 export default function ChangePasswordModal({ isOpen, onClose, onTriggerToast }) {

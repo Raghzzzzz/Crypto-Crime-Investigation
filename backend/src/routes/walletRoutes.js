@@ -1,20 +1,15 @@
 import express from 'express';
-import { 
-  getWalletInfo, 
-  getWalletTransactions, 
-  getWalletLabels, 
-  trackWallet 
-} from '../controllers/walletController.js';
-import { authenticateToken, investigativeAccessGuard } from '../middleware/authMiddleware.js';
+import { getWalletByAddress, getWalletHistory } from '../controllers/walletController.js';
+import { authenticateToken, requireAuth, authorize, investigativeAccessGuard } from '../middleware/authMiddleware.js';
+import { PERMISSIONS } from '../config/rbacConfig.js';
 
 const router = express.Router();
 
 router.use(authenticateToken);
-router.use(investigativeAccessGuard);
+router.use(requireAuth);
+router.use(investigativeAccessGuard); // Zero Trust: Admins strictly blocked
 
-router.get('/:address', getWalletInfo);
-router.get('/:address/transactions', getWalletTransactions);
-router.get('/:address/labels', getWalletLabels);
-router.post('/track', trackWallet);
+router.get('/:address', authorize(PERMISSIONS.WALLET_INVESTIGATION), getWalletByAddress);
+router.get('/:address/history', authorize(PERMISSIONS.WALLET_INVESTIGATION), getWalletHistory);
 
 export default router;

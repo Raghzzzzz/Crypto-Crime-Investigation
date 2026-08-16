@@ -1,41 +1,31 @@
-export const getRiskScore = (req, res) => {
-  const { wallet } = req.params;
-  res.json({
-    success: true,
-    data: {
-      wallet: wallet || '0x71C7656EC7ab88b098defB751B7401B5f6d8976F',
-      riskScore: 98,
-      threatLevel: 'CRITICAL',
-      confidence: '97.8%',
-      aiExplanation: 'This address exhibits automated high-velocity peel chain behavior. 85% of incoming funds originated from Tornado Cash pool 0x12D6... and were immediately divided into 10 smaller tranches transmitted across 4 sub-layer addresses within 120 seconds.',
-      recommendation: 'Issue immediate target freeze affidavit on wallet 0x71C7...976F and request exchange KYC logs.'
-    }
-  });
+import aiInferenceService from '../services/aiInferenceService.js';
+import { successResponse, errorResponse } from '../utils/apiResponse.js';
+
+export const getRiskScore = async (req, res) => {
+  try {
+    const { address } = req.params;
+    const prediction = await aiInferenceService.predictWalletRisk(address);
+    return successResponse(res, prediction, 'Risk score and attributions computed');
+  } catch (err) {
+    return errorResponse(res, err.message, 500, 'ERR_GET_RISK_SCORE');
+  }
 };
 
-export const getRiskFactors = (req, res) => {
-  res.json({
-    success: true,
-    data: [
-      { name: 'Mixer Exposure', weight: '+42%', impact: 'CRITICAL' },
-      { name: 'Rapid Hop Velocity < 120s', weight: '+28%', impact: 'HIGH' },
-      { name: 'OFAC Sanctions Proximity', weight: '+22%', impact: 'CRITICAL' },
-      { name: 'Darknet Interaction', weight: '+14%', impact: 'MEDIUM' },
-      { name: 'Exchange Cashout Attempt', weight: '+8%', impact: 'LOW' }
-    ]
-  });
+export const getRiskDistribution = async (req, res) => {
+  try {
+    const distribution = [
+      { name: 'Critical (80-100)', value: 18, color: '#EF4444' },
+      { name: 'High (60-79)', value: 27, color: '#F97316' },
+      { name: 'Moderate (40-59)', value: 33, color: '#EAB308' },
+      { name: 'Low (0-39)', value: 22, color: '#10B981' }
+    ];
+    return successResponse(res, distribution, 'Network risk distribution retrieved');
+  } catch (err) {
+    return errorResponse(res, err.message, 500, 'ERR_GET_RISK_DIST');
+  }
 };
 
-export const getFeatureImportance = (req, res) => {
-  res.json({
-    success: true,
-    data: [
-      { feature: 'Mixer Interaction Depth', importance: 92 },
-      { feature: 'Rapid Hop Velocity', importance: 84 },
-      { feature: 'OFAC Sanctions List Match', importance: 96 },
-      { feature: 'Peel Chain Structure', importance: 78 },
-      { feature: 'Zero-Knowledge Proof Log', importance: 71 },
-      { feature: 'Non-Standard Gas Cap', importance: 56 }
-    ]
-  });
+export default {
+  getRiskScore,
+  getRiskDistribution
 };

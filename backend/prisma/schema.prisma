@@ -7,65 +7,195 @@ generator client {
   provider = "prisma-client-js"
 }
 
+enum Role {
+  ADMIN
+  SENIOR_INVESTIGATOR
+  JUNIOR_INVESTIGATOR
+  ANALYST
+}
+
+enum RiskLevel {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum CaseStatus {
+  ACTIVE
+  UNDER_INVESTIGATION
+  LEGAL_HOLD
+  PENDING_SUBPOENA
+  CLOSED
+}
+
+enum EvidenceStatus {
+  VERIFIED
+  UNDER_REVIEW
+  LEGAL_HOLD
+  ARCHIVED
+}
+
 model User {
-  id           String   @id @default(uuid())
-  employeeId   String   @unique
-  badgeNumber  String   @unique
+  id           String      @id @default(uuid())
+  employeeId   String      @unique
+  badgeNumber  String      @unique
   name         String
-  email        String   @unique
+  email        String      @unique
   passwordHash String
   phone        String?
-  department   String   @default("Federal Cyber Command")
-  agency       String   @default("INTERPOL")
-  country      String   @default("USA")
-  role         String   @default("JUNIOR_INVESTIGATOR")
-  status       String   @default("Active")
+  department   String      @default("Federal Cyber Command")
+  agency       String      @default("INTERPOL")
+  country      String      @default("USA")
+  role         Role        @default(JUNIOR_INVESTIGATOR)
+  status       String      @default("Active")
   avatar       String?
-  createdBy    String?  @default("System Administrator")
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  createdBy    String?     @default("System Administrator")
+  isDeleted    Boolean     @default(false)
+  deletedAt    DateTime?
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+  
   auditLogs    AuditLog[]
+  assignedCases Case[]     @relation("AssignedAgent")
+  sessions     Session[]
+
+  @@index([email])
+  @@index([role])
+  @@index([isDeleted])
+}
+
+model Session {
+  id           String    @id @default(uuid())
+  userId       String
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  refreshToken String    @unique
+  device       String?
+  ipAddress    String?
+  userAgent    String?
+  isRevoked    Boolean   @default(false)
+  expiresAt    DateTime
+  createdAt    DateTime  @default(now())
+
+  @@index([userId])
+  @@index([refreshToken])
 }
 
 model Case {
-  id               String   @id @default(uuid())
-  caseNumber       String   @unique
+  id               String      @id @default(uuid())
+  caseNumber       String      @unique
   title            String
-  description      String
+  description      String?
   targetAddress    String
-  riskLevel        String
-  status           String   @default("Under Investigation")
-  assignedAgent    String
-  illicitVolumeUSD Float    @default(0.0)
-  createdAt        DateTime @default(now())
-  updatedAt        DateTime @updatedAt
+  riskLevel        RiskLevel   @default(HIGH)
+  status           CaseStatus  @default(UNDER_INVESTIGATION)
+  assignedAgentId  String?
+  assignedAgent    User?       @relation("AssignedAgent", fields: [assignedAgentId], references: [id])
+  illicitVolumeUSD Float       @default(0.0)
+  isDeleted        Boolean     @default(false)
+  deletedAt        DateTime?
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
+
   evidenceItems    Evidence[]
+  reports          Report[]
+
+  @@index([caseNumber])
+  @@index([targetAddress])
+  @@index([status])
+  @@index([isDeleted])
 }
 
 model Evidence {
-  id              String   @id @default(uuid())
-  exhibitNumber   String   @unique
-  caseId          String
-  case            Case     @relation(fields: [caseId], references: [id])
-  fileName        String
-  fileSize        String
-  sha256Hash      String
-  uploadedBy      String
-  verificationUrl String?
-  createdAt       DateTime @default(now())
+  id               String          @id @default(uuid())
+  exhibitNumber    String          @unique
+  caseId           String
+  case             Case            @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  fileName         String
+  fileSize         String?         @default("1.0 MB")
+  sha256Hash       String          @unique
+  digitalSignature String?
+  status           EvidenceStatus  @default(VERIFIED)
+  uploadedBy       String
+  verificationUrl  String?
+  isDeleted        Boolean         @default(false)
+  deletedAt        DateTime?
+  createdAt        DateTime        @default(now())
+
+  @@index([caseId])
+  @@index([sha256Hash])
+  @@index([isDeleted])
+}
+
+model Report {
+  id               String    @id @default(uuid())
+  reportNumber     String    @unique
+  caseId           String?
+  case             Case?     @relation(fields: [caseId], references: [id])
+  classification   String    @default("RESTRICTED / COURT-ADMISSIBLE")
+  jurisdiction     String    @default("INTERPOL / EU-FIU")
+  generatedBy      String
+  reportDigest     String
+  digitalSignature String
+  qrVerificationUrl String?
+  createdAt        DateTime  @default(now())
+
+  @@index([reportNumber])
+  @@index([caseId])
 }
 
 model AuditLog {
   id         String   @id @default(uuid())
   userId     String?
-  user       User?    @relation(fields: [userId], references: [id])
+  user       User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
   agentName  String
   agentRole  String
   action     String
-  ipAddress  String   @default("192.168.10.42")
-  browser    String   @default("Chrome Cyber Extension (Encrypted VPN)")
+  endpoint   String?
+  method     String?
+  ipAddress  String   @default("127.0.0.1")
+  browser    String   @default("Sentinel Cyber Browser Extension")
   status     String   @default("Success")
+  reason     String?
   timestamp  DateTime @default(now())
+
+  @@index([agentName])
+  @@index([agentRole])
+  @@index([timestamp])
+  @@index([status])
+}
+
+model WalletEntity {
+  id               String     @id @default(uuid())
+  address          String     @unique
+  chain            String     @default("Ethereum")
+  riskScore        Float      @default(0.0)
+  riskCategory     String     @default("LOW")
+  balance          String?
+  totalVolumeUSD   Float      @default(0.0)
+  isContract       Boolean    @default(false)
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
+
+  @@index([address])
+  @@index([riskScore])
+}
+
+model TransactionEntity {
+  id               String     @id @default(uuid())
+  hash             String     @unique
+  chain            String     @default("Ethereum")
+  fromAddress      String
+  toAddress        String
+  valueUSD         Float      @default(0.0)
+  methodSignature  String?
+  flaggedPattern   String?
+  riskScore        Float      @default(0.0)
+  timestamp        DateTime   @default(now())
+
+  @@index([hash])
+  @@index([fromAddress])
+  @@index([toAddress])
 }
 
 model Setting {
@@ -73,4 +203,20 @@ model Setting {
   key          String   @unique
   value        String
   updatedAt    DateTime @updatedAt
+
+  @@index([key])
+}
+
+model Feedback {
+  id           String   @id @default(uuid())
+  name         String
+  email        String
+  category     String
+  message      String
+  rating       Int      @default(5)
+  status       String   @default("New")
+  createdAt    DateTime @default(now())
+
+  @@index([category])
+  @@index([status])
 }

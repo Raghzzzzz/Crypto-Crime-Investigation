@@ -1,45 +1,35 @@
-let settingsStore = {
-  theme: 'dark',
-  language: 'en',
-  timezone: 'UTC',
-  twoFactor: true,
-  etherscanKey: 'ETH_API_KEY_8829910029381029381',
-  bitcoinKey: 'BTC_NODE_KEY_99201928471029',
-  notifications: {
-    email: true,
-    push: true,
-    investigationAlerts: true,
-    reportNotifications: true
-  },
-  health: {
-    blockchainRpc: 'UP (14ms)',
-    postgresDb: 'UP (4ms)',
-    neo4jGraph: 'UP (8ms)',
-    aiEngine: 'UP (32ms)'
+import dbService from '../services/dbService.js';
+import auditService from '../services/auditService.js';
+import { successResponse, errorResponse } from '../utils/apiResponse.js';
+
+export const getSettings = async (req, res) => {
+  try {
+    const settings = await dbService.getSettings();
+    return successResponse(res, settings, 'Platform settings retrieved');
+  } catch (err) {
+    return errorResponse(res, err.message, 500, 'ERR_GET_SETTINGS');
   }
 };
 
-export const getSettings = (req, res) => {
-  res.json({ success: true, data: settingsStore });
+export const updateSettings = async (req, res) => {
+  try {
+    const newSettings = req.body;
+    const updated = await dbService.updateSettings(newSettings);
+
+    await auditService.log({
+      agentName: req.user ? req.user.name : 'Administrator',
+      agentRole: req.user ? req.user.role : 'ADMIN',
+      action: 'PLATFORM_SETTINGS_UPDATED',
+      ipAddress: req.ip
+    });
+
+    return successResponse(res, updated, 'Platform settings updated');
+  } catch (err) {
+    return errorResponse(res, err.message, 500, 'ERR_UPDATE_SETTINGS');
+  }
 };
 
-export const updateSettings = (req, res) => {
-  settingsStore = { ...settingsStore, ...req.body };
-  res.json({ success: true, data: settingsStore, message: 'Settings updated successfully' });
-};
-
-export const updateTheme = (req, res) => {
-  const { theme } = req.body;
-  if (theme) settingsStore.theme = theme;
-  res.json({ success: true, theme: settingsStore.theme });
-};
-
-export const updateSecurity = (req, res) => {
-  const { twoFactor } = req.body;
-  if (typeof twoFactor === 'boolean') settingsStore.twoFactor = twoFactor;
-  res.json({ success: true, twoFactor: settingsStore.twoFactor });
-};
-
-export const updateSession = (req, res) => {
-  res.json({ success: true, message: 'Session configuration updated' });
+export default {
+  getSettings,
+  updateSettings
 };

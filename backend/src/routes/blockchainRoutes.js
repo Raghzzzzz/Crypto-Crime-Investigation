@@ -1,20 +1,16 @@
 import express from 'express';
-import { 
-  getLatestBlocks, 
-  getBlockDetails, 
-  getGasOracle, 
-  getChainHealth 
-} from '../controllers/blockchainController.js';
-import { authenticateToken, investigativeAccessGuard } from '../middleware/authMiddleware.js';
+import { getLiveBlocks, getSupportedChains, getVerifiedContracts } from '../controllers/blockchainController.js';
+import { authenticateToken, requireAuth, authorize, investigativeAccessGuard } from '../middleware/authMiddleware.js';
+import { PERMISSIONS } from '../config/rbacConfig.js';
 
 const router = express.Router();
 
 router.use(authenticateToken);
-router.use(investigativeAccessGuard);
+router.use(requireAuth);
+router.use(investigativeAccessGuard); // Zero Trust: Admins strictly blocked
 
-router.get('/blocks', getLatestBlocks);
-router.get('/blocks/:height', getBlockDetails);
-router.get('/gas', getGasOracle);
-router.get('/health', getChainHealth);
+router.get('/blocks', authorize(PERMISSIONS.BLOCKCHAIN_EXPLORER), getLiveBlocks);
+router.get('/chains', authorize(PERMISSIONS.BLOCKCHAIN_EXPLORER), getSupportedChains);
+router.get('/contracts', authorize(PERMISSIONS.BLOCKCHAIN_EXPLORER), getVerifiedContracts);
 
 export default router;

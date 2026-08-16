@@ -1,11 +1,22 @@
-export function errorHandler(err, req, res, next) {
-  console.error('API Exception Encountered:', err);
+import { errorResponse } from '../utils/apiResponse.js';
+import logger from '../utils/logger.js';
 
-  const statusCode = err.statusCode || 500;
-  res.status(statusCode).json({
-    status: 'error',
-    message: err.message || 'Internal Enterprise Server Error',
-    timestamp: new Date().toISOString(),
-    requestId: `REQ-${Math.floor(100000 + Math.random() * 900000)}`
+/**
+ * SentinelTrace AI - Centralized Global Error Handler Middleware
+ */
+export function errorHandler(err, req, res, next) {
+  logger.error(`[Unhandled Exception] ${err.message}`, {
+    stack: err.stack,
+    url: req.originalUrl,
+    method: req.method,
+    ip: req.ip
   });
+
+  const statusCode = err.statusCode || (res.statusCode >= 400 ? res.statusCode : 500);
+  const errorCode = err.code || 'ERR_INTERNAL_SERVER';
+  const message = err.message || 'An unexpected error occurred in SentinelTrace Forensic Core.';
+
+  return errorResponse(res, message, statusCode, errorCode, process.env.NODE_ENV === 'development' ? err.stack : null);
 }
+
+export default errorHandler;

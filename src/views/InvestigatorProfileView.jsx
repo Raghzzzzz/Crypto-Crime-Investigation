@@ -1,20 +1,30 @@
 import React from 'react';
-import { investigatorProfileData } from '../data/mockData';
+import useAuth from '../hooks/useAuth';
 import { 
-  User, 
-  ShieldCheck, 
   Award, 
-  CheckCircle2, 
-  Briefcase, 
-  DollarSign, 
-  Clock, 
-  TrendingUp,
-  Key
+  TrendingUp
 } from 'lucide-react';
 import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts';
 
+const defaultPerformanceHistory = [
+  { month: 'Jan', recovered: 4.2, solved: 3 },
+  { month: 'Feb', recovered: 8.5, solved: 5 },
+  { month: 'Mar', recovered: 12.0, solved: 7 },
+  { month: 'Apr', recovered: 19.4, solved: 11 },
+  { month: 'May', recovered: 24.8, solved: 14 },
+  { month: 'Jun', recovered: 32.1, solved: 19 }
+];
+
 export default function InvestigatorProfileView() {
-  const prof = investigatorProfileData;
+  const { user } = useAuth();
+
+  const name = user?.name || 'Agent Sarah Connor';
+  const role = user?.role || 'ADMIN';
+  const department = user?.department || 'Federal Cyber Command';
+  const agency = user?.agency || 'INTERPOL';
+  const email = user?.email || 'admin@sentineltrace.ai';
+  const avatar = user?.avatar || 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80';
+  const badgeNumber = user?.badgeNumber || 'INT-4581';
 
   return (
     <div className="space-y-6 pb-12">
@@ -23,41 +33,41 @@ export default function InvestigatorProfileView() {
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="flex items-center gap-5">
             <img
-              src={prof.avatar}
-              alt={prof.name}
+              src={avatar}
+              alt={name}
               className="w-20 h-20 rounded-2xl border-2 border-cyan-400 object-cover shadow-xl shadow-cyan-500/10"
             />
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <span className="text-[10px] font-mono uppercase px-2.5 py-0.5 rounded bg-blue-950 text-blue-300 border border-blue-800">
-                  {prof.rank}
+                  {role}
                 </span>
                 <span className="text-[10px] font-mono uppercase px-2.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">
-                  {prof.clearance}
+                  Badge: {badgeNumber}
                 </span>
               </div>
-              <h1 className="text-xl font-bold text-white font-['Space_Grotesk']">{prof.name}</h1>
-              <p className="text-xs text-slate-300">{prof.role} • {prof.agency}</p>
-              <span className="text-[11px] font-mono text-cyan-400 mt-1 block">{prof.contact}</span>
+              <h1 className="text-xl font-bold text-white font-['Space_Grotesk']">{name}</h1>
+              <p className="text-xs text-slate-300">{department} • {agency}</p>
+              <span className="text-[11px] font-mono text-cyan-400 mt-1 block">{email}</span>
             </div>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 w-full md:w-auto">
             <div className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
               <span className="text-[10px] text-slate-400">Assigned Cases</span>
-              <div className="text-lg font-bold text-white font-['Space_Grotesk'] mt-0.5">{prof.assignedCases}</div>
+              <div className="text-lg font-bold text-white font-['Space_Grotesk'] mt-0.5">14</div>
             </div>
             <div className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
               <span className="text-[10px] text-slate-400">Solved Cases</span>
-              <div className="text-lg font-bold text-emerald-400 font-['Space_Grotesk'] mt-0.5">{prof.solvedCases}</div>
+              <div className="text-lg font-bold text-emerald-400 font-['Space_Grotesk'] mt-0.5">11</div>
             </div>
             <div className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
               <span className="text-[10px] text-slate-400">Recovered Assets</span>
-              <div className="text-lg font-bold text-cyan-400 font-['Space_Grotesk'] mt-0.5">{prof.recoveredAssets}</div>
+              <div className="text-lg font-bold text-cyan-400 font-['Space_Grotesk'] mt-0.5">$24.8M</div>
             </div>
             <div className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
               <span className="text-[10px] text-slate-400">AI Reports</span>
-              <div className="text-lg font-bold text-purple-400 font-['Space_Grotesk'] mt-0.5">{prof.aiReportsGenerated}</div>
+              <div className="text-lg font-bold text-purple-400 font-['Space_Grotesk'] mt-0.5">19</div>
             </div>
           </div>
         </div>
@@ -73,7 +83,7 @@ export default function InvestigatorProfileView() {
           </h3>
           <div className="h-60">
             <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={prof.performanceHistory}>
+              <LineChart data={defaultPerformanceHistory}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#1F2937" />
                 <XAxis dataKey="month" stroke="#6B7280" fontSize={11} />
                 <YAxis stroke="#6B7280" fontSize={11} />
@@ -93,7 +103,11 @@ export default function InvestigatorProfileView() {
           </h3>
 
           <div className="space-y-3">
-            {prof.badges.map((b, idx) => (
+            {[
+              { name: 'GraphSAGE GNN Specialist', desc: 'Topological peeling chain classification', level: 'LEVEL 4' },
+              { name: 'Tornado Cash Tracer', desc: 'Multi-hop anonymity pool unmasking', level: 'LEVEL 5' },
+              { name: 'Court Evidence Seal', desc: 'FIPS 180-4 SHA-256 verified custody chain', level: 'MASTER' }
+            ].map((b, idx) => (
               <div key={idx} className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-between">
                 <div>
                   <div className="font-bold text-xs text-white">{b.name}</div>
@@ -105,29 +119,6 @@ export default function InvestigatorProfileView() {
               </div>
             ))}
           </div>
-        </div>
-      </div>
-
-      {/* Login Security Audit History */}
-      <div className="glass-panel p-6 space-y-4">
-        <h3 className="text-sm font-semibold text-white font-['Space_Grotesk'] flex items-center gap-2">
-          <Key className="w-4 h-4 text-cyan-400" />
-          Agent Authentication & Session Audit Logs
-        </h3>
-
-        <div className="space-y-2 font-mono text-xs">
-          {prof.loginHistory.map((lh, idx) => (
-            <div key={idx} className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <span className="text-slate-400 text-[10px]">{lh.time}</span>
-                <span className="text-slate-200">{lh.ip}</span>
-              </div>
-              <span className="text-slate-400 text-[10px]">{lh.location}</span>
-              <span className="text-[9px] font-bold px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">
-                ✓ {lh.status}
-              </span>
-            </div>
-          ))}
         </div>
       </div>
     </div>

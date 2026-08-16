@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import useAuth from '../hooks/useAuth';
 import authService from '../services/authService';
 import Loader from '../components/common/Loader';
 import CreateUserModal from '../components/modals/CreateUserModal';
@@ -11,23 +10,14 @@ import {
   RefreshCw,
   Search,
   KeyRound,
-  Shield,
   ShieldCheck,
-  ShieldAlert,
-  Power,
   Edit2,
-  Check,
   X,
-  Radio,
-  Filter,
-  SlidersHorizontal,
   Laptop,
-  Clock,
   LogOut
 } from 'lucide-react';
 
 export default function InvestigatorManagementView({ onTriggerToast }) {
-  const { user: currentUser, userRole } = useAuth();
   const [investigators, setInvestigators] = useState([]);
   const [sessions, setSessions] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -51,16 +41,25 @@ export default function InvestigatorManagementView({ onTriggerToast }) {
     setLoading(true);
     setError(null);
     try {
-      const [usersRes, sessionsRes] = await Promise.all([
+      const [usersRes, sessionsRes] = await Promise.allSettled([
         authService.getInvestigators(),
         authService.getActiveSessions()
       ]);
 
-      if (usersRes && usersRes.data) {
-        setInvestigators(usersRes.data);
+      if (usersRes.status === 'fulfilled' && usersRes.value) {
+        const raw = usersRes.value;
+        const userList = Array.isArray(raw) 
+          ? raw 
+          : (raw.data || raw.users || []);
+        setInvestigators(userList);
       }
-      if (sessionsRes && sessionsRes.data) {
-        setSessions(sessionsRes.data);
+
+      if (sessionsRes.status === 'fulfilled' && sessionsRes.value) {
+        const rawSess = sessionsRes.value;
+        const sessionList = Array.isArray(rawSess)
+          ? rawSess
+          : (rawSess.data || rawSess.sessions || []);
+        setSessions(sessionList);
       }
     } catch (err) {
       console.warn('IAM Directory API error:', err.message);
@@ -75,32 +74,39 @@ export default function InvestigatorManagementView({ onTriggerToast }) {
   }, []);
 
   const handleUserCreated = (newUser) => {
-    setInvestigators(prev => [newUser, ...prev]);
+    if (!newUser) return;
+    const userObj = newUser.data || newUser;
+    setInvestigators(prev => {
+      const filtered = prev.filter(u => u.id !== userObj.id && u.employeeId !== userObj.employeeId);
+      return [userObj, ...filtered];
+    });
+    const toastObj = {
+      id: Date.now(),
+      type: 'success',
+      title: 'User Provisioned Successfully',
+      message: `Successfully registered ${userObj.name || userObj.fullName} with role ${userObj.role} [ID: ${userObj.employeeId} | Badge: ${userObj.badgeNumber}]`,
+      time: 'Just now'
+    };
     if (onTriggerToast) {
-      onTriggerToast({
-        id: Date.now(),
-        type: 'success',
-        title: 'User Account Provisioned',
-        message: `Successfully registered ${newUser.name} with role ${newUser.role}`,
-        time: 'Just now'
-      });
+      onTriggerToast(toastObj);
     }
+    window.dispatchEvent(new CustomEvent('sentinel-toast', { detail: toastObj }));
   };
 
   const handleToggleStatus = async (user) => {
     const nextStatus = (user.status || 'Active').toLowerCase() === 'active' ? 'Disabled' : 'Active';
     try {
       await authService.toggleUserStatus(user.id, nextStatus);
-      setInvestigators(prev => prev.map(u => u.id === user.id ? { ...u, status: nextStatus } : u));
-      if (onTriggerToast) {
-        onTriggerToast({
-          id: Date.now(),
-          type: nextStatus === 'Active' ? 'success' : 'warning',
-          title: `Account Status ${nextStatus}`,
-          message: `User ${user.name} is now ${nextStatus}.`,
-          time: 'Just now'
-        });
-      }
+      setInvestigators(prev => prev.map(u => (u.id === user.id || u.employeeId === user.id) ? { ...u, status: nextStatus } : u));
+      const toastObj = {
+        id: Date.now(),
+        type: nextStatus === 'Active' ? 'success' : 'warning',
+        title: `Account Status ${nextStatus}`,
+        message: `User ${user.name} is now ${nextStatus}.`,
+        time: 'Just now'
+      };
+      if (onTriggerToast) onTriggerToast(toastObj);
+      window.dispatchEvent(new CustomEvent('sentinel-toast', { detail: toastObj }));
     } catch (err) {
       alert(`Status toggle failed: ${err.message}`);
     }
@@ -109,16 +115,16 @@ export default function InvestigatorManagementView({ onTriggerToast }) {
   const handleRoleChange = async (user, newRole) => {
     try {
       await authService.assignUserRole(user.id, newRole);
-      setInvestigators(prev => prev.map(u => u.id === user.id ? { ...u, role: newRole } : u));
-      if (onTriggerToast) {
-        onTriggerToast({
-          id: Date.now(),
-          type: 'info',
-          title: 'Role Clearance Updated',
-          message: `Assigned role ${newRole} to ${user.name}`,
-          time: 'Just now'
-        });
-      }
+      setInvestigators(prev => prev.map(u => (u.id === user.id || u.employeeId === user.id) ? { ...u, role: newRole } : u));
+      const toastObj = {
+        id: Date.now(),
+        type: 'info',
+        title: 'Role Clearance Updated',
+        message: `Assigned role ${newRole} to ${user.name}`,
+        time: 'Just now'
+      };
+      if (onTriggerToast) onTriggerToast(toastObj);
+      window.dispatchEvent(new CustomEvent('sentinel-toast', { detail: toastObj }));
     } catch (err) {
       alert(`Role change failed: ${err.message}`);
     }
@@ -129,17 +135,17 @@ export default function InvestigatorManagementView({ onTriggerToast }) {
     if (!editingUser) return;
     try {
       await authService.updateInvestigator(editingUser.id, editingUser);
-      setInvestigators(prev => prev.map(u => u.id === editingUser.id ? editingUser : u));
+      setInvestigators(prev => prev.map(u => (u.id === editingUser.id || u.employeeId === editingUser.id) ? { ...u, ...editingUser } : u));
       setEditingUser(null);
-      if (onTriggerToast) {
-        onTriggerToast({
-          id: Date.now(),
-          type: 'success',
-          title: 'User Profile Updated',
-          message: `Saved changes for ${editingUser.name}`,
-          time: 'Just now'
-        });
-      }
+      const toastObj = {
+        id: Date.now(),
+        type: 'success',
+        title: 'User Profile Updated',
+        message: `Saved changes for ${editingUser.name}`,
+        time: 'Just now'
+      };
+      if (onTriggerToast) onTriggerToast(toastObj);
+      window.dispatchEvent(new CustomEvent('sentinel-toast', { detail: toastObj }));
     } catch (err) {
       alert(`Update failed: ${err.message}`);
     }
@@ -158,18 +164,19 @@ export default function InvestigatorManagementView({ onTriggerToast }) {
     }
     try {
       await authService.adminResetPassword(resetPwdUser.id, newAdminPassword);
+      const userName = resetPwdUser.name;
       setResetPwdUser(null);
       setNewAdminPassword('');
       setConfirmAdminPassword('');
-      if (onTriggerToast) {
-        onTriggerToast({
-          id: Date.now(),
-          type: 'success',
-          title: 'Credentials Reset',
-          message: `Administrative password reset executed for ${resetPwdUser.name}.`,
-          time: 'Just now'
-        });
-      }
+      const toastObj = {
+        id: Date.now(),
+        type: 'success',
+        title: 'Credentials Reset',
+        message: `Administrative password reset executed for ${userName}.`,
+        time: 'Just now'
+      };
+      if (onTriggerToast) onTriggerToast(toastObj);
+      window.dispatchEvent(new CustomEvent('sentinel-toast', { detail: toastObj }));
     } catch (err) {
       alert(`Password reset failed: ${err.message}`);
     }
@@ -179,17 +186,21 @@ export default function InvestigatorManagementView({ onTriggerToast }) {
     if (!window.confirm(`Are you sure you want to deactivate and remove ${name}?`)) return;
     try {
       await authService.deleteInvestigator(id);
-      setInvestigators(prev => prev.filter(u => u.id !== id));
+      setInvestigators(prev => prev.filter(u => u.id !== id && u.employeeId !== id));
+      const toastObj = {
+        id: Date.now(),
+        type: 'danger',
+        title: 'Account Deactivated',
+        message: `User record for ${name} removed.`,
+        time: 'Just now'
+      };
       if (onTriggerToast) {
-        onTriggerToast({
-          id: Date.now(),
-          type: 'danger',
-          title: 'Account Deactivated',
-          message: `User record for ${name} removed.`,
-          time: 'Just now'
-        });
+        onTriggerToast(toastObj);
       }
-    } catch (err) {}
+      window.dispatchEvent(new CustomEvent('sentinel-toast', { detail: toastObj }));
+    } catch (err) {
+      alert(`Delete user failed: ${err.message || 'Server communication error'}`);
+    }
   };
 
   const handleRevokeSession = async (sessionId, userName) => {
@@ -205,7 +216,9 @@ export default function InvestigatorManagementView({ onTriggerToast }) {
           time: 'Just now'
         });
       }
-    } catch (err) {}
+    } catch {
+      // Gracefully handle session revocation error
+    }
   };
 
   // Distinct departments for filter
@@ -388,16 +401,18 @@ export default function InvestigatorManagementView({ onTriggerToast }) {
                     <th className="pb-3">Agency / Department</th>
                     <th className="pb-3">Assigned Role</th>
                     <th className="pb-3">Status</th>
+                    <th className="pb-3">Registered</th>
                     <th className="pb-3 text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-800/60 font-mono">
                   {filteredInvestigators.map((inv) => {
                     const isActive = (inv.status || 'Active') === 'Active';
+                    const formattedDate = inv.createdAt ? new Date(inv.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'Aug 14, 2026';
                     return (
                       <tr key={inv.id} className="hover:bg-slate-800/40 transition">
                         <td className="py-3.5 font-bold text-cyan-400">{inv.employeeId || 'ADM-001'}</td>
-                        <td className="py-3.5 text-emerald-400">{inv.badgeNumber || 'INT-4581'}</td>
+                        <td className="py-3.5 text-emerald-400">{inv.badgeNumber || 'INT-0001'}</td>
                         <td className="py-3.5">
                           <div className="flex items-center gap-2">
                             <img
@@ -441,6 +456,9 @@ export default function InvestigatorManagementView({ onTriggerToast }) {
                             {inv.status || 'Active'}
                           </button>
                         </td>
+                        <td className="py-3.5 text-slate-400 text-[11px] font-mono whitespace-nowrap">
+                          {formattedDate}
+                        </td>
                         <td className="py-3.5 text-right">
                           <div className="flex items-center justify-end gap-1.5">
                             {/* Edit Button */}
@@ -467,7 +485,11 @@ export default function InvestigatorManagementView({ onTriggerToast }) {
 
                             {/* Delete/Deactivate Button */}
                             <button
-                              onClick={() => handleDeleteUser(inv.id, inv.name)}
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handleDeleteUser(inv.id, inv.name);
+                              }}
                               className="p-1.5 rounded-lg bg-red-950/60 border border-red-900/60 text-red-400 hover:bg-red-900 transition"
                               title="Deactivate Account"
                             >

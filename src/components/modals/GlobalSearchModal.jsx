@@ -12,16 +12,17 @@ import {
   ShieldAlert,
   History
 } from 'lucide-react';
-import { recentCases, auditLogsData } from '../../data/mockData';
+import caseService from '../../services/caseService';
 
 export default function GlobalSearchModal({ isOpen, onClose, onNavigate }) {
   const [searchTerm, setSearchTerm] = useState('');
   const [activeCategory, setActiveCategory] = useState('ALL');
+  const [cases, setCases] = useState([]);
   const [recentSearches, setRecentSearches] = useState([
     '0x71C7656EC7ab88b098defB751B7401B5f6d8976F',
     'CASE-2026-8841',
     'Tornado Cash Relay',
-    'Agent Sarah Connor'
+    'Senior Investigator M. Ross'
   ]);
 
   useEffect(() => {
@@ -34,6 +35,19 @@ export default function GlobalSearchModal({ isOpen, onClose, onNavigate }) {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
+
+  useEffect(() => {
+    if (isOpen) {
+      const loadCases = async () => {
+        try {
+          const res = await caseService.getCases();
+          const items = res?.data || res?.cases || [];
+          setCases(items);
+        } catch (e) {}
+      };
+      loadCases();
+    }
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -54,6 +68,14 @@ export default function GlobalSearchModal({ isOpen, onClose, onNavigate }) {
   ];
 
   const searchCategories = ['ALL', 'WALLETS', 'TRANSACTIONS', 'CASES', 'EVIDENCE', 'AUDIT LOGS'];
+
+  const filteredCases = cases.filter(c => {
+    if (!searchTerm) return true;
+    const s = searchTerm.toLowerCase();
+    return (c.caseNumber || c.id || '').toLowerCase().includes(s) ||
+           (c.title || '').toLowerCase().includes(s) ||
+           (c.targetAddress || '').toLowerCase().includes(s);
+  });
 
   return (
     <div className="fixed inset-0 bg-black/75 backdrop-blur-md z-50 flex items-start justify-center pt-20 p-4">
@@ -149,13 +171,13 @@ export default function GlobalSearchModal({ isOpen, onClose, onNavigate }) {
           )}
 
           {/* Cases */}
-          {(activeCategory === 'ALL' || activeCategory === 'CASES') && (
+          {(activeCategory === 'ALL' || activeCategory === 'CASES') && filteredCases.length > 0 && (
             <div className="space-y-2">
-              <span className="text-[10px] font-mono text-cyan-400 uppercase tracking-wider block">Investigation Cases</span>
-              {recentCases.map((c) => (
+              <span className="text-[10px] font-mono text-cyan-400 uppercase tracking-wider block">Investigation Cases ({filteredCases.length})</span>
+              {filteredCases.map((c) => (
                 <div
-                  key={c.id}
-                  onClick={() => handleSelectResult('cases', c.id)}
+                  key={c.id || c.caseNumber}
+                  onClick={() => handleSelectResult('cases', c.caseNumber || c.id)}
                   className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-cyan-500 transition cursor-pointer flex items-center justify-between group"
                 >
                   <div className="flex items-center gap-3">
@@ -163,8 +185,8 @@ export default function GlobalSearchModal({ isOpen, onClose, onNavigate }) {
                       <Briefcase className="w-4 h-4" />
                     </div>
                     <div>
-                      <span className="text-xs font-mono font-bold text-white block group-hover:text-cyan-400 transition">{c.id} - {c.crimeType}</span>
-                      <span className="text-[10px] text-slate-400">Target: {c.wallet} • {c.investigator}</span>
+                      <span className="text-xs font-mono font-bold text-white block group-hover:text-cyan-400 transition">{c.caseNumber || c.id} - {c.title || 'Case'}</span>
+                      <span className="text-[10px] text-slate-400">Target: {c.targetAddress || '0x71C...'} • {c.assignedAgent || 'Lead Investigator'}</span>
                     </div>
                   </div>
                   <ChevronRight className="w-4 h-4 text-slate-500 group-hover:text-white transition" />

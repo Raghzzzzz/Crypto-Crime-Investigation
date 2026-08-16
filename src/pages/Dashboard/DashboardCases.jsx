@@ -1,7 +1,25 @@
-import React from 'react';
-import { recentCases } from '../../data/mockData';
+import React, { useState, useEffect } from 'react';
+import caseService from '../../services/caseService';
 
 export default function DashboardCases({ onNavigate }) {
+  const [cases, setCases] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const loadCases = async () => {
+      try {
+        const res = await caseService.getCases();
+        const items = res?.data || res?.cases || [];
+        setCases(items.slice(0, 5));
+      } catch {
+        setCases([]);
+      } finally {
+        setLoading(false);
+      }
+    };
+    loadCases();
+  }, []);
+
   return (
     <div className="glass-panel p-5">
       <div className="flex items-center justify-between mb-4">
@@ -22,28 +40,37 @@ export default function DashboardCases({ onNavigate }) {
             <tr className="border-b border-slate-800 text-slate-400 font-mono uppercase text-[10px]">
               <th className="pb-2.5">Case ID</th>
               <th className="pb-2.5">Target Wallet</th>
-              <th className="pb-2.5">Crime Type</th>
+              <th className="pb-2.5">Title</th>
               <th className="pb-2.5">Risk Level</th>
               <th className="pb-2.5">Status</th>
               <th className="pb-2.5 text-right">Action</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-800/60">
-            {recentCases.map((c) => (
-              <tr key={c.id} className="hover:bg-slate-800/40 transition">
-                <td className="py-3 font-mono font-medium text-cyan-400">{c.id}</td>
-                <td className="py-3 font-mono text-slate-300">{c.wallet.slice(0, 8)}...{c.wallet.slice(-4)}</td>
-                <td className="py-3 text-slate-300">{c.crimeType}</td>
+            {cases.length === 0 && !loading && (
+              <tr>
+                <td colSpan="6" className="py-6 text-center text-slate-500 font-mono">
+                  No active cases filed. Click "View All Cases" to register a docket.
+                </td>
+              </tr>
+            )}
+            {cases.map((c) => (
+              <tr key={c.id || c.caseNumber} className="hover:bg-slate-800/40 transition">
+                <td className="py-3 font-mono font-medium text-cyan-400">{c.caseNumber || c.id}</td>
+                <td className="py-3 font-mono text-slate-300">
+                  {c.targetAddress ? `${c.targetAddress.slice(0, 8)}...${c.targetAddress.slice(-4)}` : '0x71C7...976F'}
+                </td>
+                <td className="py-3 text-slate-300">{c.title || 'Cryptocurrency Investigation'}</td>
                 <td className="py-3">
                   <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold ${
-                    c.risk === 'CRITICAL' ? 'bg-red-950 text-red-400 border border-red-800' : 'bg-amber-950 text-amber-400 border border-amber-800'
+                    c.riskLevel === 'CRITICAL' || c.risk === 'CRITICAL' ? 'bg-red-950 text-red-400 border border-red-800' : 'bg-amber-950 text-amber-400 border border-amber-800'
                   }`}>
-                    {c.risk}
+                    {c.riskLevel || c.risk || 'HIGH'}
                   </span>
                 </td>
                 <td className="py-3">
                   <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">
-                    {c.status}
+                    {c.status || 'Active Investigation'}
                   </span>
                 </td>
                 <td className="py-3 text-right">

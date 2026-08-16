@@ -1,18 +1,18 @@
 import express from 'express';
-import { 
-  calculateRiskScore, 
-  getRiskFactors, 
-  getFlaggedEntities 
-} from '../controllers/riskController.js';
-import { authenticateToken, investigativeAccessGuard } from '../middleware/authMiddleware.js';
+import { getRiskScore, getRiskDistribution } from '../controllers/riskController.js';
+import { authenticateToken, requireAuth, authorize, investigativeAccessGuard } from '../middleware/authMiddleware.js';
+import { PERMISSIONS } from '../config/rbacConfig.js';
 
 const router = express.Router();
 
 router.use(authenticateToken);
-router.use(investigativeAccessGuard);
+router.use(requireAuth);
+router.use(investigativeAccessGuard); // Zero Trust: Admins strictly blocked
 
-router.post('/score', calculateRiskScore);
-router.get('/factors', getRiskFactors);
-router.get('/flagged', getFlaggedEntities);
+router.get('/distribution', authorize(PERMISSIONS.RISK_SCORING), getRiskDistribution);
+router.get('/score/:address', authorize(PERMISSIONS.RISK_SCORING), getRiskScore);
+router.get('/factors/:address', authorize(PERMISSIONS.RISK_SCORING), getRiskScore);
+router.get('/features/:address', authorize(PERMISSIONS.RISK_SCORING), getRiskScore);
+router.get('/:address', authorize(PERMISSIONS.RISK_SCORING), getRiskScore);
 
 export default router;

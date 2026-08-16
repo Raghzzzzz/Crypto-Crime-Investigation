@@ -4,8 +4,6 @@ import {
   MessageCircle, 
   X, 
   Star, 
-  Upload, 
-  Check, 
   Send,
   Paperclip,
   Info,
