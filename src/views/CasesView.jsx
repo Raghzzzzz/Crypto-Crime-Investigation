@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import confetti from 'canvas-confetti';
 import useAuth from '../hooks/useAuth';
+import EvidencePreviewModal from '../components/EvidencePreviewModal';
 import caseService from '../services/caseService';
 import evidenceService from '../services/evidenceService';
 import inboxService from '../services/inboxService';
@@ -31,7 +32,10 @@ import {
   Award,
   FolderLock,
   ShieldCheck,
-  Users
+  Users,
+  Eye,
+  Download,
+  FileCode
 } from 'lucide-react';
 
 const ALLOWED_EXTENSIONS = ['.pdf', '.png', '.jpg', '.jpeg', '.csv', '.xlsx', '.docx', '.txt', '.zip'];
@@ -107,6 +111,7 @@ export default function CasesView() {
   const [reviewingEvidence, setReviewingEvidence] = useState(null);
   const [reviewStatus, setReviewStatus] = useState('VERIFIED');
   const [reviewComments, setReviewComments] = useState('');
+  const [previewItem, setPreviewItem] = useState(null);
 
   const fetchCasesData = useCallback(async () => {
     setLoading(true);
@@ -1003,6 +1008,14 @@ export default function CasesView() {
                                 </div>
 
                                 <div className="flex items-center gap-2">
+                                  <button
+                                    type="button"
+                                    onClick={() => setPreviewItem({ ...ev, caseId: selectedCaseDetail.caseNumber || selectedCaseDetail.id })}
+                                    className="px-2.5 py-1 rounded-lg bg-cyan-600/20 hover:bg-cyan-600 text-cyan-300 hover:text-white text-[11px] font-medium transition flex items-center gap-1 border border-cyan-500/40"
+                                  >
+                                    <Eye className="w-3 h-3" /> View Full File
+                                  </button>
+
                                   <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded border ${
                                     ev.status === 'VERIFIED'
                                       ? 'bg-emerald-950 text-emerald-400 border-emerald-800'
@@ -1558,10 +1571,35 @@ export default function CasesView() {
             </div>
 
             <form onSubmit={handleReviewEvidence} className="space-y-3 text-xs">
-              <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
-                <span className="text-[10px] text-slate-400 font-mono block">Exhibit:</span>
-                <span className="font-bold text-slate-200">{reviewingEvidence.fileName}</span>
-                <span className="text-[10px] text-slate-400 font-mono block">SHA-256: {reviewingEvidence.sha256Hash?.slice(0, 24)}...</span>
+              <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+                <div className="flex items-center justify-between">
+                  <div className="min-w-0 pr-2">
+                    <span className="text-[10px] text-slate-400 font-mono block">Exhibit:</span>
+                    <span className="font-bold text-slate-200 text-xs truncate block">{reviewingEvidence.fileName}</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setPreviewItem({ ...reviewingEvidence, caseId: selectedCaseDetail?.caseNumber || selectedCaseDetail?.id })}
+                    className="px-3 py-1.5 rounded-lg bg-cyan-600/20 hover:bg-cyan-600 text-cyan-300 hover:text-white font-semibold text-xs transition flex items-center gap-1.5 border border-cyan-500/40 shrink-0"
+                  >
+                    <Eye className="w-3.5 h-3.5" /> Inspect Full File
+                  </button>
+                </div>
+
+                {/* Quick image thumbnail if available */}
+                {reviewingEvidence.fileContent && (reviewingEvidence.fileContent.startsWith('data:image') || reviewingEvidence.fileName?.match(/\.(png|jpg|jpeg|gif|webp)$/i)) && (
+                  <div className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-center">
+                    <img
+                      src={reviewingEvidence.fileContent}
+                      alt={reviewingEvidence.fileName}
+                      className="max-h-32 mx-auto rounded object-contain"
+                    />
+                  </div>
+                )}
+
+                <span className="text-[10px] text-slate-400 font-mono block break-all">
+                  SHA-256: <strong className="text-emerald-400">{reviewingEvidence.sha256Hash}</strong>
+                </span>
               </div>
 
               <div>
@@ -1569,7 +1607,7 @@ export default function CasesView() {
                 <select
                   value={reviewStatus}
                   onChange={(e) => setReviewStatus(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white font-mono focus:outline-none focus:border-cyan-500"
+                  className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white font-mono focus:outline-none focus:border-cyan-500 font-semibold"
                 >
                   <option value="VERIFIED">VERIFIED (Approve & Seal Exhibit)</option>
                   <option value="NEEDS_REVISION">NEEDS_REVISION (Request Resubmission)</option>
@@ -1592,7 +1630,7 @@ export default function CasesView() {
                 <button
                   type="button"
                   onClick={() => setReviewingEvidence(null)}
-                  className="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold"
+                  className="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold hover:text-white transition"
                 >
                   Cancel
                 </button>
@@ -1607,6 +1645,12 @@ export default function CasesView() {
           </div>
         </div>
       )}
+
+      {/* Full File Inspector Modal */}
+      <EvidencePreviewModal
+        item={previewItem}
+        onClose={() => setPreviewItem(null)}
+      />
     </div>
   );
 }

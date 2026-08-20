@@ -445,6 +445,7 @@ class DatabaseService {
       caseId: evidenceData.caseId,
       fileName: evidenceData.fileName,
       fileSize: evidenceData.fileSize || '1.4 MB',
+      fileContent: evidenceData.fileContent || '',
       mimeType: evidenceData.mimeType || 'application/octet-stream',
       sha256Hash: evidenceData.sha256Hash,
       digitalSignature: evidenceData.digitalSignature || null,

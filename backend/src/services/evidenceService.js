@@ -48,6 +48,7 @@ export const evidenceService = {
       caseId,
       fileName,
       fileSize,
+      fileContent,
       mimeType,
       sha256Hash,
       digitalSignature,
