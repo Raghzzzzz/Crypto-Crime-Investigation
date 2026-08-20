@@ -120,8 +120,23 @@ apiClient.interceptors.response.use(
       }
     }
 
+    let errorMsg = error.response?.data?.error || error.response?.data?.message;
+    if (error.response?.data?.details && Array.isArray(error.response.data.details) && error.response.data.details.length > 0) {
+      const detailsMsg = error.response.data.details.map(d => d.message || `${d.field}: invalid`).join('; ');
+      errorMsg = errorMsg ? `${errorMsg} (${detailsMsg})` : detailsMsg;
+    }
+    if (!errorMsg && error.response?.status === 500 && (!error.response?.data || typeof error.response?.data === 'string')) {
+      errorMsg = 'Backend server connection error (500). Please ensure backend service is running on port 5000.';
+    }
+    if (!errorMsg && (error.message === 'Network Error' || error.code === 'ERR_NETWORK')) {
+      errorMsg = 'Network Error: Cannot connect to forensic backend API on port 5000. Please ensure the backend server is running.';
+    }
+    if (!errorMsg) {
+      errorMsg = error.message || 'API Communication Failure';
+    }
+
     const formattedError = {
-      message: error.response?.data?.message || error.response?.data?.error || error.message || 'API Communication Failure',
+      message: errorMsg,
       status: error.response?.status || 500,
       data: error.response?.data || null
     };

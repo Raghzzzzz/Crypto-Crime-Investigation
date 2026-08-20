@@ -315,12 +315,27 @@ export default function CasesView() {
 
       setUploadProgress(80);
 
+      const parseAmountToUSD = (val) => {
+        if (!val) return 5400000;
+        const cleaned = String(val).replace(/[$,\s]/g, '').toLowerCase();
+        if (cleaned.endsWith('m')) {
+          return (parseFloat(cleaned) || 5.4) * 1000000;
+        }
+        if (cleaned.endsWith('k')) {
+          return (parseFloat(cleaned) || 100) * 1000;
+        }
+        if (cleaned.endsWith('b')) {
+          return (parseFloat(cleaned) || 1) * 1000000000;
+        }
+        return parseFloat(cleaned) || 5400000;
+      };
+
       const newCasePayload = {
         title: `${newCrimeType} - ${newWallet.slice(0, 8)}...`,
         targetAddress: newWallet.trim(),
         riskLevel: newRisk,
-        description: newNotes || 'Blockchain money laundering case.',
-        illicitVolumeUSD: 5400000,
+        description: newNotes || `${newCrimeType} investigation docket.`,
+        illicitVolumeUSD: parseAmountToUSD(newAmount),
         evidenceFiles: encodedEvidenceFiles
       };
 

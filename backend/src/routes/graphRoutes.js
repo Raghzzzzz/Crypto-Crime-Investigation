@@ -9,8 +9,10 @@ router.use(authenticateToken);
 router.use(requireAuth);
 router.use(investigativeAccessGuard); // Zero Trust: Admins strictly blocked
 
-router.get('/', authorize(PERMISSIONS.GRAPH_ANALYSIS), getGraphData);
+router.get(['/', '/topology'], authorize(PERMISSIONS.GRAPH_ANALYSIS), getGraphData);
 router.get('/path', authorize(PERMISSIONS.GRAPH_ANALYSIS), findShortestPath);
-router.get('/clusters/:address', authorize(PERMISSIONS.GRAPH_ANALYSIS), getSuspiciousClusters);
+router.post('/shortest-path', authorize(PERMISSIONS.GRAPH_ANALYSIS), findShortestPath);
+router.get(['/clusters/:address', '/node/:wallet'], authorize(PERMISSIONS.GRAPH_ANALYSIS), getSuspiciousClusters);
+router.get('/heatmap', authorize(PERMISSIONS.GRAPH_ANALYSIS), getGraphData);
 
 export default router;

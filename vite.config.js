@@ -7,6 +7,15 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
     port: 5173,
+    watch: {
+      ignored: [
+        '**/backend/**',
+        '**/data/**',
+        '**/uploads/**',
+        '**/.git/**',
+        '**/dist/**',
+      ],
+    },
     proxy: {
       '/api': {
         target: 'http://localhost:5000',
