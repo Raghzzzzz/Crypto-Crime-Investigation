@@ -3,6 +3,7 @@ import confetti from 'canvas-confetti';
 import useAuth from '../hooks/useAuth';
 import EvidencePreviewModal from '../components/EvidencePreviewModal';
 import evidenceService from '../services/evidenceService';
+import caseService from '../services/caseService';
 import Loader from '../components/common/Loader';
 import PermissionGate from '../components/common/PermissionGate';
 import { 
@@ -23,12 +24,16 @@ import {
   AlertTriangle,
   RefreshCw,
   Trash2,
-  Award
+  Award,
+  Briefcase,
+  Filter
 } from 'lucide-react';
 
 export default function EvidenceVaultView() {
   const { user, userRole } = useAuth();
   const [evidenceList, setEvidenceList] = useState([]);
+  const [casesList, setCasesList] = useState([]);
+  const [selectedFilterCase, setSelectedFilterCase] = useState('ALL');
   const [copiedHash, setCopiedHash] = useState(null);
   const [previewItem, setPreviewItem] = useState(null);
   const [isUploadModalOpen, setIsUploadModalOpen] = useState(false);
@@ -39,6 +44,9 @@ export default function EvidenceVaultView() {
   const [uploadFileName, setUploadFileName] = useState('');
   const [uploadCategory, setUploadCategory] = useState('PCAP Packet Trace');
   const [custodianName, setCustodianName] = useState('Senior Investigator M. Ross');
+  const [selectedCaseId, setSelectedCaseId] = useState('');
+  const [customCaseName, setCustomCaseName] = useState('');
+  const [isCustomCase, setIsCustomCase] = useState(false);
   const [isHashing, setIsHashing] = useState(false);
 
   // Review State
@@ -50,9 +58,24 @@ export default function EvidenceVaultView() {
     setLoading(true);
     setError(null);
     try {
-      const res = await evidenceService.getEvidenceList();
-      const payload = res?.data || res || [];
-      setEvidenceList(Array.isArray(payload) ? payload : []);
+      const [evRes, casesRes] = await Promise.allSettled([
+        evidenceService.getEvidenceList(),
+        caseService.getCases()
+      ]);
+
+      if (evRes.status === 'fulfilled') {
+        const payload = evRes.value?.data || evRes.value || [];
+        setEvidenceList(Array.isArray(payload) ? payload : []);
+      }
+
+      if (casesRes.status === 'fulfilled') {
+        const cPayload = casesRes.value?.data || casesRes.value?.cases || casesRes.value || [];
+        const validCases = Array.isArray(cPayload) ? cPayload : [];
+        setCasesList(validCases);
+        if (validCases.length > 0) {
+          setSelectedCaseId(prev => prev || validCases[0].caseNumber || validCases[0].id || '');
+        }
+      }
     } catch (err) {
       console.warn('Evidence API warning:', err.message);
       setError('Unable to fetch live court exhibits from vault. Displaying cached evidence ledger.');
@@ -69,7 +92,11 @@ export default function EvidenceVaultView() {
   useEffect(() => {
     const handleSync = () => fetchEvidenceData();
     window.addEventListener('sentinel-evidence-sync', handleSync);
-    return () => window.removeEventListener('sentinel-evidence-sync', handleSync);
+    window.addEventListener('sentinel-case-sync', handleSync);
+    return () => {
+      window.removeEventListener('sentinel-evidence-sync', handleSync);
+      window.removeEventListener('sentinel-case-sync', handleSync);
+    };
   }, [fetchEvidenceData]);
 
   const handleReviewSubmit = async (e) => {
@@ -115,12 +142,16 @@ export default function EvidenceVaultView() {
 
     setIsHashing(true);
 
+    const resolvedCaseId = isCustomCase
+      ? (customCaseName.trim() || 'CASE-2026-GENERAL')
+      : (selectedCaseId || (casesList[0]?.caseNumber || casesList[0]?.id || 'CASE-2026-8821'));
+
     const payload = {
       fileName: uploadFileName,
       fileType: uploadCategory,
       fileSize: `${(Math.random() * 15 + 1).toFixed(1)} MB`,
-      uploadedBy: custodianName || 'Agent Sarah Connor (FIU-04)',
-      caseId: 'CASE-2026-8821'
+      uploadedBy: custodianName || user?.name || 'Senior Investigator M. Ross',
+      caseId: resolvedCaseId
     };
 
     try {
@@ -149,6 +180,8 @@ export default function EvidenceVaultView() {
 
     // Reset form
     setUploadFileName('');
+    setCustomCaseName('');
+    setIsCustomCase(false);
   };
 
   const handleDeleteEvidence = async (id) => {
@@ -194,24 +227,43 @@ export default function EvidenceVaultView() {
             Cryptographic Evidence Vault & Chain of Custody
           </h1>
           <p className="text-xs text-slate-400">
-            Immutable SHA-256 hashed evidentiary records, packet capture logs, and court-admissible digital exhibits.
+            Immutable SHA-256 hashed evidentiary records, packet capture logs, and court-admissible digital exhibits linked directly to active Case Dockets.
           </p>
         </div>
 
-        <PermissionGate permission="evidence:upload">
-          <button
-            onClick={() => setIsUploadModalOpen(true)}
-            className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition flex items-center gap-2 shadow-lg shadow-blue-900/30 hover:scale-[1.02]"
-          >
-            <Upload className="w-4 h-4 text-cyan-200" />
-            Upload Court Exhibit & Hash Seal
-          </button>
-        </PermissionGate>
+        <div className="flex items-center gap-3">
+          {/* Case Filter Dropdown */}
+          <div className="flex items-center gap-1.5 bg-slate-900/90 border border-slate-800 rounded-xl px-3 py-2 text-xs">
+            <Filter className="w-3.5 h-3.5 text-cyan-400" />
+            <select
+              value={selectedFilterCase}
+              onChange={(e) => setSelectedFilterCase(e.target.value)}
+              className="bg-transparent text-slate-200 font-mono text-xs focus:outline-none cursor-pointer"
+            >
+              <option value="ALL" className="bg-slate-900 text-white">Filter: All Case Dockets ({evidenceList.length})</option>
+              {casesList.map((c) => (
+                <option key={c.id || c.caseNumber} value={c.caseNumber || c.id} className="bg-slate-900 text-white">
+                  Case: {c.caseNumber || c.id}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <PermissionGate permission="evidence:upload">
+            <button
+              onClick={() => setIsUploadModalOpen(true)}
+              className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 hover:opacity-90 text-white text-xs font-semibold transition flex items-center gap-2 shadow-lg shadow-blue-900/30 hover:scale-[1.02]"
+            >
+              <Upload className="w-4 h-4 text-cyan-200" />
+              Upload Court Exhibit & Hash Seal
+            </button>
+          </PermissionGate>
+        </div>
       </div>
 
       {evidenceList.length === 0 ? (
         <div className="glass-panel p-12 text-center text-slate-400 text-xs font-mono">
-          No Evidence Available
+          No Evidence Exhibits Available
         </div>
       ) : (
         /* Evidence List Table */
@@ -219,7 +271,7 @@ export default function EvidenceVaultView() {
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-semibold text-white font-['Space_Grotesk'] flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-emerald-400" />
-              Verified Chain of Custody Storage ({evidenceList.length} Exhibits)
+              Verified Chain of Custody Storage ({evidenceList.filter(item => selectedFilterCase === 'ALL' || (item.caseId || item.caseNumber) === selectedFilterCase).length} Exhibits)
             </h3>
             <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950 px-2.5 py-1 rounded border border-emerald-800">
               SHA-256 Tamper-Proof Active
@@ -227,31 +279,42 @@ export default function EvidenceVaultView() {
           </div>
 
           <div className="space-y-3">
-            {evidenceList.map((item) => (
+            {evidenceList
+              .filter(item => selectedFilterCase === 'ALL' || (item.caseId || item.caseNumber) === selectedFilterCase)
+              .map((item) => (
               <div key={item.id} className="p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-3 hover:border-slate-700 transition">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-lg bg-blue-950/60 border border-blue-800 flex items-center justify-center text-blue-400 font-mono text-xs">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-9 h-9 rounded-lg bg-blue-950/60 border border-blue-800 flex items-center justify-center text-blue-400 font-mono text-xs shrink-0">
                       <FileCode className="w-5 h-5" />
                     </div>
-                    <div>
-                      <h4 className="text-xs font-bold text-white flex items-center gap-2 font-mono">
+                    <div className="min-w-0">
+                      <h4 className="text-xs font-bold text-white flex items-center gap-2 font-mono truncate">
                         {item.fileName}
-                        <span className="text-[9px] px-2 py-0.5 rounded bg-slate-800 text-slate-400 font-normal">
+                        <span className="text-[9px] px-2 py-0.5 rounded bg-slate-800 text-slate-400 font-normal shrink-0">
                           {item.fileSize}
                         </span>
                       </h4>
-                      <span className="text-[10px] text-slate-400">Exhibit ID: {item.id} • Custodian: {item.custodian || item.uploadedBy}</span>
+                      <div className="flex items-center gap-2 flex-wrap mt-1">
+                        <span className="text-[10px] text-slate-400 font-mono">Exhibit: {item.id}</span>
+                        <span className="text-slate-600">•</span>
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-cyan-950/80 border border-cyan-800 text-cyan-300 font-mono text-[10px] font-bold">
+                          <Briefcase className="w-3 h-3 text-cyan-400" />
+                          {item.caseId || item.caseNumber || 'CASE-2026-GENERAL'}
+                        </span>
+                        <span className="text-slate-600">•</span>
+                        <span className="text-[10px] text-slate-400">Custodian: {item.custodian || item.uploadedBy}</span>
+                      </div>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2 self-start sm:self-center">
+                  <div className="flex items-center gap-2 self-start sm:self-center shrink-0">
                     <button
                       onClick={() => setPreviewItem(item)}
                       className="px-3 py-1 rounded bg-blue-600/20 hover:bg-blue-600 text-blue-300 hover:text-white transition text-xs font-semibold flex items-center gap-1 border border-blue-500/40"
                     >
                       <Eye className="w-3.5 h-3.5" />
-                      Preview File
+                      Preview
                     </button>
                     {userRole === 'SENIOR_INVESTIGATOR' && (
                       <button
@@ -262,7 +325,7 @@ export default function EvidenceVaultView() {
                         }}
                         className="px-2.5 py-1 rounded bg-emerald-600/20 hover:bg-emerald-600 text-emerald-300 hover:text-white transition text-xs font-semibold flex items-center gap-1 border border-emerald-500/40"
                       >
-                        <Award className="w-3.5 h-3.5" /> Review Exhibit
+                        <Award className="w-3.5 h-3.5" /> Review
                       </button>
                     )}
                     <PermissionGate permission="evidence:delete">
@@ -335,35 +398,34 @@ export default function EvidenceVaultView() {
             </div>
 
             <form onSubmit={handleReviewSubmit} className="space-y-3 text-xs">
-              <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
-                <span className="text-[10px] text-slate-400 font-mono block">Exhibit:</span>
-                <span className="font-bold text-slate-200">{reviewingItem.fileName}</span>
-                <span className="text-[10px] text-slate-400 font-mono block">
-                  SHA-256: {(reviewingItem.sha256 || reviewingItem.sha256Hash)?.slice(0, 24)}...
-                </span>
+              <div>
+                <label className="text-slate-300 font-medium block mb-1">Exhibit Name:</label>
+                <div className="p-2.5 rounded-xl bg-slate-950 border border-slate-800 font-mono text-cyan-300">
+                  {reviewingItem.fileName}
+                </div>
               </div>
 
               <div>
-                <label className="text-slate-300 block mb-1">Decision Status:</label>
+                <label className="text-slate-300 font-medium block mb-1">Verification Status:</label>
                 <select
                   value={reviewStatus}
                   onChange={(e) => setReviewStatus(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white font-mono focus:outline-none focus:border-cyan-500"
+                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-cyan-500 font-semibold"
                 >
-                  <option value="VERIFIED">VERIFIED (Approve Exhibit)</option>
-                  <option value="NEEDS_REVISION">NEEDS_REVISION (Request Revision)</option>
-                  <option value="REJECTED">REJECTED (Reject Exhibit)</option>
+                  <option value="VERIFIED">VERIFIED (Court Admissible Integrity Confirmed)</option>
+                  <option value="NEEDS_REVISION">NEEDS_REVISION (Incomplete Metadata / Re-hash Required)</option>
+                  <option value="REJECTED">REJECTED (Invalid Artifact / Chain of Custody Broken)</option>
                 </select>
               </div>
 
               <div>
-                <label className="text-slate-300 block mb-1">Forensic Review Notes / Custody Comments:</label>
+                <label className="text-slate-300 font-medium block mb-1">Forensic Reviewer Notes & Comments:</label>
                 <textarea
-                  rows={3}
+                  rows="3"
                   value={reviewComments}
                   onChange={(e) => setReviewComments(e.target.value)}
-                  placeholder="Enter comments explaining approval, rejection, or required corrections..."
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white focus:outline-none focus:border-cyan-500"
+                  placeholder="e.g. SHA-256 verified against original raw dump. Chain of custody authenticated."
+                  className="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500"
                 />
               </div>
 
@@ -371,7 +433,7 @@ export default function EvidenceVaultView() {
                 <button
                   type="button"
                   onClick={() => setReviewingItem(null)}
-                  className="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold"
+                  className="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 hover:text-white text-xs font-semibold transition"
                 >
                   Cancel
                 </button>
@@ -404,6 +466,50 @@ export default function EvidenceVaultView() {
             </div>
 
             <form onSubmit={handleSubmitUpload} className="p-6 space-y-4 text-xs">
+              {/* Associated Case Docket Selection */}
+              <div>
+                <div className="flex items-center justify-between mb-1">
+                  <label className="text-slate-300 font-medium flex items-center gap-1.5">
+                    <Briefcase className="w-3.5 h-3.5 text-cyan-400" />
+                    Target Case Docket (Required):
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => setIsCustomCase(prev => !prev)}
+                    className="text-[10px] text-cyan-400 hover:text-cyan-300 underline font-mono"
+                  >
+                    {isCustomCase ? '← Select Existing Docket' : '+ Enter Custom Case ID'}
+                  </button>
+                </div>
+
+                {isCustomCase ? (
+                  <input
+                    type="text"
+                    required
+                    value={customCaseName}
+                    onChange={(e) => setCustomCaseName(e.target.value)}
+                    placeholder="e.g. INT-2026-CASE-9901 (Darknet Laundering)"
+                    className="w-full bg-slate-950 border border-cyan-500/50 rounded-xl px-3.5 py-2.5 font-mono text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+                  />
+                ) : (
+                  <select
+                    value={selectedCaseId}
+                    onChange={(e) => setSelectedCaseId(e.target.value)}
+                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-white font-mono focus:outline-none focus:border-cyan-500"
+                  >
+                    {casesList.length > 0 ? (
+                      casesList.map((c) => (
+                        <option key={c.id || c.caseNumber} value={c.caseNumber || c.id}>
+                          [{c.caseNumber || c.id}] {c.title || c.crimeType || 'Investigation Docket'} {c.targetAddress ? `— ${c.targetAddress.slice(0, 8)}...` : ''}
+                        </option>
+                      ))
+                    ) : (
+                      <option value="CASE-2026-8821">[CASE-2026-8821] Tornado Cash Money Laundering Taskforce</option>
+                    )}
+                  </select>
+                )}
+              </div>
+
               {/* File Dropzone / Select */}
               <div>
                 <label className="text-slate-300 font-medium block mb-1">Select Document / PCAP Trace File:</label>
@@ -422,7 +528,7 @@ export default function EvidenceVaultView() {
               </div>
 
               <div>
-                <label className="text-slate-300 font-medium block mb-1">Or Manual File Name:</label>
+                <label className="text-slate-300 font-medium block mb-1">Evidence File Name / Exhibit Title:</label>
                 <input
                   type="text"
                   required
